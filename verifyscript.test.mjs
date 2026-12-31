@@ -15,7 +15,7 @@ function check(generate, property) {
   assert.equal(findCounterexample(generate, property, { numRuns: 5000 }), undefined);
 }
 
-test('clamping projects onto the requested interval', () => {
+await test('clamping projects onto the requested interval', () => {
   check(
     (int) => ({ x: int(-200, 200) / 10, lo: int(-10, 0), hi: int(0, 10) }),
     ({ x, lo, hi }) => {
@@ -25,7 +25,7 @@ test('clamping projects onto the requested interval', () => {
   );
 });
 
-test('strict and scale-dependent tolerances agree with their boundaries', () => {
+await test('strict and scale-dependent tolerances agree with their boundaries', () => {
   check(
     (int) => ({ a: int(-100, 100) / 10, steps: int(-12, 12), tolerance: int(0, 10) * EPSILON }),
     ({ a, steps, tolerance }) => {
@@ -39,7 +39,7 @@ test('strict and scale-dependent tolerances agree with their boundaries', () => 
   );
 });
 
-test('angles round-trip within floating-point precision', () => {
+await test('angles round-trip within floating-point precision', () => {
   check(
     (int) => int(-3600, 3600) / 10,
     (x) => Math.abs(radToDeg(degToRad(x)) - x) < 1e-12,
@@ -48,7 +48,7 @@ test('angles round-trip within floating-point precision', () => {
   assert.equal(radToDeg(Math.PI), 180);
 });
 
-test('decimal lists round-trip without exponent notation', () => {
+await test('decimal lists round-trip without exponent notation', () => {
   check(
     (int) => Array.from({ length: int(0, 8) }, () => int(-1000, 1000) / 10),
     (values) => {

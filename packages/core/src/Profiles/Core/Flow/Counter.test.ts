@@ -1,8 +1,4 @@
-import {
-  generateTriggerTester,
-  RecordedOutputType,
-  RecordedWritesOrCommits
-} from '../../../Nodes/testUtils.js';
+import { generateTriggerTester, RecordedOutputType, RecordedWritesOrCommits } from '../../../Nodes/testUtils.js';
 import { Counter } from './Counter.js';
 
 type RecordedWritesType = RecordedWritesOrCommits<typeof Counter.out>;
@@ -16,12 +12,12 @@ describe('Counter', () => {
 
       // trigger to count 1
       trigger({
-        triggeringSocketName: 'flow'
+        triggeringSocketName: 'flow',
       });
 
       // trigger to count 2
       const recordedOutputs = trigger({
-        triggeringSocketName: 'flow'
+        triggeringSocketName: 'flow',
       });
 
       expect(recordedOutputs).toHaveLength(2);
@@ -30,12 +26,12 @@ describe('Counter', () => {
         {
           outputType: RecordedOutputType.write,
           socketName: 'count',
-          value: 2
+          value: 2,
         },
         {
           outputType: RecordedOutputType.commit,
-          socketName: 'flow'
-        }
+          socketName: 'flow',
+        },
       ];
 
       expect(recordedOutputs).toEqual(expectedOutputs);
@@ -47,16 +43,16 @@ describe('Counter', () => {
 
       // trigger first count
       trigger({
-        triggeringSocketName: 'flow'
+        triggeringSocketName: 'flow',
       });
       // trigger to second count
       trigger({
-        triggeringSocketName: 'flow'
+        triggeringSocketName: 'flow',
       });
 
       // reset to 0 - should not have a write or commit
       const resetRecordedOutputs = trigger({
-        triggeringSocketName: 'reset'
+        triggeringSocketName: 'reset',
       });
 
       // make sure there were no recorded outputs
@@ -68,12 +64,12 @@ describe('Counter', () => {
         {
           outputType: RecordedOutputType.write,
           socketName: 'count',
-          value: 1
+          value: 1,
         },
         {
           outputType: RecordedOutputType.commit,
-          socketName: 'flow'
-        }
+          socketName: 'flow',
+        },
       ];
 
       expect(outputs).toEqual(expectedOutputs);

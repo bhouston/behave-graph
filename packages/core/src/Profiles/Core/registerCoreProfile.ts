@@ -42,17 +42,13 @@ import { VariableSet } from './Variables/VariableSet.js';
 
 export const getCoreValuesMap = memo<ValueTypeMap>(() => {
   const valueTypes = [BooleanValue, StringValue, IntegerValue, FloatValue];
-  return Object.fromEntries(
-    valueTypes.map((valueType) => [valueType.name, valueType])
-  );
+  return Object.fromEntries(valueTypes.map((valueType) => [valueType.name, valueType]));
 });
 
 function getCoreStringConversions(values: ValueTypeMap): NodeDefinition[] {
   return Object.keys(getCoreValuesMap())
     .filter((name) => name !== 'string')
-    .flatMap((valueTypeName) =>
-      getStringConversionsForValueType({ values, valueTypeName })
-    );
+    .flatMap((valueTypeName) => getStringConversionsForValueType({ values, valueTypeName }));
 }
 
 export const getCoreNodesMap = memo<Record<string, NodeDefinition>>(() => {
@@ -102,14 +98,9 @@ export const getCoreNodesMap = memo<Record<string, NodeDefinition>>(() => {
     WaitAll.Description,
     Counter,
 
-    ...getCoreStringConversions(getCoreValuesMap())
+    ...getCoreStringConversions(getCoreValuesMap()),
   ];
-  return Object.fromEntries(
-    nodeDefinitions.map((nodeDefinition) => [
-      nodeDefinition.typeName,
-      nodeDefinition
-    ])
-  );
+  return Object.fromEntries(nodeDefinitions.map((nodeDefinition) => [nodeDefinition.typeName, nodeDefinition]));
 });
 
 export const registerCoreProfile = (registry: IRegistry): IRegistry => {
@@ -117,6 +108,6 @@ export const registerCoreProfile = (registry: IRegistry): IRegistry => {
   return {
     values,
     nodes: { ...registry.nodes, ...getCoreNodesMap() },
-    dependencies: { ...registry.dependencies }
+    dependencies: { ...registry.dependencies },
   };
 };

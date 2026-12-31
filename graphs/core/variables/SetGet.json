@@ -21,7 +21,7 @@
     {
       "type": "variable/set",
       "configuration": {
-        "variableId": 0 
+        "variableId": 0
       },
       "id": "1",
       "parameters": {
@@ -39,7 +39,7 @@
     {
       "type": "variable/get",
       "configuration": {
-        "variableId": 0 
+        "variableId": 0
       },
       "id": "2"
     },

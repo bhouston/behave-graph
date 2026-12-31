@@ -3,10 +3,7 @@ import { isFunctionNode } from '../Nodes/NodeInstance.js';
 import { Socket } from '../Sockets/Socket.js';
 import { Engine } from './Engine.js';
 
-export function resolveSocketValue(
-  engine: Engine,
-  inputSocket: Socket
-): number {
+export function resolveSocketValue(engine: Engine, inputSocket: Socket): number {
   // if it has no links, leave value on input socket alone.
   if (inputSocket.links.length === 0) {
     return 0;
@@ -16,22 +13,17 @@ export function resolveSocketValue(
 
   const upstreamLink = inputSocket.links[0];
   // caching the target node + socket here increases engine performance by 8% on average.  This is a hotspot.
-  if (
-    upstreamLink._targetNode === undefined ||
-    upstreamLink._targetSocket === undefined
-  ) {
+  if (upstreamLink._targetNode === undefined || upstreamLink._targetSocket === undefined) {
     Assert.mustBeTrue(inputSocket.links.length === 1);
 
     // if upstream node is an eval, we just return its last value.
     upstreamLink._targetNode = nodes[upstreamLink.nodeId];
     // what is inputSocket connected to?
     upstreamLink._targetSocket = upstreamLink._targetNode.outputs.find(
-      (socket) => socket.name === upstreamLink.socketName
+      (socket) => socket.name === upstreamLink.socketName,
     );
     if (upstreamLink._targetSocket === undefined) {
-      throw new Error(
-        `can not find socket with the name ${upstreamLink.socketName}`
-      );
+      throw new Error(`can not find socket with the name ${upstreamLink.socketName}`);
     }
   }
 

@@ -1,22 +1,15 @@
 import { IQueryableRegistry } from '@behave-graph/core';
 import { useMemo } from 'react';
 
-export const toQueryableDefinitions = <T>(definitionsMap: {
-  [id: string]: T;
-}): IQueryableRegistry<T> => ({
+export const toQueryableDefinitions = <T>(definitionsMap: { [id: string]: T }): IQueryableRegistry<T> => ({
   get: (id: string) => definitionsMap[id],
   getAll: () => Object.values(definitionsMap),
   getAllNames: () => Object.keys(definitionsMap),
-  contains: (id: string) => definitionsMap[id] !== undefined
+  contains: (id: string) => definitionsMap[id] !== undefined,
 });
 
-export const useQueryableDefinitions = <T>(definitionsMap: {
-  [id: string]: T;
-}): IQueryableRegistry<T> => {
-  const queriableDefinitions = useMemo(
-    () => toQueryableDefinitions(definitionsMap),
-    [definitionsMap]
-  );
+export const useQueryableDefinitions = <T>(definitionsMap: { [id: string]: T }): IQueryableRegistry<T> => {
+  const queriableDefinitions = useMemo(() => toQueryableDefinitions(definitionsMap), [definitionsMap]);
 
   return queriableDefinitions;
 };

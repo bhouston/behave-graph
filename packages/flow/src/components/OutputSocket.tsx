@@ -13,12 +13,7 @@ export type OutputSocketProps = {
   specJSON: NodeSpecJSON[];
 } & OutputSocketSpecJSON;
 
-export default function OutputSocket({
-  specJSON,
-  connected,
-  valueType,
-  name
-}: OutputSocketProps) {
+export default function OutputSocket({ specJSON, connected, valueType, name }: OutputSocketProps) {
   const instance = useReactFlow();
   const isFlowSocket = valueType === 'flow';
   let colorName = valueTypeColorMap[valueType];
@@ -27,28 +22,19 @@ export default function OutputSocket({
   }
   // @ts-ignore
   const [backgroundColor, borderColor] = colors[colorName];
-  const showName = isFlowSocket === false || name !== 'flow';
+  const showName = !isFlowSocket || name !== 'flow';
 
   return (
     <div className="flex grow items-center justify-end h-7">
       {showName && <div className="capitalize">{name}</div>}
-      {isFlowSocket && (
-        <FontAwesomeIcon
-          icon={faCaretRight}
-          color="#ffffff"
-          size="lg"
-          className="ml-1"
-        />
-      )}
+      {isFlowSocket && <FontAwesomeIcon icon={faCaretRight} color="#ffffff" size="lg" className="ml-1" />}
 
       <Handle
         id={name}
         type="source"
         position={Position.Right}
         className={cx(borderColor, connected ? backgroundColor : 'bg-gray-800')}
-        isValidConnection={(connection: Connection) =>
-          isValidConnection(connection, instance, specJSON)
-        }
+        isValidConnection={(connection: Connection) => isValidConnection(connection, instance, specJSON)}
       />
     </div>
   );

@@ -1,10 +1,4 @@
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync
-} from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { title } from 'case';
@@ -19,9 +13,7 @@ ${graph}
 
 const getExamplesRecursive = (dir: string): string[] => {
   const files = readdirSync(dir);
-  const examples = files
-    .filter((file) => file.endsWith('.json'))
-    .map((file) => join(dir, file));
+  const examples = files.filter((file) => file.endsWith('.json')).map((file) => join(dir, file));
 
   const dirs = files.filter((file) => !file.endsWith('.json'));
 
@@ -48,16 +40,13 @@ export default (examplesDir: string, outDir: string) => {
     "type": "generated-index"
   }
 }
-`
+`,
   );
   const examples = getExamplesRecursive(examplesDir);
 
   examples.forEach((example) => {
     const fileContent = readFileSync(example, 'utf-8');
-    const filePath = join(
-      outDir,
-      example.replace(examplesDir, '').replace('.json', '.mdx')
-    );
+    const filePath = join(outDir, example.replace(examplesDir, '').replace('.json', '.mdx'));
     const dirName = dirname(filePath);
 
     if (!existsSync(dirName)) {
@@ -66,12 +55,6 @@ export default (examplesDir: string, outDir: string) => {
     }
 
     console.log('Writing file', filePath);
-    writeFileSync(
-      filePath,
-      exampleTemplate(
-        filePath.split('/').pop()!.replace('.mdx', ''),
-        fileContent
-      )
-    );
+    writeFileSync(filePath, exampleTemplate(filePath.split('/').pop()!.replace('.mdx', ''), fileContent));
   });
 };

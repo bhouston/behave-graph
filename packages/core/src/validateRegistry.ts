@@ -4,9 +4,6 @@ import { validateValueRegistry } from './Values/Validation/validateValueRegistry
 
 export function validateRegistry(registry: IRegistry): string[] {
   const errorList: string[] = [];
-  errorList.push(
-    ...validateValueRegistry(registry.values),
-    ...validateNodeRegistry(registry)
-  );
+  errorList.push(...validateValueRegistry(registry.values), ...validateNodeRegistry(registry));
   return errorList;
 }

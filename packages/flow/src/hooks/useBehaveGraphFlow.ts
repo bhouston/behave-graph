@@ -1,5 +1,5 @@
 import { GraphJSON, NodeSpecJSON } from '@behave-graph/core';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useEdgesState, useNodesState } from 'reactflow';
 
 import { behaveToFlow } from '../transformers/behaveToFlow.js';
@@ -21,12 +21,12 @@ export const fetchBehaviorGraphJson = async (url: string) =>
  */
 export const useBehaveGraphFlow = ({
   initialGraphJson,
-  specJson
+  specJson,
 }: {
   initialGraphJson: GraphJSON;
   specJson: NodeSpecJSON[] | undefined;
 }) => {
-  const [graphJson, setStoredGraphJson] = useState<GraphJSON | undefined>();
+  const [loadedGraph, setStoredGraphJson] = useState<GraphJSON | undefined>();
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
@@ -36,7 +36,7 @@ export const useBehaveGraphFlow = ({
 
       const [nodes, edges] = behaveToFlow(graphJson);
 
-      if (hasPositionMetaData(graphJson) === false) {
+      if (!hasPositionMetaData(graphJson)) {
         autoLayout(nodes, edges);
       }
 
@@ -44,23 +44,23 @@ export const useBehaveGraphFlow = ({
       setEdges(edges);
       setStoredGraphJson(graphJson);
     },
-    [setEdges, setNodes]
+    [setEdges, setNodes],
   );
 
   useEffect(() => {
     if (!initialGraphJson) return;
+    // Synchronize the React Flow stores when the caller replaces the graph.
+    // oxlint-disable-next-line react/set-state-in-effect
     setGraphJson(initialGraphJson);
   }, [initialGraphJson, setGraphJson]);
 
-  useEffect(() => {
-    if (!specJson) return;
-    // when nodes and edges are updated, update the graph json with the flow to behave behavior
-    const graphJson = flowToBehave(nodes, edges, specJson);
-    setStoredGraphJson(graphJson);
-  }, [nodes, edges, specJson]);
+  const graphJson = useMemo(
+    () => (specJson ? flowToBehave(nodes, edges, specJson) : loadedGraph),
+    [nodes, edges, specJson, loadedGraph],
+  );
 
   const nodeTypes = useCustomNodeTypes({
-    specJson
+    specJson,
   });
 
   return {
@@ -70,6 +70,6 @@ export const useBehaveGraphFlow = ({
     onNodesChange,
     setGraphJson,
     graphJson,
-    nodeTypes
+    nodeTypes,
   };
 };

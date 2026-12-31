@@ -8,13 +8,10 @@ import {
   NodeJSON,
   NodeParameterJSON,
   ValueJSON,
-  VariableJSON
+  VariableJSON,
 } from './GraphJSON.js';
 
-export function writeGraphToJSON(
-  graph: GraphInstance,
-  registry: IRegistry
-): GraphJSON {
+export function writeGraphToJSON(graph: GraphInstance, registry: IRegistry): GraphJSON {
   const graphJson: GraphJSON = {};
 
   if (Object.keys(graph.metadata).length > 0) {
@@ -25,7 +22,7 @@ export function writeGraphToJSON(
   Object.values(graph.customEvents).forEach((customEvent) => {
     const customEventJson: CustomEventJSON = {
       name: customEvent.name,
-      id: customEvent.id
+      id: customEvent.id,
     };
     if (customEvent.label.length > 0) {
       customEventJson.label = customEvent.label;
@@ -36,7 +33,7 @@ export function writeGraphToJSON(
         parametersJson.push({
           name: parameter.name,
           valueTypeName: parameter.valueTypeName,
-          defaultValue: parameter.value
+          defaultValue: parameter.value as ValueJSON,
         });
       });
       customEventJson.parameters = parametersJson;
@@ -56,9 +53,7 @@ export function writeGraphToJSON(
       valueTypeName: variable.valueTypeName,
       name: variable.name,
       id: variable.id,
-      initialValue: registry.values[variable.valueTypeName]?.serialize(
-        variable.initialValue
-      )
+      initialValue: registry.values[variable.valueTypeName]?.serialize(variable.initialValue),
     };
     if (variable.label.length > 0) {
       variableJson.label = variable.label;
@@ -76,12 +71,12 @@ export function writeGraphToJSON(
   Object.entries(graph.nodes).forEach(([id, node]) => {
     const nodeJson: NodeJSON = {
       type: node.description.typeName,
-      id
+      id,
     };
     if (node.label && node.label.length > 0) {
       nodeJson.label = node.label;
     }
-    if (Object.keys(node.metadata).length > 0) {
+    if (node.metadata && Object.keys(node.metadata).length > 0) {
       nodeJson.metadata = node.metadata;
     }
     if (Object.keys(node.description.configuration).length > 0) {
@@ -100,22 +95,18 @@ export function writeGraphToJSON(
 
       if (inputSocket.links.length === 0) {
         parameterJson = {
-          value: registry.values[inputSocket.valueTypeName]?.serialize(
-            inputSocket.value
-          )
+          value: registry.values[inputSocket.valueTypeName]?.serialize(inputSocket.value),
         };
       } else if (inputSocket.links.length === 1) {
         const link = inputSocket.links[0];
         parameterJson = {
           link: {
             nodeId: link.nodeId,
-            socket: link.socketName
-          }
+            socket: link.socketName,
+          },
         };
       } else {
-        throw new Error(
-          `should not get here, inputSocket.links.length = ${inputSocket.links.length} > 1`
-        );
+        throw new Error(`should not get here, inputSocket.links.length = ${inputSocket.links.length} > 1`);
       }
       parametersJson[inputSocket.name] = parameterJson;
     });
@@ -132,7 +123,7 @@ export function writeGraphToJSON(
 
       const linkJson = {
         nodeId: outputSocket.links[0].nodeId,
-        socket: outputSocket.links[0].socketName
+        socket: outputSocket.links[0].socketName,
       };
 
       flowsJson[outputSocket.name] = linkJson;

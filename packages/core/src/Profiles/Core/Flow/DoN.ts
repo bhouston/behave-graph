@@ -1,7 +1,4 @@
-import {
-  makeFlowNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 
 // based on Unreal Engine Blueprint DoN node
 
@@ -13,16 +10,16 @@ export const DoN = makeFlowNodeDefinition({
     flow: 'flow',
     n: {
       valueType: 'integer',
-      defaultValue: 1
+      defaultValue: 1,
     },
-    reset: 'flow'
+    reset: 'flow',
   },
   out: {
     flow: 'flow',
-    count: 'integer'
+    count: 'integer',
   },
   initialState: {
-    count: 0
+    count: 0,
   },
   triggered: ({ commit, read, write, triggeringSocketName, state }) => {
     if (triggeringSocketName === 'reset') {
@@ -35,5 +32,5 @@ export const DoN = makeFlowNodeDefinition({
       return { count: state.count + 1 };
     }
     return state;
-  }
+  },
 });

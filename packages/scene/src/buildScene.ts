@@ -1,13 +1,5 @@
 import { Choices, EventEmitter } from '@behave-graph/core';
-import {
-  Event,
-  Material,
-  MeshBasicMaterial,
-  Object3D,
-  Quaternion,
-  Vector3,
-  Vector4
-} from 'three';
+import { Material, MeshBasicMaterial, Object3D, Quaternion, Vector3, Vector4 } from 'three';
 import { GLTF } from 'three-stdlib';
 
 import { IScene } from './Abstractions/IScene.js';
@@ -18,7 +10,7 @@ import { Vec4 } from './Values/Internal/Vec4.js';
 enum Resource {
   nodes = 'nodes',
   materials = 'materials',
-  animations = 'animations'
+  animations = 'animations',
 }
 
 function toVec3(value: Vector3): Vec3 {
@@ -38,8 +30,7 @@ export declare type ObjectMap = {
 };
 
 const shortPathRegEx = /^\/?(?<resource>[^/]+)\/(?<index>\d+)$/;
-const jsonPathRegEx =
-  /^\/?(?<resource>[^/]+)\/(?<index>\d+)\/(?<property>[^/]+)$/;
+const jsonPathRegEx = /^\/?(?<resource>[^/]+)\/(?<index>\d+)\/(?<property>[^/]+)$/;
 
 export type Optional<T> = {
   [K in keyof T]: T[K] | undefined;
@@ -51,15 +42,12 @@ export type Path = {
   property: string;
 };
 
-export function toJsonPathString(
-  { index, property, resource: resourceType }: Optional<Path>,
-  short: boolean
-) {
+export function toJsonPathString({ index, property, resource: resourceType }: Optional<Path>, short: boolean) {
   if (short) {
-    if (!resourceType || typeof index === undefined) return;
+    if (!resourceType || index === undefined) return;
     return `${resourceType}/${index}`;
   } else {
-    if (!resourceType || typeof index === undefined || !property) return;
+    if (!resourceType || index === undefined || !property) return;
     return `${resourceType}/${index}/${property}`;
   }
 }
@@ -69,23 +57,20 @@ export function parseJsonPath(jsonPath: string, short = false): Path {
   const regex = short ? shortPathRegEx : jsonPathRegEx;
   const matches = regex.exec(jsonPath);
   if (matches === null) throw new Error(`can not parse jsonPath: ${jsonPath}`);
-  if (matches.groups === undefined)
-    throw new Error(`can not parse jsonPath (no groups): ${jsonPath}`);
+  if (matches.groups === undefined) throw new Error(`can not parse jsonPath (no groups): ${jsonPath}`);
   return {
     resource: matches.groups.resource as Resource,
     index: +matches.groups.index,
-    property: matches.groups.property
+    property: matches.groups.property,
   };
 }
 
 export function applyPropertyToModel(
   { resource, index, property }: Path,
   gltf: GLTF & ObjectMap,
-  value: any,
+  value: unknown,
   properties: Properties,
-  setActiveAnimations:
-    | ((animation: string, active: boolean) => void)
-    | undefined
+  setActiveAnimations: ((animation: string, active: boolean) => void) | undefined,
 ) {
   const nodeName = getResourceName({ resource, index }, properties);
   if (!nodeName) throw new Error(`could not get node at index ${index}`);
@@ -116,9 +101,7 @@ export function applyPropertyToModel(
 
   if (resource === Resource.animations) {
     if (!setActiveAnimations) {
-      console.error(
-        'cannot apply animation property without setActiveAnimations'
-      );
+      console.error('cannot apply animation property without setActiveAnimations');
       return;
     }
 
@@ -126,21 +109,14 @@ export function applyPropertyToModel(
     return;
   }
 
-  console.error(`unknown resource type ${resource}`);
+  console.error(`unknown resource type ${String(resource)}`);
 }
 
-const getResourceName = (
-  { resource, index }: Pick<Path, 'resource' | 'index'>,
-  properties: Properties
-) => {
+const getResourceName = ({ resource, index }: Pick<Path, 'resource' | 'index'>, properties: Properties) => {
   return properties[resource]?.options[index].name;
 };
 
-const getPropertyFromModel = (
-  { resource, index, property }: Path,
-  gltf: GLTF & ObjectMap,
-  properties: Properties
-) => {
+const getPropertyFromModel = ({ resource, index, property }: Path, gltf: GLTF & ObjectMap, properties: Properties) => {
   if (resource === Resource.nodes) {
     const nodeName = getResourceName({ resource, index }, properties);
     if (!nodeName) throw new Error(`could not get node at index ${index}`);
@@ -157,7 +133,7 @@ const getPropertyFromModel = (
   }
 };
 
-function applyNodeModifier(property: string, objectRef: Object3D, value: any) {
+function applyNodeModifier(property: string, objectRef: Object3D, value: unknown) {
   switch (property) {
     case 'visible': {
       objectRef.visible = value as boolean;
@@ -182,11 +158,7 @@ function applyNodeModifier(property: string, objectRef: Object3D, value: any) {
   }
 }
 
-function applyMaterialModifier(
-  property: string,
-  materialRef: Material,
-  value: any
-) {
+function applyMaterialModifier(property: string, materialRef: Material, value: unknown) {
   switch (property) {
     case 'color': {
       const basic = materialRef as MeshBasicMaterial;
@@ -201,7 +173,7 @@ function applyMaterialModifier(
   }
 }
 
-function getPropertyValue(property: string, objectRef: Object3D<Event>) {
+function getPropertyValue(property: string, objectRef: Object3D) {
   switch (property) {
     case 'visible': {
       return objectRef.visible;
@@ -240,13 +212,7 @@ export type ParsableScene = GLTF &
   };
 
 export const extractProperties = (gltf: ParsableScene): Properties => {
-  const nodeProperties = [
-    'visible',
-    'translation',
-    'scale',
-    'rotation',
-    'color'
-  ];
+  const nodeProperties = ['visible', 'translation', 'scale', 'rotation', 'color'];
   const animationProperties = ['playing'];
   const materialProperties = ['color'];
 
@@ -254,15 +220,15 @@ export const extractProperties = (gltf: ParsableScene): Properties => {
 
   const nodeOptions = gltfJson.nodes?.map(({ name }, index) => ({
     name: name || index.toString(),
-    index
+    index,
   }));
   const materialOptions = gltfJson.materials?.map(({ name }, index) => ({
     name: name || index.toString(),
-    index
+    index,
   }));
   const animationOptions = gltf.animations?.map(({ name }, index) => ({
     name: name || index.toString(),
-    index
+    index,
   }));
 
   const properties: Properties = {};
@@ -272,14 +238,14 @@ export const extractProperties = (gltf: ParsableScene): Properties => {
   if (materialOptions) {
     properties.materials = {
       options: materialOptions,
-      properties: materialProperties
+      properties: materialProperties,
     };
   }
 
   if (animationOptions) {
     properties.animations = {
       options: animationOptions,
-      properties: animationProperties
+      properties: animationProperties,
     };
   }
 
@@ -290,20 +256,17 @@ function createPropertyChoice(
   resource: string,
   name: string,
   property: string,
-  index: number
-): { text: string; value: any } {
+  index: number,
+): { text: string; value: unknown } {
   return {
     text: `${resource}/${name}/${property}`,
-    value: `${resource}/${index}/${property}`
+    value: `${resource}/${index}/${property}`,
   };
 }
 
-function generateChoicesForProperty(
-  property: ResourceProperties | undefined,
-  resource: Resource
-) {
+function generateChoicesForProperty(property: ResourceProperties | undefined, resource: Resource) {
   if (!property) return [];
-  const choices: { text: string; value: any }[] = [];
+  const choices: { text: string; value: unknown }[] = [];
 
   property.options.forEach(({ index, name }) => {
     property.properties.forEach((property) => {
@@ -315,22 +278,22 @@ function generateChoicesForProperty(
 }
 
 export function generateSettableChoices(properties: Properties): Choices {
-  const choices: { text: string; value: any }[] = [
+  const choices: { text: string; value: unknown }[] = [
     ...generateChoicesForProperty(properties.nodes, Resource.nodes),
     ...generateChoicesForProperty(properties.materials, Resource.materials),
-    ...generateChoicesForProperty(properties.animations, Resource.animations)
+    ...generateChoicesForProperty(properties.animations, Resource.animations),
   ];
 
   return choices;
 }
 
 export function generateRaycastableChoices(properties: Properties): Choices {
-  const choices: { text: string; value: any }[] = [];
+  const choices: { text: string; value: unknown }[] = [];
 
   properties.nodes?.options.forEach(({ index, name }) => {
     choices.push({
       text: `nodes/${name}`,
-      value: `nodes/${index}`
+      value: `nodes/${index}`,
     });
   });
 
@@ -352,79 +315,64 @@ export type OnClickListeners = {
 export const buildScene = ({
   gltf,
   setOnClickListeners,
-  setActiveAnimations
+  setActiveAnimations,
 }: {
   gltf: GLTF & ObjectMap;
-  setOnClickListeners:
-    | ((cb: (existing: OnClickListeners) => OnClickListeners) => void)
-    | undefined;
-  setActiveAnimations:
-    | ((animation: string, active: boolean) => void)
-    | undefined;
+  setOnClickListeners: ((cb: (existing: OnClickListeners) => OnClickListeners) => void) | undefined;
+  setActiveAnimations: ((animation: string, active: boolean) => void) | undefined;
 }) => {
   const properties = extractProperties(gltf);
 
   const onSceneChanged = new EventEmitter<void>();
 
-  const addOnClickedListener = (
-    jsonPath: string,
-    callback: (jsonPath: string) => void
-  ) => {
+  const addOnClickedListener = (jsonPath: string, callback: (jsonPath: string) => void) => {
     if (!setOnClickListeners) return;
     const path = parseJsonPath(jsonPath, true);
 
     setOnClickListeners((existing) => {
       const listenersForPath = existing[jsonPath] || {
         path,
-        elementName: getResourceName(
-          { resource: path.resource, index: path.index },
-          properties
-        ),
-        callbacks: []
+        elementName: getResourceName({ resource: path.resource, index: path.index }, properties),
+        callbacks: [],
       };
 
       const updatedListeners: OnClickListener = {
         ...listenersForPath,
-        callbacks: [...listenersForPath.callbacks, callback]
+        callbacks: [...listenersForPath.callbacks, callback],
       };
 
       const result: OnClickListeners = {
         ...existing,
-        [jsonPath]: updatedListeners
+        [jsonPath]: updatedListeners,
       };
 
       return result;
     });
   };
 
-  const removeOnClickedListener = (
-    jsonPath: string,
-    callback: (jsonPath: string) => void
-  ) => {
+  const removeOnClickedListener = (jsonPath: string, callback: (jsonPath: string) => void) => {
     if (!setOnClickListeners) return;
     setOnClickListeners((existing) => {
       const listenersForPath = existing[jsonPath];
 
       if (!listenersForPath) return existing;
 
-      const updatedCallbacks = listenersForPath.callbacks.filter(
-        (x) => x !== callback
-      );
+      const updatedCallbacks = listenersForPath.callbacks.filter((x) => x !== callback);
 
       if (updatedCallbacks.length > 0) {
         const updatedListeners = {
           ...listenersForPath,
-          callback: updatedCallbacks
+          callback: updatedCallbacks,
         };
 
         return {
           ...existing,
-          [jsonPath]: updatedListeners
+          [jsonPath]: updatedListeners,
         };
       }
 
       const result = {
-        ...existing
+        ...existing,
       };
 
       delete result[jsonPath];
@@ -433,13 +381,13 @@ export const buildScene = ({
     });
   };
 
-  const getProperty = (jsonPath: string, valueTypeName: string) => {
+  const getProperty = (jsonPath: string, _valueTypeName: string) => {
     const path = parseJsonPath(jsonPath);
 
     return getPropertyFromModel(path, gltf, properties);
   };
 
-  const setProperty = (jsonPath: string, valueTypeName: string, value: any) => {
+  const setProperty = (jsonPath: string, valueTypeName: string, value: unknown) => {
     const path = parseJsonPath(jsonPath);
 
     applyPropertyToModel(path, gltf, value, properties, setActiveAnimations);
@@ -450,15 +398,11 @@ export const buildScene = ({
   const settableChoices = generateSettableChoices(properties);
   const raycastableChoices = generateRaycastableChoices(properties);
 
-  const addOnSceneChangedListener: IScene['addOnSceneChangedListener'] = (
-    listener
-  ) => {
+  const addOnSceneChangedListener: IScene['addOnSceneChangedListener'] = (listener) => {
     onSceneChanged.addListener(listener);
   };
 
-  const removeOnSceneChangedListener: IScene['removeOnSceneChangedListener'] = (
-    listener
-  ) => {
+  const removeOnSceneChangedListener: IScene['removeOnSceneChangedListener'] = (listener) => {
     onSceneChanged.removeListener(listener);
   };
 
@@ -470,7 +414,7 @@ export const buildScene = ({
     addOnClickedListener,
     removeOnClickedListener,
     addOnSceneChangedListener,
-    removeOnSceneChangedListener
+    removeOnSceneChangedListener,
   };
 
   return scene;

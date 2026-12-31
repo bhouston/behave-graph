@@ -1,25 +1,19 @@
 {
   "name": "@behave-graph/flow",
   "version": "0.9.12",
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "main": "./dist/index.js",
   "source": "./src/index.ts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
-    "build:css": "npx postcss src/styles.css -o dist/styles.css",
+    "build:css": "postcss src/styles.css -o dist/styles.css",
     "build:tsc": "tsc",
-    "build": "npm run build:tsc && npm run build:css",
-    "dev": "npx postcss src/styles.css -o dist/styles.css --watch & tsc --watch",
-    "test": "jest"
-  },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^5.16.4",
-    "@testing-library/react": "^13.3.0",
-    "@testing-library/user-event": "^13.5.0",
-    "@types/uuid": "^8.3.4"
+    "build": "pnpm build:tsc && pnpm build:css",
+    "dev": "postcss src/styles.css -o dist/styles.css --watch & tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@behave-graph/core": "*",
+    "@behave-graph/core": "workspace:^",
     "@fortawesome/fontawesome-svg-core": "^6.1.2",
     "@fortawesome/free-solid-svg-icons": "^6.1.2",
     "@fortawesome/react-fontawesome": "^0.2.0",
@@ -27,7 +21,15 @@
     "downshift": "^6.1.7",
     "uuid": "^8.3.2"
   },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^5.16.4",
+    "@testing-library/react": "^13.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@types/uuid": "^8.3.4"
+  },
   "peerDependencies": {
+    "react": "^18",
+    "react-dom": "^18",
     "reactflow": "^11.1.1"
   }
 }

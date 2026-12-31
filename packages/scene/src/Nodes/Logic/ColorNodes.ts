@@ -11,7 +11,7 @@ import {
   vec3Mix,
   vec3MultiplyByScalar,
   vec3Negate,
-  vec3Subtract
+  vec3Subtract,
 } from '../../Values/Internal/Vec3.js';
 
 export const Constant = makeInNOutFunctionDesc({
@@ -19,7 +19,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Color',
   in: ['color'],
   out: 'color',
-  exec: (a: Vec3) => a
+  exec: (a: Vec3) => a,
 });
 
 export const Create = makeInNOutFunctionDesc({
@@ -27,7 +27,7 @@ export const Create = makeInNOutFunctionDesc({
   label: 'RGB To Color',
   in: [{ r: 'float' }, { g: 'float' }, { b: 'float' }],
   out: 'color',
-  exec: (r: number, g: number, b: number) => new Vec3(r, g, b)
+  exec: (r: number, g: number, b: number) => new Vec3(r, g, b),
 });
 
 export const Elements = makeInNOutFunctionDesc({
@@ -37,7 +37,7 @@ export const Elements = makeInNOutFunctionDesc({
   out: [{ r: 'float' }, { g: 'float' }, { b: 'float' }],
   exec: (a: Vec3) => {
     return { r: a.x, g: a.y, b: a.z };
-  }
+  },
 });
 
 export const Add = makeInNOutFunctionDesc({
@@ -45,7 +45,7 @@ export const Add = makeInNOutFunctionDesc({
   label: '+',
   in: ['color', 'color'],
   out: 'color',
-  exec: vec3Add
+  exec: vec3Add,
 });
 
 export const Subtract = makeInNOutFunctionDesc({
@@ -53,7 +53,7 @@ export const Subtract = makeInNOutFunctionDesc({
   label: '-',
   in: ['color', 'color'],
   out: 'color',
-  exec: vec3Subtract
+  exec: vec3Subtract,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -61,7 +61,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: '-',
   in: ['color'],
   out: 'color',
-  exec: vec3Negate
+  exec: vec3Negate,
 });
 
 export const Scale = makeInNOutFunctionDesc({
@@ -69,7 +69,7 @@ export const Scale = makeInNOutFunctionDesc({
   label: '×',
   in: ['color', 'float'],
   out: 'color',
-  exec: vec3MultiplyByScalar
+  exec: vec3MultiplyByScalar,
 });
 
 export const Mix = makeInNOutFunctionDesc({
@@ -77,7 +77,7 @@ export const Mix = makeInNOutFunctionDesc({
   label: '÷',
   in: [{ a: 'color' }, { b: 'color' }, { t: 'float' }],
   out: 'color',
-  exec: vec3Mix
+  exec: vec3Mix,
 });
 
 export const HslToColor = makeInNOutFunctionDesc({
@@ -85,7 +85,7 @@ export const HslToColor = makeInNOutFunctionDesc({
   label: 'HSL to Color',
   in: ['vec3'],
   out: 'color',
-  exec: hslToRGB
+  exec: hslToRGB,
 });
 
 export const ColorToHsl = makeInNOutFunctionDesc({
@@ -93,7 +93,7 @@ export const ColorToHsl = makeInNOutFunctionDesc({
   label: 'Color to HSL',
   in: ['color'],
   out: 'vec3',
-  exec: rgbToHSL
+  exec: rgbToHSL,
 });
 
 export const HexToColor = makeInNOutFunctionDesc({
@@ -101,7 +101,7 @@ export const HexToColor = makeInNOutFunctionDesc({
   label: 'HEX to Color',
   in: ['float'],
   out: 'color',
-  exec: hexToRGB
+  exec: hexToRGB,
 });
 
 export const ColorToHex = makeInNOutFunctionDesc({
@@ -109,7 +109,7 @@ export const ColorToHex = makeInNOutFunctionDesc({
   label: 'Color to HEX',
   in: ['color'],
   out: 'float',
-  exec: rgbToHex
+  exec: rgbToHex,
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -117,5 +117,5 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: [{ a: 'color' }, { b: 'color' }, { tolerance: 'float' }],
   out: 'boolean',
-  exec: vec3Equals
+  exec: vec3Equals,
 });

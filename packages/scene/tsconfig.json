@@ -4,6 +4,7 @@
   "exclude": ["**/*.test.ts"],
   "compilerOptions": {
     "jsx": "react-jsx",
-    "outDir": "dist"
+    "outDir": "dist",
+    "rootDir": "src"
   }
 }

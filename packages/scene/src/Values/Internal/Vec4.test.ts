@@ -10,7 +10,7 @@ import {
   vec4Parse,
   vec4Subtract,
   vec4ToArray,
-  vec4ToString
+  vec4ToString,
 } from './Vec4.js';
 
 describe('vec4 value type', () => {

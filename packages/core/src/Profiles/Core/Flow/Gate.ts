@@ -1,7 +1,4 @@
-import {
-  makeFlowNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 
 // based on Unreal Engine Blueprint Gate node
 
@@ -14,14 +11,14 @@ export const Gate = makeFlowNodeDefinition({
     open: 'flow',
     close: 'flow',
     toggle: 'flow',
-    startClosed: 'boolean'
+    startClosed: 'boolean',
   },
   out: {
-    flow: 'flow'
+    flow: 'flow',
   },
   initialState: {
     isInitialized: false,
-    isClosed: true
+    isClosed: true,
   },
   triggered: ({ commit, read, triggeringSocketName, state }) => {
     let isClosed = state.isClosed;
@@ -48,14 +45,12 @@ export const Gate = makeFlowNodeDefinition({
         isClosed = !isClosed;
         break;
       default:
-        throw new Error(
-          `Unexpected triggering socket: ${triggeringSocketName}`
-        );
+        throw new Error(`Unexpected triggering socket: ${triggeringSocketName}`);
     }
 
     return {
       isClosed,
-      isInitialized
+      isInitialized,
     };
-  }
+  },
 });

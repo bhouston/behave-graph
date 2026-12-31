@@ -1,21 +1,11 @@
 {
-  "eslint.probe": ["javascript", "javascriptreact", "typescript", "json"],
+  "editor.rulers": [120],
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
   "editor.formatOnPaste": true,
-  "cSpell.words": [
-    "fontawesome",
-    "fortawesome",
-    "GLTF",
-    "interruptible",
-    "lerp",
-    "Nullary",
-    "outfile",
-    "reactflow",
-    "reserialization",
-    "reserialized",
-    "Slerp",
-    "threeify"
-  ],
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.codeActionsOnSave": ["source.formatDocument", "source.fixAll.eslint"]
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
+  "oxc.useExecPath": true
 }

@@ -12,7 +12,7 @@ import {
   readGraphFromJSON,
   registerCoreProfile,
   validateGraph,
-  validateRegistry
+  validateRegistry,
 } from '@behave-graph/core';
 import { DummyScene, registerSceneProfile } from '@behave-graph/scene';
 import { program } from 'commander';
@@ -30,13 +30,7 @@ type ProgramOptions = {
   iterations: string;
 };
 
-async function execGraph({
-  jsonPattern,
-  programOptions
-}: {
-  jsonPattern: string;
-  programOptions: ProgramOptions;
-}) {
+async function execGraph({ jsonPattern, programOptions }: { jsonPattern: string; programOptions: ProgramOptions }) {
   const registry = registerSceneProfile(
     registerCoreProfile({
       values: {},
@@ -44,20 +38,20 @@ async function execGraph({
       dependencies: {
         ILogger: new DefaultLogger(),
         ILifecycleEventEmitter: new ManualLifecycleEventEmitter(),
-        IScene: new DummyScene()
-      }
-    })
+        IScene: new DummyScene(),
+      },
+    }),
   );
 
   if (programOptions.logLevel) {
-    Logger.logLevel = programOptions.logLevel as LogLevel;
+    Logger.logLevel = programOptions.logLevel;
   }
   const graphJsonPath = jsonPattern;
   Logger.verbose(`reading behavior graph: ${graphJsonPath}`);
   const textFile = await fs.readFile(graphJsonPath);
   const graph = readGraphFromJSON({
     graphJson: JSON.parse(textFile.toString('utf8')),
-    registry
+    registry,
   });
   graph.name = graphJsonPath;
 
@@ -82,20 +76,15 @@ async function execGraph({
 
   // do not log at all to the verbose if not verbose is not enabled, makes a big performance difference.
   if (programOptions.logLevel === LogLevel.Verbose) {
-    engine.onNodeExecutionStart.addListener((node) =>
-      Logger.verbose(`<< ${node.description.typeName} >> START`)
-    );
-    engine.onNodeExecutionEnd.addListener((node) =>
-      Logger.verbose(`<< ${node.description.typeName} >> END`)
-    );
+    engine.onNodeExecutionStart.addListener((node) => Logger.verbose(`<< ${node.description.typeName} >> START`));
+    engine.onNodeExecutionEnd.addListener((node) => Logger.verbose(`<< ${node.description.typeName} >> END`));
   }
 
   if (programOptions.dryRun) {
     return;
   }
 
-  const lifecycleEventEmitter = registry.dependencies
-    .ILifecycleEventEmitter! as ILifecycleEventEmitter;
+  const lifecycleEventEmitter = registry.dependencies.ILifecycleEventEmitter! as ILifecycleEventEmitter;
   const startTime = Date.now();
   if (lifecycleEventEmitter.startEvent.listenerCount > 0) {
     Logger.verbose('triggering start event');
@@ -127,11 +116,9 @@ async function execGraph({
 
   const deltaTime = Date.now() - startTime;
   Logger.verbose(
-    `profile results: ${engine.executionSteps} nodes executed in ${
-      deltaTime / 1000
-    } seconds, at a rate of ${Math.round(
-      (engine.executionSteps * 1000) / deltaTime
-    )} steps/second`
+    `profile results: ${engine.executionSteps} nodes executed in ${deltaTime / 1000} seconds, at a rate of ${Math.round(
+      (engine.executionSteps * 1000) / deltaTime,
+    )} steps/second`,
   );
 
   engine.dispose();
@@ -145,10 +132,7 @@ export const main = async () => {
     .option('-l, --logLevel <logLevel>', `trace node execution`, '1')
     .option('-p, --profile', `profile execution time`)
     .option('-d, --dryRun', `do not run graph`)
-    .option(
-      '-u, --upgrade',
-      `write json graph back to read location, upgrading format`
-    )
+    .option('-u, --upgrade', `write json graph back to read location, upgrading format`)
     .option('-i, --iterations <iterations>', 'number of tick iterations', '5');
 
   program.parse(process.argv);

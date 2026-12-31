@@ -8,10 +8,7 @@ export type ClearModalProps = {
   onClose: () => void;
 };
 
-export const ClearModal: React.FC<ClearModalProps> = ({
-  open = false,
-  onClose
-}) => {
+export const ClearModal: React.FC<ClearModalProps> = ({ open = false, onClose }) => {
   const instance = useReactFlow();
 
   const handleClear = () => {
@@ -29,7 +26,7 @@ export const ClearModal: React.FC<ClearModalProps> = ({
       title="Clear Graph"
       actions={[
         { label: 'Cancel', onClick: onClose },
-        { label: 'Clear', onClick: handleClear }
+        { label: 'Clear', onClick: handleClear },
       ]}
       open={open}
       onClose={onClose}

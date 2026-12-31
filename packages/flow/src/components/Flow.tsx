@@ -16,24 +16,12 @@ type FlowProps = {
   examples: Examples;
 };
 
-export const Flow: React.FC<FlowProps> = ({
-  initialGraph: graph,
-  registry,
-  examples
-}) => {
+export const Flow: React.FC<FlowProps> = ({ initialGraph: graph, registry, examples }) => {
   const specJson = useNodeSpecJson(registry);
 
-  const {
-    nodes,
-    edges,
-    onNodesChange,
-    onEdgesChange,
-    graphJson,
-    setGraphJson,
-    nodeTypes
-  } = useBehaveGraphFlow({
+  const { nodes, edges, onNodesChange, onEdgesChange, graphJson, setGraphJson, nodeTypes } = useBehaveGraphFlow({
     initialGraphJson: graph,
-    specJson
+    specJson,
   });
 
   const {
@@ -44,19 +32,19 @@ export const Flow: React.FC<FlowProps> = ({
     handlePaneContextMenu,
     nodePickerVisibility,
     handleAddNode,
-    lastConnectStart,
+
     closeNodePicker,
-    nodePickFilters
+    nodePickFilters,
   } = useFlowHandlers({
     nodes,
     onEdgesChange,
     onNodesChange,
-    specJSON: specJson
+    specJSON: specJson,
   });
 
   const { togglePlay, playing } = useGraphRunner({
     graphJson,
-    registry
+    registry,
   });
 
   return (
@@ -83,11 +71,7 @@ export const Flow: React.FC<FlowProps> = ({
         examples={examples}
         specJson={specJson}
       />
-      <Background
-        variant={BackgroundVariant.Lines}
-        color="#2a2b2d"
-        style={{ backgroundColor: '#1E1F22' }}
-      />
+      <Background variant={BackgroundVariant.Lines} color="#2a2b2d" style={{ backgroundColor: '#1E1F22' }} />
       {nodePickerVisibility && (
         <NodePicker
           position={nodePickerVisibility}

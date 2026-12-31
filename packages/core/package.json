@@ -1,13 +1,13 @@
 {
   "name": "@behave-graph/core",
   "version": "0.9.12",
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "main": "./dist/index.js",
   "source": "./src/index.ts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "test": "jest"
+    "typecheck": "tsc --noEmit"
   }
 }

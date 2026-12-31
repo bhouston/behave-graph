@@ -10,7 +10,7 @@ import {
   vec3Mix,
   vec3MultiplyByScalar,
   vec3Negate,
-  vec3Subtract
+  vec3Subtract,
 } from '../../Values/Internal/Vec3.js';
 
 export const Constant = makeInNOutFunctionDesc({
@@ -18,7 +18,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Euler',
   in: ['euler'],
   out: 'euler',
-  exec: (a: Vec3) => a
+  exec: (a: Vec3) => a,
 });
 
 export const Create = makeInNOutFunctionDesc({
@@ -26,7 +26,7 @@ export const Create = makeInNOutFunctionDesc({
   label: 'Float to Euler',
   in: [{ x: 'float' }, { y: 'float' }, { z: 'float' }],
   out: 'euler',
-  exec: (x: number, y: number, z: number) => new Vec3(x, y, z)
+  exec: (x: number, y: number, z: number) => new Vec3(x, y, z),
 });
 
 export const Elements = makeInNOutFunctionDesc({
@@ -36,7 +36,7 @@ export const Elements = makeInNOutFunctionDesc({
   out: [{ x: 'float' }, { y: 'float' }, { z: 'float' }],
   exec: (a: Vec3) => {
     return { x: a.x, y: a.y, z: a.z };
-  }
+  },
 });
 
 export const Add = makeInNOutFunctionDesc({
@@ -44,7 +44,7 @@ export const Add = makeInNOutFunctionDesc({
   label: '+',
   in: ['euler', 'euler'],
   out: 'euler',
-  exec: vec3Add
+  exec: vec3Add,
 });
 
 export const Subtract = makeInNOutFunctionDesc({
@@ -52,7 +52,7 @@ export const Subtract = makeInNOutFunctionDesc({
   label: '-',
   in: ['euler', 'euler'],
   out: 'euler',
-  exec: vec3Subtract
+  exec: vec3Subtract,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -60,7 +60,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: '-',
   in: ['euler'],
   out: 'euler',
-  exec: vec3Negate
+  exec: vec3Negate,
 });
 
 export const Scale = makeInNOutFunctionDesc({
@@ -68,7 +68,7 @@ export const Scale = makeInNOutFunctionDesc({
   label: '×',
   in: ['euler', 'float'],
   out: 'euler',
-  exec: vec3MultiplyByScalar
+  exec: vec3MultiplyByScalar,
 });
 
 export const Mix = makeInNOutFunctionDesc({
@@ -79,7 +79,7 @@ export const Mix = makeInNOutFunctionDesc({
   exec: (a: Vec3, b: Vec3, t: number) => {
     console.warn('TODO: this is not shortest path');
     return vec3Mix(a, b, t);
-  }
+  },
 });
 
 export const Mat3ToEuler = makeInNOutFunctionDesc({
@@ -87,7 +87,7 @@ export const Mat3ToEuler = makeInNOutFunctionDesc({
   label: 'To Euler',
   in: ['mat3'],
   out: 'euler',
-  exec: mat3ToEuler
+  exec: mat3ToEuler,
 });
 
 export const Mat4ToEuler = makeInNOutFunctionDesc({
@@ -95,7 +95,7 @@ export const Mat4ToEuler = makeInNOutFunctionDesc({
   label: 'To Euler',
   in: ['mat4'],
   out: 'euler',
-  exec: mat4ToEuler
+  exec: mat4ToEuler,
 });
 
 export const QuatToEuler = makeInNOutFunctionDesc({
@@ -103,7 +103,7 @@ export const QuatToEuler = makeInNOutFunctionDesc({
   label: 'To Euler',
   in: ['quat'],
   out: 'euler',
-  exec: quatToEuler
+  exec: quatToEuler,
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -111,5 +111,5 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: [{ a: 'euler' }, { b: 'euler' }, { tolerance: 'float' }],
   out: 'boolean',
-  exec: vec3Equals
+  exec: vec3Equals,
 });

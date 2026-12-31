@@ -13,7 +13,7 @@ export class Fiber {
   constructor(
     public engine: Engine,
     public nextEval: Link | null,
-    fiberCompletedListener: (() => void) | undefined = undefined
+    fiberCompletedListener?: () => void,
   ) {
     this.nodes = engine.nodes;
     if (fiberCompletedListener !== undefined) {
@@ -23,17 +23,11 @@ export class Fiber {
 
   // this is syncCommit.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
-  commit(
-    node: INode,
-    outputSocketName: string,
-    fiberCompletedListener: (() => void) | undefined = undefined
-  ) {
+  commit(node: INode, outputSocketName: string, fiberCompletedListener?: () => void) {
     Assert.mustBeTrue(isFlowNode(node));
     Assert.mustBeTrue(this.nextEval === null);
 
-    const outputSocket = node.outputs.find(
-      (socket) => socket.name === outputSocketName
-    );
+    const outputSocket = node.outputs.find((socket) => socket.name === outputSocketName);
     if (outputSocket === undefined) {
       throw new Error(`can not find socket with the name ${outputSocketName}`);
     }
@@ -41,7 +35,7 @@ export class Fiber {
     if (outputSocket.links.length > 1) {
       throw new Error(
         'invalid for an output flow socket to have multiple downstream links:' +
-          `${node.description.typeName}.${outputSocket.name} has ${outputSocket.links.length} downlinks`
+          `${node.description.typeName}.${outputSocket.name} has ${outputSocket.links.length} downlinks`,
       );
     }
     if (outputSocket.links.length === 1) {
@@ -105,14 +99,10 @@ export class Fiber {
       return;
     }
 
-    throw new TypeError(
-      `should not get here, unhandled node ${node.description.typeName}`
-    );
+    throw new TypeError(`should not get here, unhandled node ${node.description.typeName}`);
   }
 
   isCompleted() {
-    return (
-      this.fiberCompletedListenerStack.length === 0 && this.nextEval === null
-    );
+    return this.fiberCompletedListenerStack.length === 0 && this.nextEval === null;
   }
 }

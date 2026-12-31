@@ -3,7 +3,7 @@ import { Engine } from '../Execution/Engine.js';
 import { IGraph } from '../Graphs/Graph.js';
 import { Socket } from '../Sockets/Socket.js';
 import { Node, NodeConfiguration } from './Node.js';
-import { IAsyncNodeDefinition, NodeCategory } from './NodeDefinitions.js';
+import { IAsyncNodeDefinition } from './NodeDefinitions.js';
 import { IAsyncNode, INode, NodeType } from './NodeInstance.js';
 import { NodeDescription } from './Registry/NodeDescription.js';
 
@@ -14,37 +14,26 @@ export class AsyncNode extends Node<NodeType.Async> {
     graph: IGraph,
     inputs: Socket[] = [],
     outputs: Socket[] = [],
-    configuration: NodeConfiguration = {}
+    configuration: NodeConfiguration = {},
   ) {
     super({
-      description: {
-        ...description,
-        category: description.category as NodeCategory
-      },
+      description,
       inputs,
       outputs,
       graph,
       nodeType: NodeType.Async,
-      configuration
+      configuration,
     });
 
     // must have at least one input flow socket
-    Assert.mustBeTrue(
-      this.inputs.some((socket) => socket.valueTypeName === 'flow')
-    );
+    Assert.mustBeTrue(this.inputs.some((socket) => socket.valueTypeName === 'flow'));
 
     // must have at least one output flow socket
-    Assert.mustBeTrue(
-      this.outputs.some((socket) => socket.valueTypeName === 'flow')
-    );
+    Assert.mustBeTrue(this.outputs.some((socket) => socket.valueTypeName === 'flow'));
   }
 
   // eslint-disable-next-line unused-imports/no-unused-vars, @typescript-eslint/no-unused-vars
-  triggered(
-    engine: Engine,
-    triggeringSocketName: string,
-    finished: () => void
-  ) {
+  triggered(_engine: Engine, _triggeringSocketName: string, _finished: () => void) {
     throw new Error('not implemented');
   }
 
@@ -54,12 +43,7 @@ export class AsyncNode extends Node<NodeType.Async> {
 }
 
 export class AsyncNode2 extends AsyncNode {
-  constructor(props: {
-    description: NodeDescription;
-    graph: IGraph;
-    inputs?: Socket[];
-    outputs?: Socket[];
-  }) {
+  constructor(props: { description: NodeDescription; graph: IGraph; inputs?: Socket[]; outputs?: Socket[] }) {
     super(props.description, props.graph, props.inputs, props.outputs);
   }
 }
@@ -72,10 +56,7 @@ export class AsyncNodeInstance<TAsyncNodeDef extends IAsyncNodeDefinition>
   private disposeInner: TAsyncNodeDef['dispose'];
   private state: TAsyncNodeDef['initialState'];
 
-  constructor(
-    node: Omit<INode, 'nodeType'> &
-      Pick<TAsyncNodeDef, 'triggered' | 'initialState' | 'dispose'>
-  ) {
+  constructor(node: Omit<INode, 'nodeType'> & Pick<TAsyncNodeDef, 'triggered' | 'initialState' | 'dispose'>) {
     super({ ...node, nodeType: NodeType.Async });
 
     this.triggeredInner = node.triggered;
@@ -83,12 +64,10 @@ export class AsyncNodeInstance<TAsyncNodeDef extends IAsyncNodeDefinition>
     this.state = node.initialState;
   }
 
-  triggered = (
-    engine: Pick<Engine, 'commitToNewFiber'>,
-    triggeringSocketName: string,
-    finished: () => void
-  ) => {
-    this.triggeredInner({
+  triggered = (engine: Pick<Engine, 'commitToNewFiber'>, triggeringSocketName: string, finished: () => void) => {
+    this.state = this.triggeredInner({
+      state: this.state,
+      outputSocketKeys: this.outputs.map((socket) => socket.name),
       read: this.readInput,
       write: this.writeOutput,
       commit: (outFlowname, fiberCompletedListener) =>
@@ -96,9 +75,7 @@ export class AsyncNodeInstance<TAsyncNodeDef extends IAsyncNodeDefinition>
       configuration: this.configuration,
       graph: this.graph,
       finished,
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      triggeringSocketName
+      triggeringSocketName,
     });
   };
   dispose = () => {

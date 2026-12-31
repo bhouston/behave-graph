@@ -3,16 +3,12 @@ import { INode, NodeSpecJSON } from '@behave-graph/core';
 import inputsTemplate from './inputs.js';
 import outputsTemplate from './outputs.js';
 
-const buildPage = (
-  node: INode,
-  specJSON: NodeSpecJSON,
-  displayDynamicInputsOutputsLegend: boolean
-) => `
+const buildPage = (node: INode, specJSON: NodeSpecJSON, displayDynamicInputsOutputsLegend: boolean) => `
 import NodePreview from '@site/src/components/NodePreview';
 
 # ${node.description.typeName}
 
-${node.description.helpDescription || node.description.label}
+${(node.description.helpDescription || node.description.label).replaceAll('<', '&lt;')}
 
 <NodePreview 
   description={${JSON.stringify(node.description, null, 2)}}
@@ -29,13 +25,10 @@ ${displayDynamicInputsOutputsLegend ? '*: Dynamic I/O' : ''}
 `;
 
 export default (node: INode, specJSON: NodeSpecJSON) => {
-  const hasVariableInputs =
-    node.inputs.some((i) => i.name === '1') &&
-    node.inputs.length !== specJSON.inputs.length;
+  const hasVariableInputs = node.inputs.some((i) => i.name === '1') && node.inputs.length !== specJSON.inputs.length;
 
   const hasVariableOutputs =
-    node.outputs.some((i) => i.name === '1') &&
-    node.outputs.length !== specJSON.outputs.length;
+    node.outputs.some((i) => i.name === '1') && node.outputs.length !== specJSON.outputs.length;
 
   if (hasVariableInputs) {
     specJSON.inputs = node.inputs.map((i) => {
@@ -43,11 +36,11 @@ export default (node: INode, specJSON: NodeSpecJSON) => {
       const returnValue = inSpec ?? {
         name: i.name,
         valueType: i.valueTypeName,
-        defaultValue: i.value
+        defaultValue: i.value as import('@behave-graph/core').ValueJSON,
       };
 
       if (Number.isInteger(Number.parseInt(i.name, 10))) {
-        (i as any).name = `${i.name} *`;
+        (i as { name: string }).name = `${i.name} *`;
       }
 
       return returnValue;
@@ -60,11 +53,11 @@ export default (node: INode, specJSON: NodeSpecJSON) => {
       const returnValue = inSpec ?? {
         name: i.name,
         valueType: i.valueTypeName,
-        defaultValue: i.value
+        defaultValue: i.value as import('@behave-graph/core').ValueJSON,
       };
 
       if (Number.isInteger(Number.parseInt(i.name, 10))) {
-        (i as any).name = `${i.name} *`;
+        (i as { name: string }).name = `${i.name} *`;
       }
 
       return returnValue;

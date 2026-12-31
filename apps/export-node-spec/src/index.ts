@@ -6,7 +6,7 @@ import {
   ManualLifecycleEventEmitter,
   registerCoreProfile,
   validateNodeRegistry,
-  writeNodeSpecsToJSON
+  writeNodeSpecsToJSON,
 } from '@behave-graph/core';
 import { DummyScene, registerSceneProfile } from '@behave-graph/scene';
 import { program } from 'commander';
@@ -42,9 +42,9 @@ export const main = async () => {
       dependencies: {
         ILogger: new DefaultLogger(),
         ILifecycleEventEmitter: new ManualLifecycleEventEmitter(),
-        IScene: new DummyScene()
-      }
-    })
+        IScene: new DummyScene(),
+      },
+    }),
   );
 
   console.log({ registry });
@@ -94,12 +94,12 @@ export const main = async () => {
     });
     stringify(csvRows, async (err, csvOutput) => {
       await fs.writeFile(outputPath, csvOutput, {
-        encoding: 'utf-8'
+        encoding: 'utf-8',
       });
     });
   } else {
     await fs.writeFile(outputPath, jsonOutput, {
-      encoding: 'utf-8'
+      encoding: 'utf-8',
     });
   }
 };

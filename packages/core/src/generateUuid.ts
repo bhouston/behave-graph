@@ -13,10 +13,7 @@ export function generateUuid() {
   const d2 = (Math.random() * 0xffffffff) | 0;
   const d3 = (Math.random() * 0xffffffff) | 0;
   const uuid = `${
-    lut[d0 & 0xff] +
-    lut[(d0 >> 8) & 0xff] +
-    lut[(d0 >> 16) & 0xff] +
-    lut[(d0 >> 24) & 0xff]
+    lut[d0 & 0xff] + lut[(d0 >> 8) & 0xff] + lut[(d0 >> 16) & 0xff] + lut[(d0 >> 24) & 0xff]
   }-${lut[d1 & 0xff]}${lut[(d1 >> 8) & 0xff]}-${
     lut[((d1 >> 16) & 0x0f) | 0x40]
   }${lut[(d1 >> 24) & 0xff]}-${lut[(d2 & 0x3f) | 0x80]}${

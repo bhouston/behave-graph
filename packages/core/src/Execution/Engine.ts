@@ -3,13 +3,7 @@
 import { Assert } from '../Diagnostics/Assert.js';
 import { EventEmitter } from '../Events/EventEmitter.js';
 import { GraphNodes } from '../Graphs/Graph.js';
-import {
-  IAsyncNode,
-  IEventNode,
-  INode,
-  isAsyncNode,
-  isEventNode
-} from '../Nodes/NodeInstance.js';
+import { IAsyncNode, IEventNode, INode, isAsyncNode, isEventNode } from '../Nodes/NodeInstance.js';
 import { sleep } from '../sleep.js';
 import { Fiber } from './Fiber.js';
 import { resolveSocketValue } from './resolveSocketValue.js';
@@ -54,30 +48,20 @@ export class Engine {
   }
 
   // asyncCommit
-  commitToNewFiber(
-    node: INode,
-    outputFlowSocketName: string,
-    fiberCompletedListener: (() => void) | undefined = undefined
-  ) {
+  commitToNewFiber(node: INode, outputFlowSocketName: string, fiberCompletedListener?: () => void) {
     Assert.mustBeTrue(isEventNode(node) || isAsyncNode(node));
-    const outputSocket = node.outputs.find(
-      (socket) => socket.name === outputFlowSocketName
-    );
+    const outputSocket = node.outputs.find((socket) => socket.name === outputFlowSocketName);
     if (outputSocket === undefined) {
       throw new Error(`no socket with the name ${outputFlowSocketName}`);
     }
     if (outputSocket.links.length > 1) {
       throw new Error(
         'invalid for an output flow socket to have multiple downstream links:' +
-          `${node.description.typeName}.${outputSocket.name} has ${outputSocket.links.length} downlinks`
+          `${node.description.typeName}.${outputSocket.name} has ${outputSocket.links.length} downlinks`,
       );
     }
     if (outputSocket.links.length === 1) {
-      const fiber = new Fiber(
-        this,
-        outputSocket.links[0],
-        fiberCompletedListener
-      );
+      const fiber = new Fiber(this, outputSocket.links[0], fiberCompletedListener);
       this.fiberQueue.push(fiber);
     }
   }
@@ -87,11 +71,7 @@ export class Engine {
     const startDateTime = Date.now();
     let elapsedSeconds = 0;
     let elapsedSteps = 0;
-    while (
-      elapsedSteps < limitInSteps &&
-      elapsedSeconds < limitInSeconds &&
-      this.fiberQueue.length > 0
-    ) {
+    while (elapsedSteps < limitInSteps && elapsedSeconds < limitInSeconds && this.fiberQueue.length > 0) {
       const currentFiber = this.fiberQueue[0];
       const startingFiberExecutionSteps = currentFiber.executionSteps;
       currentFiber.executeStep();
@@ -107,10 +87,7 @@ export class Engine {
     return elapsedSteps;
   }
 
-  async executeAllAsync(
-    limitInSeconds = 100,
-    limitInSteps = 100000000
-  ): Promise<number> {
+  async executeAllAsync(limitInSeconds = 100, limitInSteps = 100000000): Promise<number> {
     const startDateTime = Date.now();
     let elapsedSteps = 0;
     let elapsedTime = 0;
@@ -120,10 +97,7 @@ export class Engine {
         // eslint-disable-next-line no-await-in-loop
         await sleep(0);
       }
-      elapsedSteps += this.executeAllSync(
-        limitInSeconds - elapsedTime,
-        limitInSteps - elapsedSteps
-      );
+      elapsedSteps += this.executeAllSync(limitInSeconds - elapsedTime, limitInSteps - elapsedSteps);
       elapsedTime = (Date.now() - startDateTime) * 0.001;
       iterations += 1;
     } while (

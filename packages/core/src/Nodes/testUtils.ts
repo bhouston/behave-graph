@@ -1,23 +1,18 @@
 import { IGraph, makeGraphApi } from '../Graphs/Graph.js';
 import { NodeConfiguration } from './Node.js';
-import {
-  IFunctionNodeDefinition,
-  IHasTriggered,
-  SocketNames,
-  SocketsDefinition
-} from './NodeDefinitions.js';
+import { IFunctionNodeDefinition, IHasTriggered, SocketNames, SocketsDefinition } from './NodeDefinitions.js';
 import { makeOrGenerateSockets } from './nodeFactory.js';
 import { NodeConfigurationDescription } from './Registry/NodeDescription.js';
 
 const makeEmptyGraph = (): IGraph => {
   return makeGraphApi({
     dependencies: {},
-    values: {}
+    values: {},
   });
 };
 
 export type SocketValues<TSockets extends SocketsDefinition> = {
-  [key in SocketNames<TSockets>]?: any;
+  [key in SocketNames<TSockets>]?: unknown;
 };
 
 /** Helper function to test an function node's exec and get the resulting outputs.
@@ -26,12 +21,12 @@ export type SocketValues<TSockets extends SocketsDefinition> = {
 export const testExec = <
   TInput extends SocketsDefinition,
   TOutput extends SocketsDefinition,
-  TConfig extends NodeConfigurationDescription
+  TConfig extends NodeConfigurationDescription,
 >({
   nodeInputVals = {},
   configuration = {},
   exec,
-  makeGraph = makeEmptyGraph
+  makeGraph = makeEmptyGraph,
 }: {
   /** Exec function from the node defintion */
   exec: IFunctionNodeDefinition<TInput, TOutput, TConfig>['exec'];
@@ -44,12 +39,12 @@ export const testExec = <
   const outputs: SocketValues<TOutput> = {};
 
   exec({
-    read: (socketName) => nodeInputVals[socketName],
+    read: <T>(socketName: SocketNames<TInput>) => nodeInputVals[socketName] as T,
     write: (outputValueName, value) => {
       outputs[outputValueName] = value;
     },
     configuration,
-    graph: makeGraph()
+    graph: makeGraph(),
   });
 
   return outputs;
@@ -57,14 +52,14 @@ export const testExec = <
 
 export enum RecordedOutputType {
   write = 'write',
-  commit = 'commit'
+  commit = 'commit',
 }
 
 export type RecordedWritesOrCommits<TOutput extends SocketsDefinition> = (
   | {
       outputType: RecordedOutputType.write;
       socketName: SocketNames<TOutput>;
-      value: any;
+      value: unknown;
     }
   | {
       outputType: RecordedOutputType.commit;
@@ -78,28 +73,21 @@ export type RecordedWritesOrCommits<TOutput extends SocketsDefinition> = (
  * the recorded outputs, including the commits to flow outputs.
  * @returns
  */
-export const generateTriggerTester = <
-  TInput extends SocketsDefinition,
-  TOutput extends SocketsDefinition,
-  TState
->(
+export const generateTriggerTester = <TInput extends SocketsDefinition, TOutput extends SocketsDefinition, TState>(
   {
     triggered,
     initialState,
-    out
+    out,
   }: {
     /** Triggered function from the node defintion */
     /** Runtime configuration of the node */
     configuration?: NodeConfiguration;
     makeGraph?: () => IGraph;
-  } & Pick<
-    IHasTriggered<TInput, TOutput, TState>,
-    'initialState' | 'triggered'
-  > & {
+  } & Pick<IHasTriggered<TInput, TOutput, TState>, 'initialState' | 'triggered'> & {
       out: TOutput;
     },
   configuration: NodeConfiguration = {},
-  makeGraph = makeEmptyGraph
+  makeGraph = makeEmptyGraph,
 ) => {
   let state: TState = initialState;
 
@@ -108,7 +96,7 @@ export const generateTriggerTester = <
   const outputSocketKeys = getOutputSocketKeys({
     outputs: out,
     config: configuration,
-    graph
+    graph,
   });
 
   /** Triggers the `triggered` function, and updates internal state. Returns a
@@ -116,7 +104,7 @@ export const generateTriggerTester = <
    */
   const trigger = ({
     inputVals = {},
-    triggeringSocketName
+    triggeringSocketName,
   }: {
     /** input values to simulate on the input sockets */
     inputVals?: SocketValues<TInput>;
@@ -128,18 +116,18 @@ export const generateTriggerTester = <
     // simulated input vals, and udpate the state with the result.
     state = triggered({
       triggeringSocketName,
-      read: (socketName) => inputVals[socketName],
+      read: <T>(socketName: SocketNames<TInput>) => inputVals[socketName] as T,
       write: (outputValueName, value) => {
         recordedOutputs.push({
           outputType: RecordedOutputType.write,
           socketName: outputValueName,
-          value: value
+          value: value,
         });
       },
       commit: (outputFlowName, fiberCompletedListener) => {
         recordedOutputs.push({
           outputType: RecordedOutputType.commit,
-          socketName: outputFlowName
+          socketName: outputFlowName,
         });
 
         if (fiberCompletedListener) {
@@ -152,7 +140,7 @@ export const generateTriggerTester = <
       finished: () => {
         return;
       },
-      outputSocketKeys
+      outputSocketKeys,
     }) as TState;
 
     return recordedOutputs;
@@ -163,7 +151,7 @@ export const generateTriggerTester = <
 function getOutputSocketKeys<TSockets extends SocketsDefinition>({
   outputs,
   config,
-  graph
+  graph,
 }: {
   outputs: TSockets;
   config: NodeConfiguration;

@@ -20,7 +20,7 @@ import {
   mat3Transpose,
   mat4ToMat3,
   scale2ToMat3,
-  translation2ToMat3
+  translation2ToMat3,
 } from '../../Values/Internal/Mat3.js';
 
 export const Constant = makeInNOutFunctionDesc({
@@ -28,7 +28,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Mat3',
   in: ['mat3'],
   out: 'mat3',
-  exec: (a: Mat3) => a
+  exec: (a: Mat3) => a,
 });
 
 export const Column3ToMat3 = makeInNOutFunctionDesc({
@@ -36,7 +36,7 @@ export const Column3ToMat3 = makeInNOutFunctionDesc({
   label: 'Columns to Mat3',
   in: ['vec3', 'vec3', 'vec3'],
   out: 'mat3',
-  exec: column3ToMat3
+  exec: column3ToMat3,
 });
 
 export const SetColumn = makeInNOutFunctionDesc({
@@ -44,7 +44,7 @@ export const SetColumn = makeInNOutFunctionDesc({
   label: 'Set Column',
   in: ['mat3', 'integer', 'vec3'],
   out: 'mat3',
-  exec: mat3SetColumn3
+  exec: mat3SetColumn3,
 });
 
 export const SetRow = makeInNOutFunctionDesc({
@@ -52,7 +52,7 @@ export const SetRow = makeInNOutFunctionDesc({
   label: 'Set Row',
   in: ['mat3', 'integer', 'vec3'],
   out: 'mat3',
-  exec: mat3SetRow3
+  exec: mat3SetRow3,
 });
 
 export const Elements = makeInNOutFunctionDesc({
@@ -60,9 +60,9 @@ export const Elements = makeInNOutFunctionDesc({
   label: 'Mat3 To Vec3',
   in: ['mat3'],
   out: [{ x: 'vec3' }, { y: 'vec3' }, { z: 'vec3' }],
-  exec: (a: Mat3) => {
+  exec: (_a: Mat3) => {
     throw new Error('not implemented');
-  }
+  },
 });
 
 export const Add = makeInNOutFunctionDesc({
@@ -70,7 +70,7 @@ export const Add = makeInNOutFunctionDesc({
   label: '+',
   in: ['mat3', 'mat3'],
   out: 'mat3',
-  exec: mat3Add
+  exec: mat3Add,
 });
 
 export const Subtract = makeInNOutFunctionDesc({
@@ -78,7 +78,7 @@ export const Subtract = makeInNOutFunctionDesc({
   label: '-',
   in: ['mat3', 'mat3'],
   out: 'mat3',
-  exec: mat3Subtract
+  exec: mat3Subtract,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -86,7 +86,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: '-',
   in: ['mat3'],
   out: 'mat3',
-  exec: mat3Negate
+  exec: mat3Negate,
 });
 
 export const Scale = makeInNOutFunctionDesc({
@@ -94,7 +94,7 @@ export const Scale = makeInNOutFunctionDesc({
   label: '×',
   in: ['mat3', 'float'],
   out: 'mat3',
-  exec: mat3MultiplyByScalar
+  exec: mat3MultiplyByScalar,
 });
 
 export const Determinant = makeInNOutFunctionDesc({
@@ -102,7 +102,7 @@ export const Determinant = makeInNOutFunctionDesc({
   label: 'Determinant',
   in: ['mat3'],
   out: 'float',
-  exec: mat3Determinant
+  exec: mat3Determinant,
 });
 
 export const Inverse = makeInNOutFunctionDesc({
@@ -110,7 +110,7 @@ export const Inverse = makeInNOutFunctionDesc({
   label: 'Inverse',
   in: ['mat3'],
   out: 'mat3',
-  exec: mat3Inverse
+  exec: mat3Inverse,
 });
 
 export const Mat4ToMat3 = makeInNOutFunctionDesc({
@@ -118,7 +118,7 @@ export const Mat4ToMat3 = makeInNOutFunctionDesc({
   label: 'Mat4 To Mat3',
   in: ['mat4'],
   out: 'mat3',
-  exec: mat4ToMat3
+  exec: mat4ToMat3,
 });
 
 export const Transpose = makeInNOutFunctionDesc({
@@ -126,7 +126,7 @@ export const Transpose = makeInNOutFunctionDesc({
   label: 'Transpose',
   in: ['mat3'],
   out: 'mat3',
-  exec: mat3Transpose
+  exec: mat3Transpose,
 });
 
 export const Multiply = makeInNOutFunctionDesc({
@@ -134,7 +134,7 @@ export const Multiply = makeInNOutFunctionDesc({
   label: 'Cross',
   in: ['mat3', 'mat3'],
   out: 'mat3',
-  exec: mat3Multiply
+  exec: mat3Multiply,
 });
 
 export const Mix = makeInNOutFunctionDesc({
@@ -142,7 +142,7 @@ export const Mix = makeInNOutFunctionDesc({
   label: '÷',
   in: [{ a: 'mat3' }, { b: 'mat3' }, { t: 'float' }],
   out: 'mat3',
-  exec: mat3Mix
+  exec: mat3Mix,
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -150,7 +150,7 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: [{ a: 'mat3' }, { b: 'mat3' }, { tolerance: 'float' }],
   out: 'boolean',
-  exec: mat3Equals
+  exec: mat3Equals,
 });
 
 export const EulerToMat3 = makeInNOutFunctionDesc({
@@ -158,7 +158,7 @@ export const EulerToMat3 = makeInNOutFunctionDesc({
   label: 'To Mat3',
   in: ['euler'],
   out: 'mat3',
-  exec: eulerToMat3
+  exec: eulerToMat3,
 });
 
 export const QuatToMat3 = makeInNOutFunctionDesc({
@@ -166,7 +166,7 @@ export const QuatToMat3 = makeInNOutFunctionDesc({
   label: 'To Mat3',
   in: ['quat'],
   out: 'mat3',
-  exec: eulerToMat3
+  exec: eulerToMat3,
 });
 
 export const Scale2ToMat3 = makeInNOutFunctionDesc({
@@ -174,7 +174,7 @@ export const Scale2ToMat3 = makeInNOutFunctionDesc({
   label: 'Scale2 To Mat3',
   in: ['vec2'],
   out: 'mat3',
-  exec: scale2ToMat3
+  exec: scale2ToMat3,
 });
 
 export const Mat3ToScale2 = makeInNOutFunctionDesc({
@@ -182,7 +182,7 @@ export const Mat3ToScale2 = makeInNOutFunctionDesc({
   label: 'Mat3 to Scale2',
   in: ['mat3'],
   out: 'vec2',
-  exec: mat3ToScale2
+  exec: mat3ToScale2,
 });
 
 export const Translation2ToMat3 = makeInNOutFunctionDesc({
@@ -190,7 +190,7 @@ export const Translation2ToMat3 = makeInNOutFunctionDesc({
   label: 'Translation2 To Mat3',
   in: ['vec2'],
   out: 'mat3',
-  exec: translation2ToMat3
+  exec: translation2ToMat3,
 });
 
 export const Mat3ToTranslation3 = makeInNOutFunctionDesc({
@@ -198,5 +198,5 @@ export const Mat3ToTranslation3 = makeInNOutFunctionDesc({
   label: 'Mat3 to Translation2',
   in: ['mat3'],
   out: 'vec2',
-  exec: mat3ToTranslation2
+  exec: mat3ToTranslation2,
 });

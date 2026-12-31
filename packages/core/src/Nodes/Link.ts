@@ -5,5 +5,8 @@ export class Link {
   public _targetNode: INode | undefined = undefined;
   public _targetSocket: Socket | undefined = undefined;
 
-  constructor(public nodeId: string = '', public socketName: string = '') {}
+  constructor(
+    public nodeId: string = '',
+    public socketName: string = '',
+  ) {}
 }

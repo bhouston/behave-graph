@@ -1,8 +1,5 @@
 import { Assert } from '../../../Diagnostics/Assert.js';
-import {
-  makeEventNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeEventNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 import { ILifecycleEventEmitter } from '../Abstractions/ILifecycleEventEmitter.js';
 
 type State = {
@@ -10,7 +7,7 @@ type State = {
 };
 
 const makeInitialState = (): State => ({
-  onStartEvent: undefined
+  onStartEvent: undefined,
 });
 
 export const LifecycleOnStart = makeEventNodeDefinition({
@@ -19,7 +16,7 @@ export const LifecycleOnStart = makeEventNodeDefinition({
   category: NodeCategory.Event,
   in: {},
   out: {
-    flow: 'flow'
+    flow: 'flow',
   },
   initialState: makeInitialState(),
   init: ({ state, commit, graph: { getDependency } }) => {
@@ -28,26 +25,21 @@ export const LifecycleOnStart = makeEventNodeDefinition({
       commit('flow');
     };
 
-    const lifecycleEventEmitter = getDependency<ILifecycleEventEmitter>(
-      'ILifecycleEventEmitter'
-    );
+    const lifecycleEventEmitter = getDependency<ILifecycleEventEmitter>('ILifecycleEventEmitter');
 
     lifecycleEventEmitter?.startEvent.addListener(onStartEvent);
 
     return {
-      onStartEvent
+      onStartEvent,
     };
   },
   dispose: ({ state: { onStartEvent }, graph: { getDependency } }) => {
     Assert.mustBeTrue(onStartEvent !== undefined);
 
-    const lifecycleEventEmitter = getDependency<ILifecycleEventEmitter>(
-      'ILifecycleEventEmitter'
-    );
+    const lifecycleEventEmitter = getDependency<ILifecycleEventEmitter>('ILifecycleEventEmitter');
 
-    if (onStartEvent)
-      lifecycleEventEmitter?.startEvent.removeListener(onStartEvent);
+    if (onStartEvent) lifecycleEventEmitter?.startEvent.removeListener(onStartEvent);
 
     return {};
-  }
+  },
 });

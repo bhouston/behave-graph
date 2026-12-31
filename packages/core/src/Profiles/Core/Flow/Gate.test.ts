@@ -1,8 +1,4 @@
-import {
-  generateTriggerTester,
-  RecordedOutputType,
-  RecordedWritesOrCommits
-} from '../../../Nodes/testUtils.js';
+import { generateTriggerTester, RecordedOutputType, RecordedWritesOrCommits } from '../../../Nodes/testUtils.js';
 import { Gate } from './Gate.js';
 
 type RecordedWritesType = RecordedWritesOrCommits<typeof Gate.out>;
@@ -12,21 +8,21 @@ const generateTrigger = () => generateTriggerTester(Gate);
 const flowTriggeredOutput: RecordedWritesType = [
   {
     outputType: RecordedOutputType.commit,
-    socketName: 'flow'
-  }
+    socketName: 'flow',
+  },
 ];
 
 describe('Gate', () => {
   describe('when the `flow` node is triggered', () => {
     describe('when the gate starts closed', () => {
       const inputVals = {
-        startClosed: true
+        startClosed: true,
       };
       it('does nothing', () => {
         const trigger = generateTrigger();
         const outputs = trigger({
           triggeringSocketName: 'flow',
-          inputVals
+          inputVals,
         });
 
         expect(outputs).toHaveLength(0);
@@ -38,7 +34,7 @@ describe('Gate', () => {
           // initial trigger
           trigger({
             triggeringSocketName: 'flow',
-            inputVals
+            inputVals,
           });
 
           trigger({ triggeringSocketName: 'open', inputVals });
@@ -54,7 +50,7 @@ describe('Gate', () => {
         const trigger = generateTrigger();
 
         const outputs = trigger({
-          triggeringSocketName: 'flow'
+          triggeringSocketName: 'flow',
         });
 
         expect(outputs).toHaveLength(1);
@@ -66,7 +62,7 @@ describe('Gate', () => {
           const trigger = generateTrigger();
 
           trigger({
-            triggeringSocketName: 'flow'
+            triggeringSocketName: 'flow',
           });
 
           // close the gate
@@ -82,17 +78,13 @@ describe('Gate', () => {
         const trigger = generateTrigger();
 
         // by default, something should trigger
-        expect(trigger({ triggeringSocketName: 'flow' })).toEqual(
-          flowTriggeredOutput
-        );
+        expect(trigger({ triggeringSocketName: 'flow' })).toEqual(flowTriggeredOutput);
 
         trigger({ triggeringSocketName: 'toggle' });
         expect(trigger({ triggeringSocketName: 'flow' })).toHaveLength(0);
 
         trigger({ triggeringSocketName: 'toggle' });
-        expect(trigger({ triggeringSocketName: 'flow' })).toEqual(
-          flowTriggeredOutput
-        );
+        expect(trigger({ triggeringSocketName: 'flow' })).toEqual(flowTriggeredOutput);
       });
     });
   });

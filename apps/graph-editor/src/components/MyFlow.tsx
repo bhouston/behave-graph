@@ -15,10 +15,10 @@ const graph = rawGraph as unknown as GraphJSON;
 const examples: Examples = {
   branch: Branch as unknown as GraphJSON,
   delay: Delay as unknown as GraphJSON,
-  helloWorld: HelloWorld as unknown as GraphJSON,
+  helloWorld: HelloWorld,
   polynomial: Polynomial as unknown as GraphJSON,
-  setGet: SetGet as unknown as GraphJSON
-} as Record<string, GraphJSON>;
+  setGet: SetGet as unknown as GraphJSON,
+};
 
 const MyFlow: React.FC = () => {
   const registry = useRegistry();

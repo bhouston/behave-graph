@@ -3,7 +3,7 @@ import { Engine } from '../Execution/Engine.js';
 import { IGraph } from '../Graphs/Graph.js';
 import { Socket } from '../Sockets/Socket.js';
 import { Node, NodeConfiguration } from './Node.js';
-import { IEventNodeDefinition, NodeCategory } from './NodeDefinitions.js';
+import { IEventNodeDefinition } from './NodeDefinitions.js';
 import { IEventNode, INode, NodeType } from './NodeInstance.js';
 import { NodeDescription } from './Registry/NodeDescription.js';
 
@@ -14,29 +14,21 @@ export class EventNode extends Node<NodeType.Event> implements IEventNode {
     graph: IGraph,
     inputs: Socket[] = [],
     outputs: Socket[] = [],
-    configuration: NodeConfiguration = {}
+    configuration: NodeConfiguration = {},
   ) {
     super({
-      ...description,
-      description: {
-        ...description,
-        category: description.category as NodeCategory
-      },
+      description,
       inputs,
       outputs,
       graph,
       configuration,
-      nodeType: NodeType.Event
+      nodeType: NodeType.Event,
     });
     // no input flow sockets allowed.
-    Assert.mustBeTrue(
-      !this.inputs.some((socket) => socket.valueTypeName === 'flow')
-    );
+    Assert.mustBeTrue(!this.inputs.some((socket) => socket.valueTypeName === 'flow'));
 
     // must have at least one output flow socket
-    Assert.mustBeTrue(
-      this.outputs.some((socket) => socket.valueTypeName === 'flow')
-    );
+    Assert.mustBeTrue(this.outputs.some((socket) => socket.valueTypeName === 'flow'));
   }
 
   // eslint-disable-next-line unused-imports/no-unused-vars, @typescript-eslint/no-unused-vars
@@ -58,13 +50,7 @@ export class EventNode2 extends EventNode {
     outputs?: Socket[];
     configuration?: NodeConfiguration;
   }) {
-    super(
-      props.description,
-      props.graph,
-      props.inputs,
-      props.outputs,
-      props.configuration
-    );
+    super(props.description, props.graph, props.inputs, props.outputs, props.configuration);
   }
 }
 
@@ -77,10 +63,7 @@ export class EventNodeInstance<TEventNodeDef extends IEventNodeDefinition>
   private state: TEventNodeDef['initialState'];
   private readonly outputSocketKeys: string[];
 
-  constructor(
-    nodeProps: Omit<INode, 'nodeType'> &
-      Pick<TEventNodeDef, 'init' | 'dispose' | 'initialState'>
-  ) {
+  constructor(nodeProps: Omit<INode, 'nodeType'> & Pick<TEventNodeDef, 'init' | 'dispose' | 'initialState'>) {
     super({ ...nodeProps, nodeType: NodeType.Event });
     this.initInner = nodeProps.init;
     this.disposeInner = nodeProps.dispose;
@@ -88,7 +71,7 @@ export class EventNodeInstance<TEventNodeDef extends IEventNodeDefinition>
     this.outputSocketKeys = nodeProps.outputs.map((s) => s.name);
   }
 
-  init = (engine: Engine): any => {
+  init = (engine: Engine): void => {
     this.state = this.initInner({
       read: this.readInput,
       write: this.writeOutput,
@@ -97,14 +80,14 @@ export class EventNodeInstance<TEventNodeDef extends IEventNodeDefinition>
       commit: (outFlowname, fiberCompletedListener) =>
         engine.commitToNewFiber(this, outFlowname, fiberCompletedListener),
       configuration: this.configuration,
-      graph: this.graph
+      graph: this.graph,
     });
   };
 
   dispose(): void {
     this.disposeInner({
       state: this.state,
-      graph: this.graph
+      graph: this.graph,
     });
   }
 }

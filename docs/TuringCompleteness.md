@@ -8,11 +8,10 @@ Limiting Execution Resources
 
 The main way to mitigate the risk of non-halting behave-graphs is to limit the amount of time given to them for execution, both in terms of individual time slice as well as overall execution time. Limiting time to behave-graph for a single time slice is done by passing in either node limits or time limits into the main execution functions.
 
-For example, the included command line tool exec-graph limits runtime to 5 seconds after the end lifecycle event is fired.  It does so like this:
+For example, the included command line tool exec-graph limits runtime to 5 seconds after the end lifecycle event is fired. It does so like this:
 
 ```typescript
 const limitInSeconds = 5;
 const limitInSteps = 1000;
 await engine.executeAllAsync(limitInSeconds, limitInSteps);
 ```
-

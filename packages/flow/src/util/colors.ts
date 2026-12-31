@@ -1,13 +1,6 @@
 import { NodeSpecJSON } from '@behave-graph/core';
 
-export type color =
-  | 'red'
-  | 'green'
-  | 'lime'
-  | 'purple'
-  | 'blue'
-  | 'gray'
-  | 'white';
+export type color = 'red' | 'green' | 'lime' | 'purple' | 'blue' | 'gray' | 'white';
 
 export const colors: Record<color, [string, string, string]> = {
   red: ['bg-orange-700', 'border-orange-700', 'text-white'],
@@ -16,7 +9,7 @@ export const colors: Record<color, [string, string, string]> = {
   purple: ['bg-purple-500', 'border-purple-500', 'text-white'],
   blue: ['bg-cyan-600', 'border-cyan-600', 'text-white'],
   gray: ['bg-gray-500', 'border-gray-500', 'text-white'],
-  white: ['bg-white', 'border-white', 'text-gray-700']
+  white: ['bg-white', 'border-white', 'text-gray-700'],
 };
 
 export const valueTypeColorMap: Record<string, string> = {
@@ -25,7 +18,7 @@ export const valueTypeColorMap: Record<string, string> = {
   float: 'green',
   integer: 'lime',
   boolean: 'red',
-  string: 'purple'
+  string: 'purple',
 };
 
 export const categoryColorMap: Record<NodeSpecJSON['category'], color> = {
@@ -37,5 +30,5 @@ export const categoryColorMap: Record<NodeSpecJSON['category'], color> = {
   Flow: 'gray',
   Effect: 'lime',
   Time: 'gray',
-  None: 'gray'
+  None: 'gray',
 };

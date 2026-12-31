@@ -35,7 +35,7 @@ export const createNode = ({
   graph,
   registry,
   nodeTypeName,
-  nodeConfiguration = {}
+  nodeConfiguration = {},
 }: {
   graph: IGraph;
   registry: IRegistry;
@@ -48,9 +48,7 @@ export const createNode = ({
   }
   if (nodeDefinition === undefined) {
     Logger.verbose('known nodes: ' + Object.keys(registry.nodes).join(', '));
-    throw new Error(
-      `no registered node descriptions with the typeName ${nodeTypeName}`
-    );
+    throw new Error(`no registered node descriptions with the typeName ${nodeTypeName}`);
   }
 
   const node = nodeDefinition.nodeFactory(graph, nodeConfiguration);
@@ -68,7 +66,7 @@ export const makeGraphApi = ({
   variables = {},
   customEvents = {},
   values,
-  dependencies = {}
+  dependencies,
 }: {
   customEvents?: GraphCustomEvents;
   variables?: GraphVariables;
@@ -78,14 +76,14 @@ export const makeGraphApi = ({
   variables,
   customEvents,
   values,
-  getDependency: (id: string) => {
+  getDependency: <T>(id: string) => {
     const result = dependencies[id];
     if (!result)
       console.error(
-        `Dependency not found ${id}.  Did you register it? Existing dependencies: ${Object.keys(
-          dependencies
-        )}`
+        `Dependency not found ${id}.  Did you register it? Existing dependencies: ${Object.keys(dependencies).join(
+          ', ',
+        )}`,
       );
-    return result;
-  }
+    return result as T | undefined;
+  },
 });

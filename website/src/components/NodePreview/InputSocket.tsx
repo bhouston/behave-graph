@@ -1,21 +1,14 @@
 import React from 'react';
 import { Icon } from '@iconify/react';
-import { colors, valueTypeColorMap } from './utils/colors.js';
-import { InputSocketSpecJSON } from 'packages/core/src/Graphs/IO/NodeSpecJSON';
-import { AutoSizeInput } from './AutoSizeInput.js';
+import { colors, valueTypeColorMap } from './utils/colors';
+import type { InputSocketSpecJSON } from '@behave-graph/core';
+import { AutoSizeInput } from './AutoSizeInput';
 
 export type InputSocketProps = {
-  value: any | undefined;
-  onChange: (key: string, value: any) => void;
+  value: InputSocketSpecJSON['defaultValue'];
 } & InputSocketSpecJSON;
 
-export default function InputSocket({
-  value,
-  onChange,
-  name,
-  valueType,
-  defaultValue
-}: InputSocketProps) {
+export default function InputSocket({ value, name, valueType, defaultValue }: InputSocketProps) {
   const isFlowSocket = valueType === 'flow';
 
   let colorName = valueTypeColorMap[valueType];
@@ -24,7 +17,7 @@ export default function InputSocket({
   }
 
   const [_, borderColor] = colors[colorName];
-  const showName = isFlowSocket === false || name !== 'flow';
+  const showName = !isFlowSocket || name !== 'flow';
 
   return (
     <div
@@ -33,32 +26,24 @@ export default function InputSocket({
         flexGrow: 1,
         alignItems: 'center',
         justifyContent: 'start',
-        height: '7px'
+        height: '7px',
       }}
     >
-      {isFlowSocket && (
-        <Icon
-          style={{ color: '#ffffff', fontSize: '.75rem' }}
-          icon="mdi:chevron-right"
-        />
-      )}
+      {isFlowSocket && <Icon style={{ color: '#ffffff', fontSize: '.75rem' }} icon="mdi:chevron-right" />}
       {!isFlowSocket && (
-        <Icon
-          style={{ color: borderColor, fontSize: '.75rem', marginRight: '2px' }}
-          icon="mdi:circle-outline"
-        />
+        <Icon style={{ color: borderColor, fontSize: '.75rem', marginRight: '2px' }} icon="mdi:circle-outline" />
       )}
       {showName && (
         <div
           style={{
             textTransform: 'capitalize',
-            marginRight: '2px'
+            marginRight: '2px',
           }}
         >
           {name}
         </div>
       )}
-      {isFlowSocket === false && (
+      {!isFlowSocket && (
         <>
           {valueType === 'string' && (
             <AutoSizeInput
@@ -68,10 +53,10 @@ export default function InputSocket({
                 color: '#ffffff',
                 padding: '1px 2px',
                 border: 'none',
-                borderRadius: '4px'
+                borderRadius: '4px',
               }}
-              value={String(value) ?? defaultValue ?? ''}
-              onChange={(e) => onChange(name, e.currentTarget.value)}
+              value={String(value ?? defaultValue ?? '')}
+              readOnly
             />
           )}
           {valueType === 'number' && (
@@ -82,10 +67,10 @@ export default function InputSocket({
                 color: '#ffffff',
                 padding: '1px 2px',
                 border: 'none',
-                borderRadius: '4px'
+                borderRadius: '4px',
               }}
-              value={String(value) ?? defaultValue ?? ''}
-              onChange={(e) => onChange(name, e.currentTarget.value)}
+              value={String(value ?? defaultValue ?? '')}
+              readOnly
             />
           )}
           {valueType === 'float' && (
@@ -96,10 +81,10 @@ export default function InputSocket({
                 color: '#ffffff',
                 padding: '1px 2px',
                 border: 'none',
-                borderRadius: '4px'
+                borderRadius: '4px',
               }}
-              value={String(value) ?? defaultValue ?? ''}
-              onChange={(e) => onChange(name, e.currentTarget.value)}
+              value={String(value ?? defaultValue ?? '')}
+              readOnly
             />
           )}
           {valueType === 'integer' && (
@@ -110,10 +95,10 @@ export default function InputSocket({
                 color: '#ffffff',
                 padding: '1px 2px',
                 border: 'none',
-                borderRadius: '4px'
+                borderRadius: '4px',
               }}
-              value={String(value) ?? defaultValue ?? ''}
-              onChange={(e) => onChange(name, e.currentTarget.value)}
+              value={String(value ?? defaultValue ?? '')}
+              readOnly
             />
           )}
           {valueType === 'boolean' && (
@@ -124,10 +109,10 @@ export default function InputSocket({
                 color: '#ffffff',
                 padding: '1px 2px',
                 border: 'none',
-                borderRadius: '4px'
+                borderRadius: '4px',
               }}
-              value={String(value) ?? (defaultValue as string) ?? ''}
-              onChange={(e) => onChange(name, e.currentTarget.checked)}
+              checked={Boolean(value ?? defaultValue)}
+              readOnly
             />
           )}
         </>

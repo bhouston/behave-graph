@@ -4,12 +4,16 @@
   "type": "module",
   "scripts": {
     "build": "tsc && vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@behave-graph/core": "*",
-    "@behave-graph/scene": "*",
-    "@behave-graph/flow": "*",
+    "@behave-graph/core": "workspace:^",
+    "@behave-graph/flow": "workspace:^",
+    "@behave-graph/scene": "workspace:^",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "reactflow": "^11.1.1",
     "three": "0.152.2",
     "three-stdlib": "^2.22.4"
   },

@@ -6,5 +6,5 @@ export const Now = makeInNOutFunctionDesc({
   name: 'time/now',
   label: 'Now',
   out: 'float',
-  exec: () => Date.now() / 1000
+  exec: () => Date.now() / 1000,
 });

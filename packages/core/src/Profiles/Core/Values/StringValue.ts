@@ -7,5 +7,5 @@ export const StringValue: ValueType = {
   serialize: (value: string) => value,
   lerp: (start: string, end: string, t: number) => (t < 0.5 ? start : end),
   equals: (a: string, b: string) => a === b,
-  clone: (value: string) => value
+  clone: (value: string) => value,
 };

@@ -10,7 +10,7 @@ import {
   vec4MultiplyByScalar,
   vec4Negate,
   vec4Normalize,
-  vec4Subtract
+  vec4Subtract,
 } from '../../Values/Internal/Vec4.js';
 
 export const Constant = makeInNOutFunctionDesc({
@@ -18,7 +18,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Vec4',
   in: ['vec4'],
   out: 'vec4',
-  exec: (a) => a
+  exec: (a) => a,
 });
 
 export const Create = makeInNOutFunctionDesc({
@@ -26,7 +26,7 @@ export const Create = makeInNOutFunctionDesc({
   label: 'Float to Vec4',
   in: [{ x: 'float' }, { y: 'float' }, { z: 'float' }, { w: 'float' }],
   out: 'vec4',
-  exec: (x: number, y: number, z: number, w: number) => new Vec4(x, y, z, w)
+  exec: (x: number, y: number, z: number, w: number) => new Vec4(x, y, z, w),
 });
 
 export const Elements = makeInNOutFunctionDesc({
@@ -36,7 +36,7 @@ export const Elements = makeInNOutFunctionDesc({
   out: [{ x: 'float' }, { y: 'float' }, { z: 'float' }, { w: 'float' }],
   exec: (a: Vec4) => {
     return { x: a.x, y: a.y, z: a.z, w: a.z };
-  }
+  },
 });
 
 export const Add = makeInNOutFunctionDesc({
@@ -44,7 +44,7 @@ export const Add = makeInNOutFunctionDesc({
   label: '+',
   in: ['vec4', 'vec4'],
   out: 'vec4',
-  exec: vec4Add
+  exec: vec4Add,
 });
 
 export const Subtract = makeInNOutFunctionDesc({
@@ -52,7 +52,7 @@ export const Subtract = makeInNOutFunctionDesc({
   label: '-',
   in: ['vec4', 'vec4'],
   out: 'vec4',
-  exec: vec4Subtract
+  exec: vec4Subtract,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -60,7 +60,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: '-',
   in: ['vec4'],
   out: 'vec4',
-  exec: vec4Negate
+  exec: vec4Negate,
 });
 
 export const Scale = makeInNOutFunctionDesc({
@@ -68,7 +68,7 @@ export const Scale = makeInNOutFunctionDesc({
   label: '×',
   in: ['vec4', 'float'],
   out: 'vec4',
-  exec: vec4MultiplyByScalar
+  exec: vec4MultiplyByScalar,
 });
 
 export const Length = makeInNOutFunctionDesc({
@@ -76,7 +76,7 @@ export const Length = makeInNOutFunctionDesc({
   label: 'Length',
   in: ['vec4'],
   out: 'float',
-  exec: vec4Length
+  exec: vec4Length,
 });
 
 export const Normalize = makeInNOutFunctionDesc({
@@ -84,7 +84,7 @@ export const Normalize = makeInNOutFunctionDesc({
   label: 'Normalize',
   in: ['vec4'],
   out: 'vec4',
-  exec: vec4Normalize
+  exec: vec4Normalize,
 });
 
 export const Dot = makeInNOutFunctionDesc({
@@ -92,7 +92,7 @@ export const Dot = makeInNOutFunctionDesc({
   label: 'Dot Product',
   in: ['vec4', 'vec4'],
   out: 'float',
-  exec: vec4Dot
+  exec: vec4Dot,
 });
 
 export const Mix = makeInNOutFunctionDesc({
@@ -100,7 +100,7 @@ export const Mix = makeInNOutFunctionDesc({
   label: '÷',
   in: [{ a: 'vec4' }, { b: 'vec4' }, { t: 'float' }],
   out: 'vec4',
-  exec: vec4Mix
+  exec: vec4Mix,
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -108,5 +108,5 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: [{ a: 'vec4' }, { b: 'vec4' }, { tolerance: 'float' }],
   out: 'boolean',
-  exec: vec4Equals
+  exec: vec4Equals,
 });

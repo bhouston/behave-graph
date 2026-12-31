@@ -13,8 +13,7 @@ export const EasingFunctions: { [name: string]: Easing } = {
     const s = 1.70158;
     return t * t * ((s + 1) * t - s);
   },
-  elastic: (t) =>
-    1 - Math.pow(Math.cos((t * Math.PI) / 2), 3) * Math.cos(t * Math.PI),
+  elastic: (t) => 1 - Math.pow(Math.cos((t * Math.PI) / 2), 3) * Math.cos(t * Math.PI),
   bounce: (t) => {
     if (t < 1 / 2.75) {
       return 7.5625 * t * t;
@@ -29,7 +28,7 @@ export const EasingFunctions: { [name: string]: Easing } = {
     }
     const t2 = t - 2.625 / 2.75;
     return 7.5625 * t2 * t2 + 0.984375;
-  }
+  },
 };
 
 export const EasingModes: { [name: string]: (easing: Easing) => Easing } = {
@@ -46,5 +45,5 @@ export const EasingModes: { [name: string]: (easing: Easing) => Easing } = {
       }
       return 1 - easing((1 - t) * 2) / 2;
     };
-  }
+  },
 };

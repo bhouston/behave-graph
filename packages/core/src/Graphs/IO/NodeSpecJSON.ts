@@ -1,7 +1,7 @@
 import { NodeCategory } from '../../Nodes/Registry/NodeCategory.js';
 import { ValueJSON } from './GraphJSON.js';
 
-export type ChoiceJSON = { text: string; value: any }[];
+export type ChoiceJSON = { text: string; value: unknown }[];
 
 export type InputSocketSpecJSON = {
   name: string;

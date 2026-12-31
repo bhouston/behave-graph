@@ -1,10 +1,7 @@
 import { Fiber } from '../../../Execution/Fiber.js';
 import { IGraph } from '../../../Graphs/Graph.js';
 import { FlowNode } from '../../../Nodes/FlowNode.js';
-import {
-  NodeDescription,
-  NodeDescription2
-} from '../../../Nodes/Registry/NodeDescription.js';
+import { NodeDescription, NodeDescription2 } from '../../../Nodes/Registry/NodeDescription.js';
 import { Socket } from '../../../Sockets/Socket.js';
 
 // this is equivalent to Promise.all()
@@ -16,19 +13,16 @@ export class WaitAll extends FlowNode {
     configuration: {
       numInputs: {
         valueType: 'number',
-        defaultValue: 3
-      }
+        defaultValue: 3,
+      },
     },
-    factory: (description, graph, configuration) =>
-      new WaitAll(description, graph, configuration.numInputs)
+    factory: (description, graph, configuration) => new WaitAll(description, graph, configuration.numInputs),
   });
-
-  private isOn = true;
 
   constructor(
     description: NodeDescription,
     graph: IGraph,
-    private numInputs: number
+    private numInputs: number,
   ) {
     const inputs: Socket[] = [];
     for (let i = 1; i <= numInputs; i++) {
@@ -38,12 +32,8 @@ export class WaitAll extends FlowNode {
     super(
       description,
       graph,
-      [
-        ...inputs,
-        new Socket('flow', 'reset'),
-        new Socket('boolean', 'autoReset')
-      ],
-      [new Socket('flow', 'flow')]
+      [...inputs, new Socket('flow', 'reset'), new Socket('boolean', 'autoReset')],
+      [new Socket('flow', 'flow')],
     );
 
     this.reset();

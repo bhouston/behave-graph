@@ -1,9 +1,4 @@
-import {
-  FunctionNode,
-  IGraph,
-  NodeDescription,
-  Socket
-} from '@behave-graph/core';
+import { FunctionNode, IGraph, NodeDescription, Socket } from '@behave-graph/core';
 
 export class VecElements<T> extends FunctionNode {
   constructor(
@@ -11,7 +6,7 @@ export class VecElements<T> extends FunctionNode {
     graph: IGraph,
     valueTypeName: string,
     elementNames: string[] = ['x', 'y', 'z', 'w'],
-    toArray: (value: T, array: number[], offset: number) => void
+    toArray: (value: T, array: number[], offset: number) => void,
   ) {
     super(
       description,
@@ -22,10 +17,8 @@ export class VecElements<T> extends FunctionNode {
         const value = this.readInput('value') as T;
         const elementValues = elementNames.map(() => 0);
         toArray(value, elementValues, 0);
-        elementNames.forEach((elementName, index) =>
-          this.writeOutput(elementName, elementValues[index])
-        );
-      }
+        elementNames.forEach((elementName, index) => this.writeOutput(elementName, elementValues[index]));
+      },
     );
   }
 }

@@ -1,4 +1,4 @@
-import { Socket } from '../../../../packages/core/src/Sockets/Socket.js';
+import { Socket } from '@behave-graph/core';
 
 export default (sockets: Socket[]) => {
   if (sockets.length === 0) {

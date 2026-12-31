@@ -7,20 +7,18 @@ import {
   SocketDefinition,
   SocketsDefinition,
   SocketsList,
-  SocketsMap
+  SocketsMap,
 } from './NodeDefinitions.js';
 import { INode, NodeType } from './NodeInstance.js';
 
-const makeSocketFromDefinition = (
-  key: string,
-  { valueType, defaultValue, choices }: SocketDefinition
-) => new Socket(valueType, key as string, defaultValue, undefined, choices);
+const makeSocketFromDefinition = (key: string, { valueType, defaultValue, choices }: SocketDefinition) =>
+  new Socket(valueType, key, defaultValue, undefined, choices);
 
 const makeSocketsFromMap = <TSockets extends SocketsMap>(
   socketConfig: TSockets,
   keys: (keyof TSockets)[],
   configuration: NodeConfiguration,
-  graphApi: IGraph
+  graphApi: IGraph,
 ): Socket[] => {
   return keys.map((key) => {
     const definition = socketConfig[key];
@@ -38,19 +36,13 @@ const makeSocketsFromMap = <TSockets extends SocketsMap>(
 
 const makeSocketsFromArray = (sockets: SocketsList) =>
   sockets.map((socket) => {
-    return new Socket(
-      socket.valueType,
-      socket.key,
-      socket.defaultValue,
-      undefined,
-      socket.choices
-    );
+    return new Socket(socket.valueType, socket.key, socket.defaultValue, undefined, socket.choices);
   });
 
 export function makeOrGenerateSockets(
   socketConfigOrFactory: SocketsDefinition,
   nodeConfig: NodeConfiguration,
-  graph: IGraph
+  graph: IGraph,
 ): Socket[] {
   // if sockets definition is dynamic, then use the node config to generate it;
   // otherwise, use the static definition
@@ -60,12 +52,7 @@ export function makeOrGenerateSockets(
     return makeSocketsFromArray(socketsConfig);
   }
 
-  return makeSocketsFromMap(
-    socketConfigOrFactory,
-    Object.keys(socketConfigOrFactory),
-    nodeConfig,
-    graph
-  );
+  return makeSocketsFromMap(socketConfigOrFactory, Object.keys(socketConfigOrFactory), nodeConfig, graph);
 }
 
 export const makeCommonProps = (
@@ -78,20 +65,13 @@ export const makeCommonProps = (
     category = NodeCategory.None,
     configuration: nodeDefinitionConfiguration,
     helpDescription = '',
-    label = ''
+    label = '',
   }: Pick<
     INodeDefinition,
-    | 'typeName'
-    | 'in'
-    | 'out'
-    | 'otherTypeNames'
-    | 'category'
-    | 'configuration'
-    | 'helpDescription'
-    | 'label'
+    'typeName' | 'in' | 'out' | 'otherTypeNames' | 'category' | 'configuration' | 'helpDescription' | 'label'
   >,
   configuration: NodeConfiguration,
-  graph: IGraph
+  graph: IGraph,
 ): INode => ({
   description: {
     typeName: typeName,
@@ -99,11 +79,11 @@ export const makeCommonProps = (
     category,
     otherTypeNames,
     helpDescription,
-    label
+    label,
   },
   nodeType: nodeType,
   inputs: makeOrGenerateSockets(inputs, configuration, graph),
   outputs: makeOrGenerateSockets(out, configuration, graph),
   configuration,
-  graph
+  graph,
 });

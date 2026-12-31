@@ -17,7 +17,7 @@ import {
   vec4Length,
   vec4MultiplyByScalar,
   vec4Normalize,
-  vec4ToArray
+  vec4ToArray,
 } from '../../Values/Internal/Vec4.js';
 
 /*
@@ -38,7 +38,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Quaternion',
   in: ['quat'],
   out: 'quat',
-  exec: (a: Vec4) => a
+  exec: (a: Vec4) => a,
 });
 
 export const Create = makeInNOutFunctionDesc({
@@ -46,7 +46,7 @@ export const Create = makeInNOutFunctionDesc({
   label: 'Float to Quat',
   in: [{ x: 'float' }, { y: 'float' }, { z: 'float' }, { w: 'float' }],
   out: 'quat',
-  exec: (x: number, y: number, z: number, w: number) => new Vec4(x, y, z, w)
+  exec: (x: number, y: number, z: number, w: number) => new Vec4(x, y, z, w),
 });
 
 export const Elements = makeInNOutFunctionDesc({
@@ -54,7 +54,7 @@ export const Elements = makeInNOutFunctionDesc({
   label: 'Quat to Float',
   in: ['quat'],
   out: [{ x: 'float' }, { y: 'float' }, { z: 'float' }, { w: 'float' }],
-  exec: vec4ToArray
+  exec: vec4ToArray,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -62,7 +62,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: 'Conjugate',
   in: ['quat'],
   out: 'quat',
-  exec: quatConjugate
+  exec: quatConjugate,
 });
 
 export const Multiply = makeInNOutFunctionDesc({
@@ -70,7 +70,7 @@ export const Multiply = makeInNOutFunctionDesc({
   label: '×',
   in: ['quat', 'quat'],
   out: 'quat',
-  exec: quatMultiply
+  exec: quatMultiply,
 });
 
 export const Scale = makeInNOutFunctionDesc({
@@ -78,7 +78,7 @@ export const Scale = makeInNOutFunctionDesc({
   label: '×',
   in: ['quat', 'float'],
   out: 'quat',
-  exec: vec4MultiplyByScalar
+  exec: vec4MultiplyByScalar,
 });
 
 export const Length = makeInNOutFunctionDesc({
@@ -86,7 +86,7 @@ export const Length = makeInNOutFunctionDesc({
   label: 'Length',
   in: ['quat'],
   out: 'float',
-  exec: vec4Length
+  exec: vec4Length,
 });
 
 export const Normalize = makeInNOutFunctionDesc({
@@ -94,7 +94,7 @@ export const Normalize = makeInNOutFunctionDesc({
   label: 'Normalize',
   in: ['quat'],
   out: 'quat',
-  exec: vec4Normalize
+  exec: vec4Normalize,
 });
 
 export const Dot = makeInNOutFunctionDesc({
@@ -102,7 +102,7 @@ export const Dot = makeInNOutFunctionDesc({
   label: 'Dot Product',
   in: ['quat', 'quat'],
   out: 'float',
-  exec: vec4Dot
+  exec: vec4Dot,
 });
 
 export const Ln = makeInNOutFunctionDesc({
@@ -110,7 +110,7 @@ export const Ln = makeInNOutFunctionDesc({
   label: 'Ln',
   in: ['quat'],
   out: 'quat',
-  exec: quatLn
+  exec: quatLn,
 });
 
 export const Exp = makeInNOutFunctionDesc({
@@ -118,7 +118,7 @@ export const Exp = makeInNOutFunctionDesc({
   label: 'Exp',
   in: ['quat'],
   out: 'quat',
-  exec: quatExp
+  exec: quatExp,
 });
 
 export const Pow = makeInNOutFunctionDesc({
@@ -126,7 +126,7 @@ export const Pow = makeInNOutFunctionDesc({
   label: 'Pow',
   in: ['quat', 'float'],
   out: 'quat',
-  exec: quatPow
+  exec: quatPow,
 });
 
 export const Mat3ToQuat = makeInNOutFunctionDesc({
@@ -134,7 +134,7 @@ export const Mat3ToQuat = makeInNOutFunctionDesc({
   label: 'To Quat',
   in: ['mat3'],
   out: 'quat',
-  exec: mat3ToQuat
+  exec: mat3ToQuat,
 });
 
 export const Mat4ToQuat = makeInNOutFunctionDesc({
@@ -142,7 +142,7 @@ export const Mat4ToQuat = makeInNOutFunctionDesc({
   label: 'To Quat',
   in: ['mat4'],
   out: 'quat',
-  exec: mat4ToQuat
+  exec: mat4ToQuat,
 });
 
 export const EulerToQuat = makeInNOutFunctionDesc({
@@ -150,7 +150,7 @@ export const EulerToQuat = makeInNOutFunctionDesc({
   label: '÷',
   in: ['euler'],
   out: 'quat',
-  exec: eulerToQuat
+  exec: eulerToQuat,
 });
 
 export const AngleAxisToQuat = makeInNOutFunctionDesc({
@@ -158,7 +158,7 @@ export const AngleAxisToQuat = makeInNOutFunctionDesc({
   label: 'Angle Axis to Quat',
   in: ['float', 'vec3'],
   out: 'quat',
-  exec: angleAxisToQuat
+  exec: angleAxisToQuat,
 });
 
 export const Slerp = makeInNOutFunctionDesc({
@@ -166,7 +166,7 @@ export const Slerp = makeInNOutFunctionDesc({
   label: 'Slerp',
   in: [{ a: 'quat' }, { b: 'quat' }, { t: 'float' }],
   out: 'quat',
-  exec: quatSlerp
+  exec: quatSlerp,
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -174,5 +174,5 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: [{ a: 'quat' }, { b: 'quat' }, { tolerance: 'float' }],
   out: 'boolean',
-  exec: vec4Equals
+  exec: vec4Equals,
 });

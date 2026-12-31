@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunk_behave_graph_website)?globalThis.webpackChunk_behave_graph_website:globalThis.webpackChunk_behave_graph_website=[]).push([[1903],{1912(a){a.exports=JSON.parse('{"blogBasePath":"/behave-graph/blog","blogTitle":"Blog","authorsListPath":"/behave-graph/blog/authors"}')}}]);

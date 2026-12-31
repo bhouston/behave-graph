@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunk_behave_graph_website)?globalThis.webpackChunk_behave_graph_website:globalThis.webpackChunk_behave_graph_website=[]).push([[7472],{55513(e){e.exports=JSON.parse('{"title":"Recent posts","items":[{"title":"Welcome","permalink":"/behave-graph/blog/welcome","unlisted":false,"date":"2021-08-26T00:00:00.000Z"}]}')}}]);

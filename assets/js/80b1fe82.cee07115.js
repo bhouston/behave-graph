@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunk_behave_graph_website)?globalThis.webpackChunk_behave_graph_website:globalThis.webpackChunk_behave_graph_website=[]).push([[6433],{93752(e){e.exports=JSON.parse('{"metadata":{"permalink":"/behave-graph/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":1,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

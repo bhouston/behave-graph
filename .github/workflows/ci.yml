@@ -27,6 +27,8 @@ jobs:
           node-version-file: '.nvmrc'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - run: node --test verifyscript.test.mjs
       - run: pnpm build
       - run: pnpm tsc
       - run: pnpm lint

@@ -8,3 +8,9 @@ allowBuilds:
   esbuild: true
   core-js: false
   core-js-pure: false
+
+minimumReleaseAgeExclude:
+  - verifyscript
+  - '@verifyscript/*'
+  - '@clidoc/*'
+  - yargs-file-commands

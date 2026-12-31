@@ -2,13 +2,13 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import {
-  Graph,
+  makeGraphApi,
   IGraph,
   NodeDefinition,
   NodeSpecJSON,
-  Registry,
+  IRegistry,
   ValueType,
-  writeNodeSpecsToJSON
+  writeNodeSpecsToJSON,
 } from '@behave-graph/core';
 // We need to transform directories to kebab case because otherwise Docusaurus won't generate the toString one
 import { kebab, pascal } from 'case';
@@ -32,7 +32,7 @@ const generateValuePages = (values: ValueType[], baseDir: string) => {
     "type": "generated-index"
   }
 }
-`
+`,
   );
 
   values.forEach((desc) => {
@@ -54,26 +54,21 @@ const generateValuePages = (values: ValueType[], baseDir: string) => {
 ## Serialize
 
 \`\`\`ts
-${serialize}
+${serialize.toString()}
 \`\`\`
 
 ## Deserialize
 
 \`\`\`ts
-${deserialize}
+${deserialize.toString()}
 \`\`\`
 
-`
+`,
     );
   });
 };
 
-const generateNodePages = (
-  nodes: NodeDefinition[],
-  baseDir: string,
-  nodeSpecJson: NodeSpecJSON[],
-  graph: IGraph
-) => {
+const generateNodePages = (nodes: NodeDefinition[], baseDir: string, nodeSpecJson: NodeSpecJSON[], graph: IGraph) => {
   const nodesDir = join(baseDir, 'Nodes');
   if (!existsSync(nodesDir)) {
     console.log('Creating directory', nodesDir);
@@ -90,7 +85,7 @@ const generateNodePages = (
     "type": "generated-index"
   }
 }
-`
+`,
   );
 
   nodes.forEach((desc) => {
@@ -125,7 +120,7 @@ const generateNodePages = (
     "type": "generated-index"
   }
 }
-`
+`,
     );
 
     console.log('Writing file', filePath);
@@ -134,27 +129,23 @@ const generateNodePages = (
       nodeTemplate(
         nodeFactory(graph, {
           customEvents: {},
-          variables: {}
-        } as any),
-        specJSON
-      )
+          variables: {},
+        }),
+        specJSON,
+      ),
     );
   });
 };
 
 // First registry includes only the nodes for that specific profile, second registry includes all nodes required to run writeNodeSpecsToJSON
-export default (
-  registry: Registry,
-  baseDir: string,
-  functionalRegistry?: Registry
-) => {
-  const nodes = registry.nodes.getAllDescriptions();
+export default (registry: IRegistry, baseDir: string, functionalRegistry?: IRegistry) => {
+  const nodes = Object.values(registry.nodes);
 
-  const values = registry.values.getAll();
+  const values = Object.values(registry.values);
 
   const nodeSpecJson = writeNodeSpecsToJSON(functionalRegistry || registry);
 
-  const graphApi = new Graph(registry).makeApi();
+  const graphApi = makeGraphApi(functionalRegistry ?? registry);
 
   generateValuePages(values, baseDir);
   generateNodePages(nodes, baseDir, nodeSpecJson, graphApi);

@@ -1,4 +1,4 @@
-import { Group } from 'three';
+import { Group, Mesh } from 'three';
 import { DRACOLoader, GLTF, GLTFLoader } from 'three-stdlib';
 
 import { IScene } from './Abstractions/IScene.js';
@@ -9,10 +9,13 @@ import { buildScene, ObjectMap } from './buildScene.js';
 export function buildGraph(object: Group) {
   const data: ObjectMap = { nodes: {}, materials: {} };
   if (object) {
-    object.traverse((obj: any) => {
+    object.traverse((obj) => {
       if (obj.name) data.nodes[obj.name] = obj;
-      if (obj.material && !data.materials[obj.material.name])
-        data.materials[obj.material.name] = obj.material;
+      if (obj instanceof Mesh) {
+        for (const material of Array.isArray(obj.material) ? obj.material : [obj.material]) {
+          data.materials[material.name] ??= material;
+        }
+      }
     });
   }
   return data;
@@ -31,15 +34,13 @@ type ThreeSceneReturn = {
  */
 export const loadGltfAndBuildScene = (
   url: string,
-  onProgress?: (progress: number) => void
+  onProgress?: (progress: number) => void,
 ): Promise<ThreeSceneReturn> => {
   const loader = new GLTFLoader();
 
   // Optional: Provide a DRACOLoader instance to decode compressed mesh data
   const dracoLoader = new DRACOLoader();
-  dracoLoader.setDecoderPath(
-    'https://www.gstatic.com/draco/versioned/decoders/1.4.3/'
-  );
+  dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.4.3/');
   loader.setDRACOLoader(dracoLoader);
 
   // Load a glTF resource
@@ -57,12 +58,12 @@ export const loadGltfAndBuildScene = (
         const scene = buildScene({
           gltf: asObjectMap,
           setOnClickListeners: undefined,
-          setActiveAnimations: undefined
+          setActiveAnimations: undefined,
         });
 
         resolve({
           scene,
-          gltf: asObjectMap
+          gltf: asObjectMap,
         });
       },
       // called while loading is progressing
@@ -73,7 +74,7 @@ export const loadGltfAndBuildScene = (
       // called when loading has errors
       function (error) {
         reject(error);
-      }
+      },
     );
   });
 

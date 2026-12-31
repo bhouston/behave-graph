@@ -7,7 +7,7 @@ import { getSocketsByNodeTypeAndHandleType } from './getSocketsByNodeTypeAndHand
 export const getNodePickerFilters = (
   nodes: Node[],
   params: OnConnectStartParams | undefined,
-  specJSON: NodeSpecJSON[] | undefined
+  specJSON: NodeSpecJSON[] | undefined,
 ): NodePickerFilters | undefined => {
   if (params === undefined) return;
 
@@ -15,11 +15,7 @@ export const getNodePickerFilters = (
   if (originNode === undefined) return;
 
   const sockets = specJSON
-    ? getSocketsByNodeTypeAndHandleType(
-        specJSON,
-        originNode.type,
-        params.handleType
-      )
+    ? getSocketsByNodeTypeAndHandleType(specJSON, originNode.type, params.handleType)
     : undefined;
 
   const socket = sockets?.find((socket) => socket.name === params.handleId);
@@ -28,6 +24,6 @@ export const getNodePickerFilters = (
 
   return {
     handleType: params.handleType === 'source' ? 'target' : 'source',
-    valueType: socket.valueType
+    valueType: socket.valueType,
   };
 };

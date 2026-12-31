@@ -5,7 +5,7 @@ export const useChangeNodeData = (id: string) => {
   const instance = useReactFlow();
 
   return useCallback(
-    (key: string, value: any) => {
+    (key: string, value: unknown) => {
       instance.setNodes((nodes) =>
         nodes.map((n) => {
           if (n.id !== id) return n;
@@ -13,12 +13,12 @@ export const useChangeNodeData = (id: string) => {
             ...n,
             data: {
               ...n.data,
-              [key]: value
-            }
+              [key]: value,
+            },
           };
-        })
+        }),
       );
     },
-    [instance, id]
+    [instance, id],
   );
 };

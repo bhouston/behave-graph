@@ -1,10 +1,4 @@
-import {
-  clamp,
-  EPSILON,
-  equalsTolerance,
-  parseSafeFloats,
-  toSafeString
-} from '@behave-graph/core';
+import { clamp, EPSILON, equalsTolerance, parseSafeFloats, toSafeString } from '@behave-graph/core';
 
 import { Mat3, mat4ToMat3, quatToMat3 } from './Mat3.js';
 import { Mat4 } from './Mat4.js';
@@ -16,7 +10,7 @@ export class Vec3 {
   constructor(
     public x: number = 0,
     public y: number = 0,
-    public z: number = 0
+    public z: number = 0,
   ) {}
 
   clone(result = new Vec3()): Vec3 {
@@ -31,15 +25,9 @@ export class Vec3 {
   }
 }
 
-export function vec3Equals(
-  a: Vec3,
-  b: Vec3,
-  tolerance: number = EPSILON
-): boolean {
+export function vec3Equals(a: Vec3, b: Vec3, tolerance: number = EPSILON): boolean {
   return (
-    equalsTolerance(a.x, b.x, tolerance) &&
-    equalsTolerance(a.y, b.y, tolerance) &&
-    equalsTolerance(a.z, b.z, tolerance)
+    equalsTolerance(a.x, b.x, tolerance) && equalsTolerance(a.y, b.y, tolerance) && equalsTolerance(a.z, b.z, tolerance)
   );
 }
 export function vec3Add(a: Vec3, b: Vec3, result = new Vec3()): Vec3 {
@@ -48,11 +36,7 @@ export function vec3Add(a: Vec3, b: Vec3, result = new Vec3()): Vec3 {
 export function vec3Subtract(a: Vec3, b: Vec3, result = new Vec3()): Vec3 {
   return result.set(a.x - b.x, a.y - b.y, a.z - b.z);
 }
-export function vec3MultiplyByScalar(
-  a: Vec3,
-  b: number,
-  result = new Vec3()
-): Vec3 {
+export function vec3MultiplyByScalar(a: Vec3, b: number, result = new Vec3()): Vec3 {
   return result.set(a.x * b, a.y * b, a.z * b);
 }
 export function vec3Negate(a: Vec3, result = new Vec3()): Vec3 {
@@ -78,27 +62,14 @@ export function vec3Cross(a: Vec3, b: Vec3, result = new Vec3()): Vec3 {
 
   return result.set(ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx);
 }
-export function vec3Mix(
-  a: Vec3,
-  b: Vec3,
-  t: number,
-  result = new Vec3()
-): Vec3 {
+export function vec3Mix(a: Vec3, b: Vec3, t: number, result = new Vec3()): Vec3 {
   const s = 1 - t;
   return result.set(a.x * s + b.x * t, a.y * s + b.y * t, a.z * s + b.z * t);
 }
-export function vec3FromArray(
-  array: Float32Array | number[],
-  offset = 0,
-  result = new Vec3()
-): Vec3 {
+export function vec3FromArray(array: Float32Array | number[], offset = 0, result = new Vec3()): Vec3 {
   return result.set(array[offset + 0], array[offset + 1], array[offset + 2]);
 }
-export function vec3ToArray(
-  a: Vec3,
-  array: Float32Array | number[],
-  offset = 0
-): void {
+export function vec3ToArray(a: Vec3, array: Float32Array | number[], offset = 0): void {
   array[offset + 0] = a.x;
   array[offset + 1] = a.y;
   array[offset + 2] = a.z;
@@ -143,11 +114,7 @@ export function hslToRGB(hsl: Vec3, result = new Vec3()): Vec3 {
   const p = l <= 0.5 ? l * (1 + s) : l + s - l * s;
   const q = 2 * l - p;
 
-  return result.set(
-    hue2rgb(q, p, h + 1 / 3),
-    hue2rgb(q, p, h),
-    hue2rgb(q, p, h - 1 / 3)
-  );
+  return result.set(hue2rgb(q, p, h + 1 / 3), hue2rgb(q, p, h), hue2rgb(q, p, h - 1 / 3));
 }
 
 export function rgbToHSL(rgb: Vec3, result = new Vec3()): Vec3 {
@@ -169,8 +136,7 @@ export function rgbToHSL(rgb: Vec3, result = new Vec3()): Vec3 {
   } else {
     const delta = max - min;
 
-    saturation =
-      lightness <= 0.5 ? delta / (max + min) : delta / (2 - max - min);
+    saturation = lightness <= 0.5 ? delta / (max + min) : delta / (2 - max - min);
 
     switch (max) {
       case r:
@@ -192,11 +158,7 @@ export function rgbToHSL(rgb: Vec3, result = new Vec3()): Vec3 {
 
 export function hexToRGB(hex: number, result = new Vec3()): Vec3 {
   hex = Math.floor(hex);
-  return result.set(
-    ((hex >> 16) & 255) / 255,
-    ((hex >> 8) & 255) / 255,
-    (hex & 255) / 255
-  );
+  return result.set(((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255);
 }
 
 export function rgbToHex(rgb: Vec3): number {
@@ -211,11 +173,9 @@ export function mat3ToEuler(m: Mat3, result = new Vec3()): Vec3 {
   const m11 = te[0],
     m12 = te[3],
     m13 = te[6];
-  const m21 = te[1],
-    m22 = te[4],
+  const m22 = te[4],
     m23 = te[7];
-  const m31 = te[2],
-    m32 = te[5],
+  const m32 = te[5],
     m33 = te[8];
 
   result.y = Math.asin(clamp(m13, -1, 1));

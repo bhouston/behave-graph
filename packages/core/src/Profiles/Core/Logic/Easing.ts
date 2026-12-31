@@ -1,8 +1,5 @@
 import { EasingFunctions, EasingModes } from '../../../Easing.js';
-import {
-  makeFunctionNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFunctionNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 
 export const Easing = makeFunctionNodeDefinition({
   typeName: 'math/easing',
@@ -13,18 +10,18 @@ export const Easing = makeFunctionNodeDefinition({
       valueType: 'string',
       name: 'easingFunction',
       defaultValue: 'linear',
-      options: Object.keys(EasingFunctions)
+      options: Object.keys(EasingFunctions),
     },
     easingMode: {
       valueType: 'string',
       name: 'easingMode',
       defaultValue: 'inOut',
-      options: Object.keys(EasingModes)
+      options: Object.keys(EasingModes),
     },
-    t: 'float'
+    t: 'float',
   },
   out: {
-    t: 'float'
+    t: 'float',
   },
   exec: ({ read, write }) => {
     const easingFunction = EasingFunctions[read('easingFunction') as string];
@@ -33,5 +30,5 @@ export const Easing = makeFunctionNodeDefinition({
     const inputT = read('t') as number;
 
     write('t', easing(inputT));
-  }
+  },
 });

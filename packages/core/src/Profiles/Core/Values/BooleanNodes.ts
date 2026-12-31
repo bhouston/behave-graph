@@ -5,7 +5,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Boolean',
   in: ['boolean'],
   out: 'boolean',
-  exec: (a: boolean) => a
+  exec: (a: boolean) => a,
 });
 
 export const And = makeInNOutFunctionDesc({
@@ -13,7 +13,7 @@ export const And = makeInNOutFunctionDesc({
   label: '∧',
   in: ['boolean', 'boolean'],
   out: 'boolean',
-  exec: (a: boolean, b: boolean) => a && b
+  exec: (a: boolean, b: boolean) => a && b,
 });
 
 export const Or = makeInNOutFunctionDesc({
@@ -21,7 +21,7 @@ export const Or = makeInNOutFunctionDesc({
   label: '∨',
   in: ['boolean', 'boolean'],
   out: 'boolean',
-  exec: (a: boolean, b: boolean) => a || b
+  exec: (a: boolean, b: boolean) => a || b,
 });
 
 export const Not = makeInNOutFunctionDesc({
@@ -29,7 +29,7 @@ export const Not = makeInNOutFunctionDesc({
   label: '¬',
   in: ['boolean'],
   out: 'boolean',
-  exec: (a: boolean) => !a
+  exec: (a: boolean) => !a,
 });
 
 export const ToFloat = makeInNOutFunctionDesc({
@@ -37,7 +37,7 @@ export const ToFloat = makeInNOutFunctionDesc({
   label: 'To Float',
   in: ['boolean'],
   out: 'float',
-  exec: (a: boolean) => (a ? 1 : 0)
+  exec: (a: boolean) => (a ? 1 : 0),
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -45,7 +45,7 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: ['boolean', 'boolean'],
   out: 'boolean',
-  exec: (a: boolean, b: boolean) => a === b
+  exec: (a: boolean, b: boolean) => a === b,
 });
 
 export const toInteger = makeInNOutFunctionDesc({
@@ -53,5 +53,5 @@ export const toInteger = makeInNOutFunctionDesc({
   label: 'To Integer',
   in: ['boolean'],
   out: 'integer',
-  exec: (a: boolean) => (a ? 1n : 0n)
+  exec: (a: boolean) => (a ? 1n : 0n),
 });

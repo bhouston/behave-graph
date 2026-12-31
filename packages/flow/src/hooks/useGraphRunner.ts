@@ -4,7 +4,7 @@ import {
   GraphNodes,
   ILifecycleEventEmitter,
   IRegistry,
-  readGraphFromJSON
+  readGraphFromJSON,
 } from '@behave-graph/core';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -14,7 +14,7 @@ import { useCallback, useEffect, useState } from 'react';
 export const useGraphRunner = ({
   graphJson,
   autoRun = false,
-  registry
+  registry,
 }: {
   graphJson: GraphJSON | undefined;
   autoRun?: boolean;
@@ -37,14 +37,13 @@ export const useGraphRunner = ({
   }, []);
 
   useEffect(() => {
-    if (!graphJson || !registry.values || !run || !registry.dependencies)
-      return;
+    if (!graphJson || !registry.values || !run || !registry.dependencies) return;
 
     let graphNodes: GraphNodes;
     try {
       graphNodes = readGraphFromJSON({
         graphJson,
-        registry
+        registry,
       }).nodes;
     } catch (e) {
       console.error(e);
@@ -52,6 +51,8 @@ export const useGraphRunner = ({
     }
     const engine = new Engine(graphNodes);
 
+    // The engine owns subscriptions and must be created and disposed together.
+    // oxlint-disable-next-line react/set-state-in-effect
     setEngine(engine);
 
     return () => {
@@ -67,8 +68,7 @@ export const useGraphRunner = ({
 
     let timeout: number;
 
-    const eventEmitter = registry.dependencies
-      ?.ILifecycleEventEmitter as ILifecycleEventEmitter;
+    const eventEmitter = registry.dependencies?.ILifecycleEventEmitter as ILifecycleEventEmitter;
 
     const onTick = async () => {
       eventEmitter.tickEvent.emit();
@@ -79,7 +79,7 @@ export const useGraphRunner = ({
       timeout = window.setTimeout(onTick, 50);
     };
 
-    (async () => {
+    void (async () => {
       if (eventEmitter.startEvent.listenerCount > 0) {
         eventEmitter.startEvent.emit();
 
@@ -87,7 +87,7 @@ export const useGraphRunner = ({
       } else {
         console.log('has no listener count');
       }
-      onTick();
+      await onTick();
     })();
 
     return () => {
@@ -100,6 +100,6 @@ export const useGraphRunner = ({
     playing: run,
     play,
     togglePlay,
-    pause
+    pause,
   };
 };

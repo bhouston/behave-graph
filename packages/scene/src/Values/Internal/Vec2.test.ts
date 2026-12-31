@@ -10,7 +10,7 @@ import {
   vec2Parse,
   vec2Subtract,
   vec2ToArray,
-  vec2ToString
+  vec2ToString,
 } from './Vec2.js';
 
 describe('vec2 value type', () => {

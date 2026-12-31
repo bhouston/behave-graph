@@ -1,11 +1,4 @@
-import {
-  BooleanValue,
-  EventEmitter,
-  FloatValue,
-  IntegerValue,
-  StringValue,
-  ValueType
-} from '@behave-graph/core';
+import { BooleanValue, EventEmitter, FloatValue, IntegerValue, StringValue, ValueType } from '@behave-graph/core';
 
 import { ColorValue } from '../../Values/ColorValue.js';
 import { EulerValue } from '../../Values/EulerValue.js';
@@ -32,28 +25,22 @@ export class DummyScene implements IScene {
         Vec4Value,
         ColorValue,
         EulerValue,
-        QuatValue
-      ].map((valueType) => [valueType.name, valueType])
+        QuatValue,
+      ].map((valueType) => [valueType.name, valueType]),
     );
     // pull in value type nodes
   }
 
-  getProperty(jsonPath: string, valueTypeName: string): any {
+  getProperty(jsonPath: string, valueTypeName: string): unknown {
     return this.valueRegistry[valueTypeName]?.creator();
   }
   setProperty(): void {
     this.onSceneChanged.emit();
   }
-  addOnClickedListener(
-    jsonPath: string,
-    callback: (jsonPath: string) => void
-  ): void {
+  addOnClickedListener(_jsonPath: string, _callback: (jsonPath: string) => void): void {
     console.log('added on clicked listener');
   }
-  removeOnClickedListener(
-    jsonPath: string,
-    callback: (jsonPath: string) => void
-  ): void {
+  removeOnClickedListener(_jsonPath: string, _callback: (jsonPath: string) => void): void {
     console.log('removed on clicked listener');
   }
 

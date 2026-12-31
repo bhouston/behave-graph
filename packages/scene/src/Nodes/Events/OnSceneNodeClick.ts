@@ -1,8 +1,4 @@
-import {
-  Assert,
-  makeEventNodeDefinition,
-  NodeCategory
-} from '@behave-graph/core';
+import { Assert, makeEventNodeDefinition, NodeCategory } from '@behave-graph/core';
 
 import { IScene } from '../../Abstractions/IScene.js';
 
@@ -24,12 +20,12 @@ export const OnSceneNodeClick = makeEventNodeDefinition({
 
       return {
         valueType: 'string',
-        choices: scene?.getRaycastableProperties()
+        choices: scene?.getRaycastableProperties(),
       };
-    }
+    },
   },
   out: {
-    flow: 'flow'
+    flow: 'flow',
   },
   initialState: initialState(),
   init: ({ read, commit, graph }) => {
@@ -44,15 +40,12 @@ export const OnSceneNodeClick = makeEventNodeDefinition({
 
     const state: State = {
       handleNodeClick,
-      jsonPath
+      jsonPath,
     };
 
     return state;
   },
-  dispose: ({
-    state: { handleNodeClick, jsonPath },
-    graph: { getDependency }
-  }) => {
+  dispose: ({ state: { handleNodeClick, jsonPath }, graph: { getDependency } }) => {
     Assert.mustBeTrue(handleNodeClick !== undefined);
     Assert.mustBeTrue(jsonPath !== undefined);
 
@@ -62,5 +55,5 @@ export const OnSceneNodeClick = makeEventNodeDefinition({
     scene?.removeOnClickedListener(jsonPath, handleNodeClick);
 
     return {};
-  }
+  },
 });

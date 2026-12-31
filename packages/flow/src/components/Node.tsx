@@ -23,22 +23,12 @@ const getPairs = <T, U>(arr1: T[], arr2: U[]) => {
   return pairs;
 };
 
-export const Node: React.FC<NodeProps> = ({
-  id,
-  data,
-  spec,
-  selected,
-  allSpecs
-}: NodeProps) => {
+export const Node: React.FC<NodeProps> = ({ id, data, spec, selected, allSpecs }: NodeProps) => {
   const edges = useEdges();
   const handleChange = useChangeNodeData(id);
   const pairs = getPairs(spec.inputs, spec.outputs);
   return (
-    <NodeContainer
-      title={spec.label}
-      category={spec.category}
-      selected={selected}
-    >
+    <NodeContainer title={spec.label} category={spec.category} selected={selected}>
       {pairs.map(([input, output], ix) => (
         <div
           key={ix}

@@ -11,7 +11,7 @@ import {
   vec3MultiplyByScalar,
   vec3Negate,
   vec3Normalize,
-  vec3Subtract
+  vec3Subtract,
 } from '../../Values/Internal/Vec3.js';
 
 export const Constant = makeInNOutFunctionDesc({
@@ -19,7 +19,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Vec3',
   in: ['vec3'],
   out: 'vec3',
-  exec: (a: Vec3) => a
+  exec: (a: Vec3) => a,
 });
 
 export const Create = makeInNOutFunctionDesc({
@@ -27,7 +27,7 @@ export const Create = makeInNOutFunctionDesc({
   label: 'Float to Vec3',
   in: [{ x: 'float' }, { y: 'float' }, { z: 'float' }],
   out: 'vec3',
-  exec: (x: number, y: number, z: number) => new Vec3(x, y, z)
+  exec: (x: number, y: number, z: number) => new Vec3(x, y, z),
 });
 
 export const Elements = makeInNOutFunctionDesc({
@@ -37,7 +37,7 @@ export const Elements = makeInNOutFunctionDesc({
   out: [{ x: 'float' }, { y: 'float' }, { z: 'float' }],
   exec: (a: Vec3) => {
     return { x: a.x, y: a.y, z: a.z };
-  }
+  },
 });
 
 export const Add = makeInNOutFunctionDesc({
@@ -45,7 +45,7 @@ export const Add = makeInNOutFunctionDesc({
   label: '+',
   in: ['vec3', 'vec3'],
   out: 'vec3',
-  exec: vec3Add
+  exec: vec3Add,
 });
 
 export const Subtract = makeInNOutFunctionDesc({
@@ -53,7 +53,7 @@ export const Subtract = makeInNOutFunctionDesc({
   label: '-',
   in: ['vec3', 'vec3'],
   out: 'vec3',
-  exec: vec3Subtract
+  exec: vec3Subtract,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -61,7 +61,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: '-',
   in: ['vec3'],
   out: 'vec3',
-  exec: vec3Negate
+  exec: vec3Negate,
 });
 
 export const Scale = makeInNOutFunctionDesc({
@@ -69,7 +69,7 @@ export const Scale = makeInNOutFunctionDesc({
   label: '×',
   in: ['vec3', 'float'],
   out: 'vec3',
-  exec: vec3MultiplyByScalar
+  exec: vec3MultiplyByScalar,
 });
 
 export const Length = makeInNOutFunctionDesc({
@@ -77,7 +77,7 @@ export const Length = makeInNOutFunctionDesc({
   label: 'Length',
   in: ['vec3'],
   out: 'float',
-  exec: vec3Length
+  exec: vec3Length,
 });
 
 export const Normalize = makeInNOutFunctionDesc({
@@ -85,7 +85,7 @@ export const Normalize = makeInNOutFunctionDesc({
   label: 'Normalize',
   in: ['vec3'],
   out: 'vec3',
-  exec: vec3Normalize
+  exec: vec3Normalize,
 });
 
 export const Cross = makeInNOutFunctionDesc({
@@ -93,7 +93,7 @@ export const Cross = makeInNOutFunctionDesc({
   label: 'Cross',
   in: ['vec3', 'vec3'],
   out: 'vec3',
-  exec: vec3Cross
+  exec: vec3Cross,
 });
 
 export const Dot = makeInNOutFunctionDesc({
@@ -101,7 +101,7 @@ export const Dot = makeInNOutFunctionDesc({
   label: 'Dot',
   in: ['vec3', 'vec3'],
   out: 'float',
-  exec: vec3Dot
+  exec: vec3Dot,
 });
 
 export const Mix = makeInNOutFunctionDesc({
@@ -109,7 +109,7 @@ export const Mix = makeInNOutFunctionDesc({
   label: '÷',
   in: [{ a: 'vec3' }, { b: 'vec3' }, { t: 'float' }],
   out: 'vec3',
-  exec: vec3Mix
+  exec: vec3Mix,
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -117,5 +117,5 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: [{ a: 'vec3' }, { b: 'vec3' }, { tolerance: 'float' }],
   out: 'boolean',
-  exec: vec3Equals
+  exec: vec3Equals,
 });

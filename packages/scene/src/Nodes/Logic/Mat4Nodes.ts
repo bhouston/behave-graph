@@ -27,7 +27,7 @@ import {
   mat4Transpose,
   quatToMat4,
   scale3ToMat4,
-  translation3ToMat4
+  translation3ToMat4,
 } from '../../Values/Internal/Mat4.js';
 
 export const Constant = makeInNOutFunctionDesc({
@@ -35,7 +35,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Mat4',
   in: ['mat4'],
   out: 'mat4',
-  exec: (a: Mat4) => a
+  exec: (a: Mat4) => a,
 });
 
 export const Column4ToMat4 = makeInNOutFunctionDesc({
@@ -43,7 +43,7 @@ export const Column4ToMat4 = makeInNOutFunctionDesc({
   label: 'Columns to Mat4',
   in: [{ x: 'vec4' }, { y: 'vec4' }, { z: 'vec4' }, { w: 'vec4' }],
   out: 'mat4',
-  exec: column4ToMat4
+  exec: column4ToMat4,
 });
 
 export const SetColumn = makeInNOutFunctionDesc({
@@ -51,7 +51,7 @@ export const SetColumn = makeInNOutFunctionDesc({
   label: 'Set Column',
   in: ['mat4', 'integer', 'vec4'],
   out: 'mat4',
-  exec: mat4SetColumn4
+  exec: mat4SetColumn4,
 });
 
 export const SetRow = makeInNOutFunctionDesc({
@@ -59,7 +59,7 @@ export const SetRow = makeInNOutFunctionDesc({
   label: 'Set Row',
   in: ['mat4', 'integer', 'vec4'],
   out: 'mat4',
-  exec: mat4SetRow4
+  exec: mat4SetRow4,
 });
 
 export const Elements = makeInNOutFunctionDesc({
@@ -69,7 +69,7 @@ export const Elements = makeInNOutFunctionDesc({
   out: [{ x: 'vec4' }, { y: 'vec4' }, { z: 'vec4' }, { w: 'vec4' }],
   exec: () => {
     throw new Error('not implemented');
-  }
+  },
 });
 
 export const Add = makeInNOutFunctionDesc({
@@ -77,7 +77,7 @@ export const Add = makeInNOutFunctionDesc({
   label: '+',
   in: ['mat4', 'mat4'],
   out: 'mat4',
-  exec: mat4Add
+  exec: mat4Add,
 });
 
 export const Subtract = makeInNOutFunctionDesc({
@@ -85,7 +85,7 @@ export const Subtract = makeInNOutFunctionDesc({
   label: '-',
   in: ['mat4', 'mat4'],
   out: 'mat4',
-  exec: mat4Subtract
+  exec: mat4Subtract,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -93,7 +93,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: '-',
   in: ['mat4'],
   out: 'mat4',
-  exec: mat4Negate
+  exec: mat4Negate,
 });
 
 export const MultiplyByScalar = makeInNOutFunctionDesc({
@@ -101,7 +101,7 @@ export const MultiplyByScalar = makeInNOutFunctionDesc({
   label: '×',
   in: ['mat4', 'float'],
   out: 'mat4',
-  exec: mat4MultiplyByScalar
+  exec: mat4MultiplyByScalar,
 });
 
 export const Determinant = makeInNOutFunctionDesc({
@@ -109,7 +109,7 @@ export const Determinant = makeInNOutFunctionDesc({
   label: 'Determinant',
   in: ['mat4'],
   out: 'float',
-  exec: mat4Determinant
+  exec: mat4Determinant,
 });
 
 export const Adjoint = makeInNOutFunctionDesc({
@@ -117,7 +117,7 @@ export const Adjoint = makeInNOutFunctionDesc({
   label: 'Adjoint',
   in: ['mat4'],
   out: 'mat4',
-  exec: mat4Adjoint
+  exec: mat4Adjoint,
 });
 
 export const Inverse = makeInNOutFunctionDesc({
@@ -125,7 +125,7 @@ export const Inverse = makeInNOutFunctionDesc({
   label: 'Inverse',
   in: ['mat4'],
   out: 'mat4',
-  exec: mat4Inverse
+  exec: mat4Inverse,
 });
 
 export const Transpose = makeInNOutFunctionDesc({
@@ -133,7 +133,7 @@ export const Transpose = makeInNOutFunctionDesc({
   label: 'Transpose',
   in: ['mat4'],
   out: 'mat4',
-  exec: mat4Transpose
+  exec: mat4Transpose,
 });
 
 export const Mat3ToMat4 = makeInNOutFunctionDesc({
@@ -141,7 +141,7 @@ export const Mat3ToMat4 = makeInNOutFunctionDesc({
   label: 'Mat3 To Mat4',
   in: ['mat3'],
   out: 'mat4',
-  exec: mat3ToMat4
+  exec: mat3ToMat4,
 });
 
 export const Scale3ToMat4 = makeInNOutFunctionDesc({
@@ -149,7 +149,7 @@ export const Scale3ToMat4 = makeInNOutFunctionDesc({
   label: 'Scale3 To Mat4',
   in: ['vec3'],
   out: 'mat4',
-  exec: scale3ToMat4
+  exec: scale3ToMat4,
 });
 
 export const Translate3ToMat4 = makeInNOutFunctionDesc({
@@ -157,7 +157,7 @@ export const Translate3ToMat4 = makeInNOutFunctionDesc({
   label: 'Translate3 To Mat4',
   in: ['vec3'],
   out: 'mat4',
-  exec: translation3ToMat4
+  exec: translation3ToMat4,
 });
 
 export const QuatToMat4 = makeInNOutFunctionDesc({
@@ -165,7 +165,7 @@ export const QuatToMat4 = makeInNOutFunctionDesc({
   label: 'Quat To Mat4',
   in: ['quat'],
   out: 'mat4',
-  exec: quatToMat4
+  exec: quatToMat4,
 });
 
 export const EulerToMat4 = makeInNOutFunctionDesc({
@@ -173,7 +173,7 @@ export const EulerToMat4 = makeInNOutFunctionDesc({
   label: 'Euler To Mat4',
   in: ['euler'],
   out: 'mat4',
-  exec: eulerToMat4
+  exec: eulerToMat4,
 });
 
 export const Translate = makeInNOutFunctionDesc({
@@ -181,7 +181,7 @@ export const Translate = makeInNOutFunctionDesc({
   label: 'Translate',
   in: ['mat4', 'vec3'],
   out: 'mat4',
-  exec: mat4Translate
+  exec: mat4Translate,
 });
 
 export const Scale = makeInNOutFunctionDesc({
@@ -189,7 +189,7 @@ export const Scale = makeInNOutFunctionDesc({
   label: 'Scale',
   in: ['mat4', 'vec3'],
   out: 'mat4',
-  exec: mat4Scale
+  exec: mat4Scale,
 });
 
 export const RotateByQuat = makeInNOutFunctionDesc({
@@ -197,7 +197,7 @@ export const RotateByQuat = makeInNOutFunctionDesc({
   label: 'Rotate',
   in: ['mat4', 'quat'],
   out: 'mat4',
-  exec: mat4RotateByQuat
+  exec: mat4RotateByQuat,
 });
 
 export const RotateByEuler = makeInNOutFunctionDesc({
@@ -205,7 +205,7 @@ export const RotateByEuler = makeInNOutFunctionDesc({
   label: 'Rotate',
   in: ['mat4', 'euler'],
   out: 'mat4',
-  exec: mat4RotateByEuler
+  exec: mat4RotateByEuler,
 });
 
 export const Multiply = makeInNOutFunctionDesc({
@@ -213,7 +213,7 @@ export const Multiply = makeInNOutFunctionDesc({
   label: 'Cross',
   in: ['mat4', 'mat4'],
   out: 'mat4',
-  exec: mat4Multiply
+  exec: mat4Multiply,
 });
 
 export const Mix = makeInNOutFunctionDesc({
@@ -221,7 +221,7 @@ export const Mix = makeInNOutFunctionDesc({
   label: '÷',
   in: [{ a: 'mat4' }, { b: 'mat4' }, { t: 'float' }],
   out: 'mat4',
-  exec: mat4Mix
+  exec: mat4Mix,
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -229,7 +229,7 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: [{ a: 'mat4' }, { b: 'mat4' }, { tolerance: 'float' }],
   out: 'boolean',
-  exec: mat4Equals
+  exec: mat4Equals,
 });
 
 export const TransformPoint3 = makeInNOutFunctionDesc({
@@ -237,7 +237,7 @@ export const TransformPoint3 = makeInNOutFunctionDesc({
   label: 'Transform Point3',
   in: ['mat4', 'vec3'],
   out: 'vec3',
-  exec: mat4TransformPoint3
+  exec: mat4TransformPoint3,
 });
 
 export const TransformNormal3 = makeInNOutFunctionDesc({
@@ -245,7 +245,7 @@ export const TransformNormal3 = makeInNOutFunctionDesc({
   label: 'Transform Normal',
   in: ['mat4', 'vec3'],
   out: 'vec3',
-  exec: mat4TransformNormal3
+  exec: mat4TransformNormal3,
 });
 
 export const LookAt = makeInNOutFunctionDesc({
@@ -253,5 +253,5 @@ export const LookAt = makeInNOutFunctionDesc({
   label: 'Look At',
   in: [{ eye: 'vec3' }, { target: 'vec3' }, { up: 'vec3' }],
   out: 'mat4',
-  exec: mat4LookAt
+  exec: mat4LookAt,
 });

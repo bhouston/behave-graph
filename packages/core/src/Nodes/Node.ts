@@ -1,3 +1,4 @@
+import type { Metadata } from '../Metadata.js';
 import { IGraph } from '../Graphs/Graph.js';
 import { Socket } from '../Sockets/Socket.js';
 import { INode, NodeType } from './NodeInstance.js';
@@ -5,6 +6,8 @@ import { readInputFromSockets, writeOutputsToSocket } from './NodeSockets.js';
 import { INodeDescription } from './Registry/NodeDescription.js';
 
 export type NodeConfiguration = {
+  // Configuration keys and their types are defined by the registered node.
+  // oxlint-disable-next-line typescript/no-explicit-any
   [key: string]: any;
 };
 
@@ -17,7 +20,7 @@ export abstract class Node<TNodeType extends NodeType> implements INode {
   public readonly otherTypeNames: string[] | undefined;
   public graph: IGraph;
   public label?: string;
-  public metadata: any;
+  public metadata: Metadata;
   public readonly configuration: NodeConfiguration;
 
   constructor(node: Omit<INode, 'nodeType' | 'id'> & { nodeType: TNodeType }) {
@@ -31,19 +34,10 @@ export abstract class Node<TNodeType extends NodeType> implements INode {
   }
 
   readInput = <T>(inputName: string): T => {
-    return readInputFromSockets(
-      this.inputs,
-      inputName,
-      this.description.typeName
-    );
+    return readInputFromSockets(this.inputs, inputName, this.description.typeName);
   };
 
   writeOutput = <T>(outputName: string, value: T) => {
-    writeOutputsToSocket(
-      this.outputs,
-      outputName,
-      value,
-      this.description.typeName
-    );
+    writeOutputsToSocket(this.outputs, outputName, value, this.description.typeName);
   };
 }

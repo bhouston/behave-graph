@@ -14,20 +14,17 @@ export const GetSceneProperty = (valueTypeNames: string[]) =>
 
           return {
             valueType: 'string',
-            choices: scene?.getProperties()
+            choices: scene?.getProperties(),
           };
-        }
+        },
       },
       out: {
-        value: valueTypeName
+        value: valueTypeName,
       },
       exec: ({ graph, read, write }) => {
         const scene = graph.getDependency<IScene>('IScene');
-        const propertyValue = scene?.getProperty(
-          read('jsonPath'),
-          valueTypeName
-        );
+        const propertyValue = scene?.getProperty(read('jsonPath'), valueTypeName);
         write('value', propertyValue);
-      }
-    })
+      },
+    }),
   );

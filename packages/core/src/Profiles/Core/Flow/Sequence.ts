@@ -1,7 +1,4 @@
-import {
-  makeFlowNodeDefinition,
-  SocketsList
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, SocketsList } from '../../../Nodes/NodeDefinitions.js';
 
 // https://docs.unrealengine.com/4.27/en-US/ProgrammingAndScripting/Blueprints/UserGuide/flow/
 
@@ -10,11 +7,11 @@ export const Sequence = makeFlowNodeDefinition({
   label: 'Sequence',
   configuration: {
     numOutputs: {
-      valueType: 'number'
-    }
+      valueType: 'number',
+    },
   },
   in: {
-    flow: 'flow'
+    flow: 'flow',
   },
   out: (configuration) => {
     const numOutputs = configuration.numOutputs;
@@ -25,7 +22,7 @@ export const Sequence = makeFlowNodeDefinition({
 
       sockets.push({
         key,
-        valueType: 'flow'
+        valueType: 'flow',
       });
     }
 
@@ -45,5 +42,5 @@ export const Sequence = makeFlowNodeDefinition({
       }
     };
     sequenceIteration(0);
-  }
+  },
 });

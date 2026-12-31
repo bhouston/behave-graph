@@ -1,17 +1,18 @@
 {
   "name": "exec-graph",
   "version": "0.0.1",
-  "type": "module",
   "bin": "./bin/cli.js",
-  "main": "./dist/index.js",
   "source": "./src/index.ts",
+  "type": "module",
+  "main": "./dist/index.js",
   "scripts": {
     "build": "tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
-  "devDependencies": {},
   "dependencies": {
-    "@behave-graph/core": "*",
-    "@behave-graph/scene": "*"
-  }
+    "@behave-graph/core": "workspace:^",
+    "@behave-graph/scene": "workspace:^"
+  },
+  "devDependencies": {}
 }

@@ -56,5 +56,4 @@ if (manualLifecycleEventEmitter.endEvent.listenerCount > 0) {
   manualLifecycleEventEmitter.endEvent.emit();
   await engine.executeAllAsync(5);
 }
-
 ```

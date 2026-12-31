@@ -3,17 +3,17 @@ module.exports = {
   content: [
     './public/index.html',
     './src/**/*.{js,ts,jsx,tsx,css}',
-    '../../packages/flow/dist/**/*.{js,ts,jsx,tsx,css}'
+    '../../packages/flow/dist/**/*.{js,ts,jsx,tsx,css}',
   ],
   theme: {
-    extend: {}
+    extend: {},
   },
   plugins: [
     {
-      tailwindcss: {}
+      tailwindcss: {},
     },
     {
-      autoprefixer: {}
-    }
-  ]
+      autoprefixer: {},
+    },
+  ],
 };

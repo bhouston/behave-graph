@@ -1,8 +1,4 @@
-import {
-  degreesToRadians,
-  equalsTolerance,
-  radiansToDegrees
-} from '../../../mathUtilities.js';
+import { degreesToRadians, equalsTolerance, radiansToDegrees } from '../../../mathUtilities.js';
 import { makeInNOutFunctionDesc } from '../../../Nodes/FunctionNode.js';
 // Unreal Engine Blueprint Float nodes: https://docs.unrealengine.com/4.27/en-US/BlueprintAPI/Math/Float/
 
@@ -11,7 +7,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Float',
   in: ['float'],
   out: 'float',
-  exec: (a: number) => a
+  exec: (a: number) => a,
 });
 
 export const Add = makeInNOutFunctionDesc({
@@ -19,7 +15,7 @@ export const Add = makeInNOutFunctionDesc({
   label: '+',
   in: ['float', 'float'],
   out: 'float',
-  exec: (a: number, b: number) => a + b
+  exec: (a: number, b: number) => a + b,
 });
 
 export const Subtract = makeInNOutFunctionDesc({
@@ -27,7 +23,7 @@ export const Subtract = makeInNOutFunctionDesc({
   label: '-',
   in: ['float', 'float'],
   out: 'float',
-  exec: (a: number, b: number) => a - b
+  exec: (a: number, b: number) => a - b,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -35,7 +31,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: '-',
   in: ['float'],
   out: 'float',
-  exec: (a: number) => -a
+  exec: (a: number) => -a,
 });
 
 export const Multiply = makeInNOutFunctionDesc({
@@ -43,7 +39,7 @@ export const Multiply = makeInNOutFunctionDesc({
   label: '×',
   in: ['float', 'float'],
   out: 'float',
-  exec: (a: number, b: number) => a * b
+  exec: (a: number, b: number) => a * b,
 });
 
 export const Divide = makeInNOutFunctionDesc({
@@ -51,7 +47,7 @@ export const Divide = makeInNOutFunctionDesc({
   label: '÷',
   in: ['float', 'float'],
   out: 'float',
-  exec: (a: number, b: number) => a / b
+  exec: (a: number, b: number) => a / b,
 });
 
 export const Modulus = makeInNOutFunctionDesc({
@@ -59,7 +55,7 @@ export const Modulus = makeInNOutFunctionDesc({
   label: 'MOD',
   in: ['float', 'float'],
   out: 'float',
-  exec: (a: number, b: number) => a % b
+  exec: (a: number, b: number) => a % b,
 });
 
 export const Power = makeInNOutFunctionDesc({
@@ -67,7 +63,7 @@ export const Power = makeInNOutFunctionDesc({
   label: 'POW',
   in: ['float', 'float'],
   out: 'float',
-  exec: Math.pow
+  exec: Math.pow,
 });
 
 export const SquareRoot = makeInNOutFunctionDesc({
@@ -75,14 +71,14 @@ export const SquareRoot = makeInNOutFunctionDesc({
   label: '√',
   in: ['float'],
   out: 'float',
-  exec: Math.sqrt
+  exec: Math.sqrt,
 });
 
 export const E = makeInNOutFunctionDesc({
   name: 'math/e/float',
   label: '𝑒',
   out: 'float',
-  exec: () => Math.E
+  exec: () => Math.E,
 });
 
 export const Exp = makeInNOutFunctionDesc({
@@ -90,7 +86,7 @@ export const Exp = makeInNOutFunctionDesc({
   label: 'EXP',
   in: ['float'],
   out: 'float',
-  exec: Math.exp
+  exec: Math.exp,
 });
 
 export const Ln = makeInNOutFunctionDesc({
@@ -98,7 +94,7 @@ export const Ln = makeInNOutFunctionDesc({
   label: 'LN',
   in: ['float'],
   out: 'float',
-  exec: Math.log
+  exec: Math.log,
 });
 
 export const Log2 = makeInNOutFunctionDesc({
@@ -106,7 +102,7 @@ export const Log2 = makeInNOutFunctionDesc({
   label: 'LOG2',
   in: ['float'],
   out: 'float',
-  exec: Math.log2
+  exec: Math.log2,
 });
 
 export const Log10 = makeInNOutFunctionDesc({
@@ -114,14 +110,14 @@ export const Log10 = makeInNOutFunctionDesc({
   label: 'LOG10',
   in: ['float'],
   out: 'float',
-  exec: Math.log10
+  exec: Math.log10,
 });
 
 export const PI = makeInNOutFunctionDesc({
   name: 'math/pi/float',
   label: 'π',
   out: 'float',
-  exec: () => Math.PI
+  exec: () => Math.PI,
 });
 
 export const Sin = makeInNOutFunctionDesc({
@@ -129,7 +125,7 @@ export const Sin = makeInNOutFunctionDesc({
   label: 'SIN',
   in: ['float'],
   out: 'float',
-  exec: Math.sin
+  exec: Math.sin,
 });
 
 export const Asin = makeInNOutFunctionDesc({
@@ -137,7 +133,7 @@ export const Asin = makeInNOutFunctionDesc({
   label: 'ASIN',
   in: ['float'],
   out: 'float',
-  exec: Math.asin
+  exec: Math.asin,
 });
 
 export const Cos = makeInNOutFunctionDesc({
@@ -145,7 +141,7 @@ export const Cos = makeInNOutFunctionDesc({
   label: 'COS',
   in: ['float'],
   out: 'float',
-  exec: Math.cos
+  exec: Math.cos,
 });
 
 export const Acos = makeInNOutFunctionDesc({
@@ -153,7 +149,7 @@ export const Acos = makeInNOutFunctionDesc({
   label: 'ACOS',
   in: ['float'],
   out: 'float',
-  exec: Math.acos
+  exec: Math.acos,
 });
 
 export const Tan = makeInNOutFunctionDesc({
@@ -161,7 +157,7 @@ export const Tan = makeInNOutFunctionDesc({
   label: 'TAN',
   in: ['float'],
   out: 'float',
-  exec: Math.tan
+  exec: Math.tan,
 });
 
 export const RadiansToDegrees = makeInNOutFunctionDesc({
@@ -169,7 +165,7 @@ export const RadiansToDegrees = makeInNOutFunctionDesc({
   label: 'To Degrees',
   in: ['float'],
   out: 'float',
-  exec: radiansToDegrees
+  exec: radiansToDegrees,
 });
 
 export const DegreesToRadians = makeInNOutFunctionDesc({
@@ -177,7 +173,7 @@ export const DegreesToRadians = makeInNOutFunctionDesc({
   label: 'To Radians',
   in: ['float'],
   out: 'float',
-  exec: degreesToRadians
+  exec: degreesToRadians,
 });
 
 export const Atan = makeInNOutFunctionDesc({
@@ -185,7 +181,7 @@ export const Atan = makeInNOutFunctionDesc({
   label: 'ATAN',
   in: ['float'],
   out: 'float',
-  exec: Math.atan
+  exec: Math.atan,
 });
 
 export const Mix = makeInNOutFunctionDesc({
@@ -196,7 +192,7 @@ export const Mix = makeInNOutFunctionDesc({
   exec: (a: number, b: number, t: number) => {
     const s = 1 - t;
     return a * s + b * t;
-  }
+  },
 });
 
 export const ToFloat = makeInNOutFunctionDesc({
@@ -204,7 +200,7 @@ export const ToFloat = makeInNOutFunctionDesc({
   label: 'To Float',
   in: ['float'],
   out: 'float',
-  exec: (a: number) => Number(a)
+  exec: (a: number) => Number(a),
 });
 
 export const Min = makeInNOutFunctionDesc({
@@ -212,7 +208,7 @@ export const Min = makeInNOutFunctionDesc({
   label: 'MIN',
   in: ['float', 'float'],
   out: 'float',
-  exec: (a: number, b: number) => Math.min(a, b) // TODO: can I jsut pass in Math.min?
+  exec: (a: number, b: number) => Math.min(a, b), // TODO: can I jsut pass in Math.min?
 });
 
 export const Max = makeInNOutFunctionDesc({
@@ -220,7 +216,7 @@ export const Max = makeInNOutFunctionDesc({
   label: 'MAX',
   in: ['float', 'float'],
   out: 'float',
-  exec: (a: number, b: number) => Math.max(a, b) // TODO: can I jsut pass in Math.max?
+  exec: (a: number, b: number) => Math.max(a, b), // TODO: can I jsut pass in Math.max?
 });
 
 export const Clamp = makeInNOutFunctionDesc({
@@ -228,8 +224,7 @@ export const Clamp = makeInNOutFunctionDesc({
   label: 'CLAMP',
   in: ['float', 'float', 'float'],
   out: 'float',
-  exec: (value: number, min: number, max: number) =>
-    value < min ? min : value > max ? max : value
+  exec: (value: number, min: number, max: number) => (value < min ? min : value > max ? max : value),
 });
 
 export const Abs = makeInNOutFunctionDesc({
@@ -237,7 +232,7 @@ export const Abs = makeInNOutFunctionDesc({
   label: 'ABS',
   in: ['float'],
   out: 'float',
-  exec: Math.abs
+  exec: Math.abs,
 });
 
 export const Sign = makeInNOutFunctionDesc({
@@ -245,7 +240,7 @@ export const Sign = makeInNOutFunctionDesc({
   label: 'SIGN',
   in: ['float'],
   out: 'float',
-  exec: Math.sign
+  exec: Math.sign,
 });
 
 export const Floor = makeInNOutFunctionDesc({
@@ -253,7 +248,7 @@ export const Floor = makeInNOutFunctionDesc({
   label: 'FLOOR',
   in: ['float'],
   out: 'float',
-  exec: Math.floor
+  exec: Math.floor,
 });
 
 export const Ceil = makeInNOutFunctionDesc({
@@ -261,7 +256,7 @@ export const Ceil = makeInNOutFunctionDesc({
   label: 'CEIL',
   in: ['float'],
   out: 'float',
-  exec: Math.ceil
+  exec: Math.ceil,
 });
 
 export const Round = makeInNOutFunctionDesc({
@@ -269,7 +264,7 @@ export const Round = makeInNOutFunctionDesc({
   label: 'ROUND',
   in: ['float'],
   out: 'float',
-  exec: Math.round
+  exec: Math.round,
 });
 
 export const Trunc = makeInNOutFunctionDesc({
@@ -277,14 +272,14 @@ export const Trunc = makeInNOutFunctionDesc({
   label: 'TRUNC',
   in: ['float'],
   out: 'float',
-  exec: Math.trunc
+  exec: Math.trunc,
 });
 
 export const Random = makeInNOutFunctionDesc({
   name: 'math/random/float',
   label: 'RANDOM',
   out: 'float',
-  exec: Math.random
+  exec: Math.random,
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -292,7 +287,7 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: ['float', 'float'],
   out: 'boolean',
-  exec: (a: number, b: number) => a === b
+  exec: (a: number, b: number) => a === b,
 });
 
 export const EqualTolerance = makeInNOutFunctionDesc({
@@ -300,8 +295,7 @@ export const EqualTolerance = makeInNOutFunctionDesc({
   label: '=',
   in: ['float', 'float', 'float'],
   out: 'boolean',
-  exec: (a: number, b: number, tolerance: number) =>
-    equalsTolerance(a, b, tolerance)
+  exec: (a: number, b: number, tolerance: number) => equalsTolerance(a, b, tolerance),
 });
 
 export const GreaterThan = makeInNOutFunctionDesc({
@@ -309,7 +303,7 @@ export const GreaterThan = makeInNOutFunctionDesc({
   label: '>',
   in: ['float', 'float'],
   out: 'boolean',
-  exec: (a: number, b: number) => a > b
+  exec: (a: number, b: number) => a > b,
 });
 
 export const GreaterThanOrEqual = makeInNOutFunctionDesc({
@@ -317,7 +311,7 @@ export const GreaterThanOrEqual = makeInNOutFunctionDesc({
   label: '≥',
   in: ['float', 'float'],
   out: 'boolean',
-  exec: (a: number, b: number) => a >= b
+  exec: (a: number, b: number) => a >= b,
 });
 
 export const LessThan = makeInNOutFunctionDesc({
@@ -325,7 +319,7 @@ export const LessThan = makeInNOutFunctionDesc({
   label: '<',
   in: ['float', 'float'],
   out: 'boolean',
-  exec: (a: number, b: number) => a < b
+  exec: (a: number, b: number) => a < b,
 });
 
 export const LessThanOrEqual = makeInNOutFunctionDesc({
@@ -333,7 +327,7 @@ export const LessThanOrEqual = makeInNOutFunctionDesc({
   label: '≤',
   in: ['float', 'float'],
   out: 'boolean',
-  exec: (a: number, b: number) => a <= b
+  exec: (a: number, b: number) => a <= b,
 });
 
 export const IsNaN = makeInNOutFunctionDesc({
@@ -341,7 +335,7 @@ export const IsNaN = makeInNOutFunctionDesc({
   label: 'isNaN',
   in: ['float'],
   out: 'boolean',
-  exec: Number.isNaN
+  exec: Number.isNaN,
 });
 
 export const IsInf = makeInNOutFunctionDesc({
@@ -349,5 +343,5 @@ export const IsInf = makeInNOutFunctionDesc({
   label: 'isInf',
   in: ['float'],
   out: 'boolean',
-  exec: (a: number) => !Number.isFinite(a) && !Number.isNaN(a)
+  exec: (a: number) => !Number.isFinite(a) && !Number.isNaN(a),
 });

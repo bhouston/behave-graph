@@ -1,24 +1,26 @@
 {
   "name": "@behave-graph/scene",
   "version": "0.9.12",
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "main": "./dist/index.js",
+  "license": "ISC",
   "source": "./src/index.ts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "test": "jest"
-  },
-  "devDependencies": {
-    "@types/three": "0.152.1",
-    "@types/glob": "^8.0.0",
-    "@types/offscreencanvas": "^2019.7.0"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@behave-graph/core": "*"
+    "@behave-graph/core": "workspace:^",
+    "three": "0.152.2",
+    "three-stdlib": "^2.22.4"
   },
-  "license": "ISC",
+  "devDependencies": {
+    "@types/glob": "^8.0.0",
+    "@types/offscreencanvas": "^2019.7.0",
+    "@types/three": "0.152.1"
+  },
   "peerDependencies": {
     "three": "0.152.2",
     "three-stdlib": "^2.22.4"

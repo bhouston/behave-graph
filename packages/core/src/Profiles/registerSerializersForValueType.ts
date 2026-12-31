@@ -4,7 +4,7 @@ import { ValueTypeMap } from '../Values/ValueTypeMap.js';
 
 export function getStringConversionsForValueType({
   values,
-  valueTypeName
+  valueTypeName,
 }: {
   values: ValueTypeMap;
   valueTypeName: string;
@@ -16,14 +16,14 @@ export function getStringConversionsForValueType({
       label: `To ${camelCaseValueTypeName}`,
       in: ['string'],
       out: valueTypeName,
-      exec: (a: string) => values[valueTypeName]?.deserialize(a)
+      exec: (a: string) => values[valueTypeName]?.deserialize(a),
     }),
     makeInNOutFunctionDesc({
       name: `math/toString/${valueTypeName}`,
       label: 'To String',
       in: [valueTypeName],
       out: 'string',
-      exec: (a: any) => `${values[valueTypeName]?.serialize(a)}`
-    })
+      exec: (a: unknown) => `${values[valueTypeName]?.serialize(a)}`,
+    }),
   ];
 }

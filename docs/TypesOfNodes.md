@@ -23,4 +23,3 @@ Event nodes are all initialized at the start of graph execution. It is expected 
 Async Nodes
 
 Async nodes are nodes which when triggered will remain activated. They are not synchronous. The simplest example is the delay node. When this node is triggered, it is not required to functionally trigger an output "flow" socket, but rather it can return the trigger function without calling an output. And then later, when it wants to trigger an output "flow" socket, it can. This can implement a delay node, where you set a timer when the input "flow" socket is triggered and when that timer callback occurs, you can trigger the output "flow" socket.
-

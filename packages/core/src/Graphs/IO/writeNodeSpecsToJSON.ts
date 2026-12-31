@@ -1,13 +1,9 @@
+import type { ValueJSON } from './GraphJSON.js';
 import { NodeCategory } from '../../Nodes/NodeDefinitions.js';
 import { IRegistry } from '../../Registry.js';
 import { Choices } from '../../Sockets/Socket.js';
 import { createNode, makeGraphApi } from '../Graph.js';
-import {
-  ChoiceJSON,
-  InputSocketSpecJSON,
-  NodeSpecJSON,
-  OutputSocketSpecJSON
-} from './NodeSpecJSON.js';
+import { ChoiceJSON, InputSocketSpecJSON, NodeSpecJSON, OutputSocketSpecJSON } from './NodeSpecJSON.js';
 
 function toChoices(valueChoices: Choices | undefined): ChoiceJSON | undefined {
   return valueChoices?.map((choice) => {
@@ -24,14 +20,14 @@ export function writeNodeSpecsToJSON(registry: IRegistry): NodeSpecJSON[] {
   const graph = makeGraphApi({
     ...registry,
     customEvents: {},
-    variables: {}
+    variables: {},
   });
 
   Object.keys(registry.nodes).forEach((nodeTypeName) => {
     const node = createNode({
       graph,
       registry,
-      nodeTypeName
+      nodeTypeName,
     });
 
     const nodeSpecJSON: NodeSpecJSON = {
@@ -40,14 +36,11 @@ export function writeNodeSpecsToJSON(registry: IRegistry): NodeSpecJSON[] {
       label: node.description.label,
       inputs: [],
       outputs: [],
-      configuration: []
+      configuration: [],
     };
 
     node.inputs.forEach((inputSocket) => {
-      const valueType =
-        inputSocket.valueTypeName === 'flow'
-          ? undefined
-          : registry.values[inputSocket.valueTypeName];
+      const valueType = inputSocket.valueTypeName === 'flow' ? undefined : registry.values[inputSocket.valueTypeName];
 
       let defaultValue = inputSocket.value;
       if (valueType !== undefined) {
@@ -59,8 +52,8 @@ export function writeNodeSpecsToJSON(registry: IRegistry): NodeSpecJSON[] {
       const socketSpecJSON: InputSocketSpecJSON = {
         name: inputSocket.name,
         valueType: inputSocket.valueTypeName,
-        defaultValue,
-        choices: toChoices(inputSocket.valueChoices)
+        defaultValue: defaultValue as ValueJSON | undefined,
+        choices: toChoices(inputSocket.valueChoices),
       };
       nodeSpecJSON.inputs.push(socketSpecJSON);
     });
@@ -68,7 +61,7 @@ export function writeNodeSpecsToJSON(registry: IRegistry): NodeSpecJSON[] {
     node.outputs.forEach((outputSocket) => {
       const socketSpecJSON: OutputSocketSpecJSON = {
         name: outputSocket.name,
-        valueType: outputSocket.valueTypeName
+        valueType: outputSocket.valueTypeName,
       };
       nodeSpecJSON.outputs.push(socketSpecJSON);
     });

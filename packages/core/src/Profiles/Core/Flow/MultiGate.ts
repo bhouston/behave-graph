@@ -1,7 +1,4 @@
-import {
-  makeFlowNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 
 // https://docs.unrealengine.com/4.27/en-US/ProgrammingAndScripting/Blueprints/UserGuide/flow/
 
@@ -13,24 +10,18 @@ export const MultiGate = makeFlowNodeDefinition({
     flow: 'flow',
     reset: 'flow',
     loop: 'boolean',
-    startIndex: 'integer'
+    startIndex: 'integer',
   },
   out: {
     1: 'flow',
     2: 'flow',
-    3: 'flow'
+    3: 'flow',
   },
   initialState: {
     isInitialized: false,
-    nextIndex: 0
+    nextIndex: 0,
   },
-  triggered: ({
-    state,
-    commit,
-    read,
-    outputSocketKeys,
-    triggeringSocketName
-  }) => {
+  triggered: ({ state, commit, read, outputSocketKeys, triggeringSocketName }) => {
     let nextIndex = state.nextIndex;
     let isInitialized = state.isInitialized;
     if (!isInitialized) {
@@ -47,7 +38,7 @@ export const MultiGate = makeFlowNodeDefinition({
         nextIndex = 0;
         return {
           isInitialized,
-          nextIndex
+          nextIndex,
         };
       }
       case 'flow': {
@@ -58,7 +49,7 @@ export const MultiGate = makeFlowNodeDefinition({
         nextIndex++;
         return {
           isInitialized,
-          nextIndex
+          nextIndex,
         };
       }
     }
@@ -76,7 +67,7 @@ export const MultiGate = makeFlowNodeDefinition({
 
     return {
       isInitialized,
-      nextIndex
+      nextIndex,
     };
-  }
+  },
 });

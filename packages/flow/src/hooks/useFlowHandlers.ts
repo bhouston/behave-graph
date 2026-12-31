@@ -1,10 +1,5 @@
 import { NodeSpecJSON } from '@behave-graph/core';
-import {
-  MouseEvent as ReactMouseEvent,
-  useCallback,
-  useEffect,
-  useState
-} from 'react';
+import { MouseEvent as ReactMouseEvent, useCallback, useMemo, useState } from 'react';
 import { Connection, Node, OnConnectStartParams, XYPosition } from 'reactflow';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -17,36 +12,26 @@ type BehaveGraphFlow = ReturnType<typeof useBehaveGraphFlow>;
 const useNodePickFilters = ({
   nodes,
   lastConnectStart,
-  specJSON
+  specJSON,
 }: {
   nodes: Node[];
   lastConnectStart: OnConnectStartParams | undefined;
   specJSON: NodeSpecJSON[] | undefined;
 }) => {
-  const [nodePickFilters, setNodePickFilters] = useState(
-    getNodePickerFilters(nodes, lastConnectStart, specJSON)
-  );
-
-  useEffect(() => {
-    setNodePickFilters(getNodePickerFilters(nodes, lastConnectStart, specJSON));
-  }, [nodes, lastConnectStart, specJSON]);
-
-  return nodePickFilters;
+  return useMemo(() => getNodePickerFilters(nodes, lastConnectStart, specJSON), [nodes, lastConnectStart, specJSON]);
 };
 
 export const useFlowHandlers = ({
   onEdgesChange,
   onNodesChange,
   nodes,
-  specJSON
+  specJSON,
 }: Pick<BehaveGraphFlow, 'onEdgesChange' | 'onNodesChange'> & {
   nodes: Node[];
   specJSON: NodeSpecJSON[] | undefined;
 }) => {
-  const [lastConnectStart, setLastConnectStart] =
-    useState<OnConnectStartParams>();
-  const [nodePickerVisibility, setNodePickerVisibility] =
-    useState<XYPosition>();
+  const [lastConnectStart, setLastConnectStart] = useState<OnConnectStartParams>();
+  const [nodePickerVisibility, setNodePickerVisibility] = useState<XYPosition>();
 
   const onConnect = useCallback(
     (connection: Connection) => {
@@ -58,16 +43,16 @@ export const useFlowHandlers = ({
         source: connection.source,
         target: connection.target,
         sourceHandle: connection.sourceHandle,
-        targetHandle: connection.targetHandle
+        targetHandle: connection.targetHandle,
       };
       onEdgesChange([
         {
           type: 'add',
-          item: newEdge
-        }
+          item: newEdge,
+        },
       ]);
     },
-    [onEdgesChange]
+    [onEdgesChange],
   );
 
   const closeNodePicker = useCallback(() => {
@@ -82,52 +67,34 @@ export const useFlowHandlers = ({
         id: uuidv4(),
         type: nodeType,
         position,
-        data: {}
+        data: {},
       };
       onNodesChange([
         {
           type: 'add',
-          item: newNode
-        }
+          item: newNode,
+        },
       ]);
 
       if (lastConnectStart === undefined) return;
 
       // add an edge if we started on a socket
-      const originNode = nodes.find(
-        (node) => node.id === lastConnectStart.nodeId
-      );
+      const originNode = nodes.find((node) => node.id === lastConnectStart.nodeId);
       if (originNode === undefined) return;
       if (!specJSON) return;
       onEdgesChange([
         {
           type: 'add',
-          item: calculateNewEdge(
-            originNode,
-            nodeType,
-            newNode.id,
-            lastConnectStart,
-            specJSON
-          )
-        }
+          item: calculateNewEdge(originNode, nodeType, newNode.id, lastConnectStart, specJSON),
+        },
       ]);
     },
-    [
-      closeNodePicker,
-      lastConnectStart,
-      nodes,
-      onEdgesChange,
-      onNodesChange,
-      specJSON
-    ]
+    [closeNodePicker, lastConnectStart, nodes, onEdgesChange, onNodesChange, specJSON],
   );
 
-  const handleStartConnect = useCallback(
-    (e: ReactMouseEvent, params: OnConnectStartParams) => {
-      setLastConnectStart(params);
-    },
-    []
-  );
+  const handleStartConnect = useCallback((e: ReactMouseEvent, params: OnConnectStartParams) => {
+    setLastConnectStart(params);
+  }, []);
 
   const handleStopConnect = useCallback((e: MouseEvent) => {
     const element = e.target as HTMLElement;
@@ -138,10 +105,7 @@ export const useFlowHandlers = ({
     }
   }, []);
 
-  const handlePaneClick = useCallback(
-    () => closeNodePicker(),
-    [closeNodePicker]
-  );
+  const handlePaneClick = useCallback(() => closeNodePicker(), [closeNodePicker]);
 
   const handlePaneContextMenu = useCallback((e: ReactMouseEvent) => {
     e.preventDefault();
@@ -151,7 +115,7 @@ export const useFlowHandlers = ({
   const nodePickFilters = useNodePickFilters({
     nodes,
     lastConnectStart,
-    specJSON
+    specJSON,
   });
 
   return {
@@ -164,6 +128,6 @@ export const useFlowHandlers = ({
     nodePickerVisibility,
     handleAddNode,
     closeNodePicker,
-    nodePickFilters
+    nodePickFilters,
   };
 };

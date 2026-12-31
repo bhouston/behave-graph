@@ -5,73 +5,75 @@
   "description": "Simple, extensible behavior graph engine",
   "keywords": [
     "behavior",
-    "graph",
-    "flow"
+    "flow",
+    "graph"
   ],
   "homepage": "http://github.com/bhouston/behave-graph",
   "bugs": {
     "url": "https://github.com/bhouston/behave-graph/issues"
   },
+  "license": "ISC",
+  "author": "behave-graph authors",
   "repository": {
     "type": "git",
     "url": "https://github.com/bhouston/behave-graph"
   },
-  "license": "ISC",
-  "author": "behave-graph authors",
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
   "scripts": {
-    "build": "lerna run build",
+    "build": "pnpm -r build",
     "changeset:add": "changeset add",
     "clean": "rm -rf node_modules packages/*/node_modules apps/*/node_modules packages/*/dist apps/*/dist",
-    "dev": "lerna run dev --parallel --stream",
-    "docs": "typedoc",
-    "format": "eslint \"{apps,packages}/*/src/**/*.{js,ts,tsx,json}\" --fix && prettier \"{apps,packages}/*/src/**/*.{js,ts,tsx,json}\" --check --write",
-    "release": "npm run build && npm run changeset publish",
-    "test": "jest",
-    "types": "lerna run types --parallel --stream",
-    "vers": "npm run changeset version"
+    "dev": "pnpm -r --parallel dev",
+    "docs": "pnpm --filter @behave-graph/website... build",
+    "format": "oxfmt .",
+    "release": "pnpm build && changeset publish",
+    "test": "vitest run",
+    "types": "pnpm -r typecheck",
+    "vers": "changeset version",
+    "prepare": "husky",
+    "lint": "oxlint --type-aware --type-check .",
+    "lint:fix": "oxlint --type-aware --type-check --fix .",
+    "format:check": "oxfmt --check .",
+    "tsc": "pnpm types",
+    "docs:dev": "pnpm --filter @behave-graph/website start"
   },
   "dependencies": {
     "commander": "^9.4.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "source-map-support": "^0.5.21",
-    "vite": "^3.2.4"
+    "source-map-support": "^0.5.21"
   },
   "devDependencies": {
     "@changesets/changelog-git": "^0.1.14",
     "@changesets/cli": "^2.26.0",
-    "@types/jest": "^29.5.2",
-    "@types/node": "^18.0.6",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@types/node": "^22.20.5",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "@typescript-eslint/eslint-plugin": "^5.59.11",
-    "@typescript-eslint/parser": "^5.43.0",
-    "@vitejs/plugin-react": "^4.0.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.4.13",
-    "eslint": "^8.42.0",
-    "eslint-config-prettier": "^8.8.0",
-    "eslint-plugin-import": "^2.27.5",
-    "eslint-plugin-prettier": "^4.2.1",
-    "eslint-plugin-promise": "^6.1.1",
-    "eslint-plugin-react": "^7.32.2",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-simple-import-sort": "^10.0.0",
-    "eslint-plugin-unused-imports": "^2.0.0",
-    "jest": "^29.5.0",
-    "lerna": "^6.6.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "postcss": "^8.4.19",
     "postcss-cli": "^10.1.0",
-    "prettier": "^2.8.8",
     "tailwindcss": "^3.2.4",
-    "ts-jest": "^29.1.0",
-    "ts-jest-resolver": "^2.0.1",
-    "ts-node": "^10.9.1",
-    "typescript": "5.0.4",
-    "vite": "^4.4.3",
-    "vite-tsconfig-paths": "^4.2.0"
-  }
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{json,jsonc,md,mdx,css,html,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern",
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
+      "oxfmt --no-error-on-unmatched-pattern",
+      "oxlint --fix --no-error-on-unmatched-pattern"
+    ]
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@12.31.0"
 }

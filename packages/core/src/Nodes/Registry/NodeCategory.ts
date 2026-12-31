@@ -7,5 +7,5 @@ export enum NodeCategory {
   Flow = 'Flow',
   Time = 'Time',
   None = 'None',
-  Effect = 'Effect'
+  Effect = 'Effect',
 }

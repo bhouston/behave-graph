@@ -1,0 +1,10 @@
+packages:
+  - website
+  - packages/*
+  - apps/*
+
+linkWorkspacePackages: true
+allowBuilds:
+  esbuild: true
+  core-js: false
+  core-js-pure: false

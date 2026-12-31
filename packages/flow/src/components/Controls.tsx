@@ -1,12 +1,5 @@
 import { GraphJSON, NodeSpecJSON } from '@behave-graph/core';
-import {
-  faDownload,
-  faPause,
-  faPlay,
-  faQuestion,
-  faTrash,
-  faUpload
-} from '@fortawesome/free-solid-svg-icons';
+import { faDownload, faPause, faPlay, faQuestion, faTrash, faUpload } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useState } from 'react';
 import React from 'react';
@@ -30,7 +23,7 @@ export const CustomControls: React.FC<CustomControlsProps> = ({
   togglePlay,
   setBehaviorGraph,
   examples,
-  specJson
+  specJson,
 }: {
   playing: boolean;
   togglePlay: () => void;
@@ -68,18 +61,9 @@ export const CustomControls: React.FC<CustomControlsProps> = ({
         setBehaviorGraph={setBehaviorGraph}
         examples={examples}
       />
-      {specJson && (
-        <SaveModal
-          open={saveModalOpen}
-          specJson={specJson}
-          onClose={() => setSaveModalOpen(false)}
-        />
-      )}
+      {specJson && <SaveModal open={saveModalOpen} specJson={specJson} onClose={() => setSaveModalOpen(false)} />}
       <HelpModal open={helpModalOpen} onClose={() => setHelpModalOpen(false)} />
-      <ClearModal
-        open={clearModalOpen}
-        onClose={() => setClearModalOpen(false)}
-      />
+      <ClearModal open={clearModalOpen} onClose={() => setClearModalOpen(false)} />
     </>
   );
 };

@@ -11,8 +11,8 @@ import { AutoSizeInput } from './AutoSizeInput.js';
 
 export type InputSocketProps = {
   connected: boolean;
-  value: any | undefined;
-  onChange: (key: string, value: any) => void;
+  value: unknown;
+  onChange: (key: string, value: unknown) => void;
   specJSON: NodeSpecJSON[];
 } & InputSocketSpecJSON;
 
@@ -22,24 +22,25 @@ const InputFieldForValue = ({
   defaultValue,
   onChange,
   name,
-  valueType
-}: Pick<
-  InputSocketProps,
-  'choices' | 'value' | 'defaultValue' | 'name' | 'onChange' | 'valueType'
->) => {
+  valueType,
+}: Pick<InputSocketProps, 'choices' | 'value' | 'defaultValue' | 'name' | 'onChange' | 'valueType'>) => {
   const showChoices = choices?.length;
-  const inputVal = String(value) ?? defaultValue ?? '';
+  const current = value ?? defaultValue ?? '';
+  const inputVal = typeof current === 'string' ? current : JSON.stringify(current);
 
   if (showChoices)
     return (
       <select
         className="bg-gray-600 disabled:bg-gray-700 py-1 px-2 nodrag"
-        value={value ?? defaultValue ?? ''}
+        value={inputVal}
         onChange={(e) => onChange(name, e.currentTarget.value)}
       >
         <>
           {choices.map((choice) => (
-            <option key={choice.text} value={choice.value}>
+            <option
+              key={choice.text}
+              value={typeof choice.value === 'string' ? choice.value : JSON.stringify(choice.value)}
+            >
               {choice.text}
             </option>
           ))}
@@ -93,12 +94,8 @@ const InputFieldForValue = ({
   );
 };
 
-const InputSocket: React.FC<InputSocketProps> = ({
-  connected,
-  specJSON,
-  ...rest
-}) => {
-  const { value, name, valueType, defaultValue, choices } = rest;
+const InputSocket: React.FC<InputSocketProps> = ({ connected, specJSON, ...rest }) => {
+  const { name, valueType } = rest;
   const instance = useReactFlow();
 
   const isFlowSocket = valueType === 'flow';
@@ -108,17 +105,13 @@ const InputSocket: React.FC<InputSocketProps> = ({
     colorName = 'red';
   }
 
-  const inputVal = String(value) ?? defaultValue ?? '';
-
   // @ts-ignore
   const [backgroundColor, borderColor] = colors[colorName];
-  const showName = isFlowSocket === false || name !== 'flow';
+  const showName = !isFlowSocket || name !== 'flow';
 
   return (
     <div className="flex grow items-center justify-start h-7">
-      {isFlowSocket && (
-        <FontAwesomeIcon icon={faCaretRight} color="#ffffff" size="lg" />
-      )}
+      {isFlowSocket && <FontAwesomeIcon icon={faCaretRight} color="#ffffff" size="lg" />}
       {showName && <div className="capitalize mr-2">{name}</div>}
 
       {!isFlowSocket && !connected && <InputFieldForValue {...rest} />}
@@ -127,9 +120,7 @@ const InputSocket: React.FC<InputSocketProps> = ({
         type="target"
         position={Position.Left}
         className={cx(borderColor, connected ? backgroundColor : 'bg-gray-800')}
-        isValidConnection={(connection: Connection) =>
-          isValidConnection(connection, instance, specJSON)
-        }
+        isValidConnection={(connection: Connection) => isValidConnection(connection, instance, specJSON)}
       />
     </div>
   );

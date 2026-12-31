@@ -12,29 +12,21 @@ export class Debounce extends AsyncNode {
     'flow/debounce',
     'Flow',
     'Debounce',
-    (description, graph) => new Debounce(description, graph)
+    (description, graph) => new Debounce(description, graph),
   );
 
   constructor(description: NodeDescription, graph: IGraph) {
     super(
       description,
       graph,
-      [
-        new Socket('flow', 'flow'),
-        new Socket('float', 'waitDuration'),
-        new Socket('flow', 'cancel')
-      ],
-      [new Socket('flow', 'flow')]
+      [new Socket('flow', 'flow'), new Socket('float', 'waitDuration'), new Socket('flow', 'cancel')],
+      [new Socket('flow', 'flow')],
     );
   }
 
   private triggerVersion = 0;
 
-  triggered(
-    engine: Engine,
-    triggeringSocketName: string,
-    finished: () => void
-  ) {
+  triggered(engine: Engine, triggeringSocketName: string, finished: () => void) {
     this.triggerVersion++;
 
     // if cancelling, just increment triggerVersion and do not set a timer. :)
@@ -43,15 +35,18 @@ export class Debounce extends AsyncNode {
     }
 
     const localTriggerCount = this.triggerVersion;
-    setTimeout(() => {
-      if (this.triggerVersion >= localTriggerCount) {
-        // ignore this timer, as it isn't for the most recent trigger
-        return;
-      }
+    setTimeout(
+      () => {
+        if (this.triggerVersion >= localTriggerCount) {
+          // ignore this timer, as it isn't for the most recent trigger
+          return;
+        }
 
-      engine.commitToNewFiber(this, 'flow');
-      finished();
-    }, this.readInput<number>('waitDuration') * 1000);
+        engine.commitToNewFiber(this, 'flow');
+        finished();
+      },
+      this.readInput<number>('waitDuration') * 1000,
+    );
   }
 
   dispose() {

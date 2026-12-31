@@ -1,7 +1,4 @@
-import {
-  makeFlowNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 import { ILogger, LogSeverity } from '../Abstractions/ILogger.js';
 
 export const Log = makeFlowNodeDefinition({
@@ -15,8 +12,8 @@ export const Log = makeFlowNodeDefinition({
       valueType: 'string',
       defaultValue: 'info',
       choices: ['verbose', 'info', 'warning', 'error'],
-      label: 'severity'
-    }
+      label: 'severity',
+    },
   },
   out: { flow: 'flow' },
   initialState: undefined,
@@ -24,5 +21,5 @@ export const Log = makeFlowNodeDefinition({
     const logger = getDependency<ILogger>('ILogger');
     logger?.log(read<LogSeverity>('severity'), read<string>('text'));
     commit('flow');
-  }
+  },
 });

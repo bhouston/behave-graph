@@ -7,7 +7,7 @@ export enum LogLevel {
   Verbose = 0,
   Info = 1,
   Warning = 2,
-  Error = 3
+  Error = 3,
 }
 
 export function logSeverityToLevel(severity: LogSeverity) {
@@ -24,16 +24,10 @@ export function logSeverityToLevel(severity: LogSeverity) {
 }
 export enum PrefixStyle {
   None = 0,
-  Time = 1
+  Time = 1,
 }
 
-const Reset = '\x1b[0m';
-const FgRed = '\x1b[31m';
-const BgYellow = '\x1b[43m';
-const Dim = '\x1b[2m';
-
 export type LogMessage = { severity: LogSeverity; text: string };
-
 export class Logger {
   static logLevel = LogLevel.Info;
   static prefixStyle = PrefixStyle.None;

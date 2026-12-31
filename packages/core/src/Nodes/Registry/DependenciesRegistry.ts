@@ -1,10 +1,6 @@
-export type Dependencies = Record<string, any>;
+export type Dependencies = Record<string, unknown>;
 
-export const registerDependency = (
-  dependencies: Dependencies,
-  key: string,
-  dependency: any
-) => ({
+export const registerDependency = (dependencies: Dependencies, key: string, dependency: unknown) => ({
   ...dependencies,
-  [key]: dependency
+  [key]: dependency,
 });

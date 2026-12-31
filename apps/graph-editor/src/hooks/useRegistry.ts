@@ -1,9 +1,4 @@
-import {
-  DefaultLogger,
-  IRegistry,
-  ManualLifecycleEventEmitter,
-  registerCoreProfile
-} from '@behave-graph/core';
+import { DefaultLogger, IRegistry, ManualLifecycleEventEmitter, registerCoreProfile } from '@behave-graph/core';
 import { DummyScene, registerSceneProfile } from '@behave-graph/scene';
 import { useMemo } from 'react';
 
@@ -17,10 +12,10 @@ export const useRegistry = () => {
           dependencies: {
             ILogger: new DefaultLogger(),
             ILifecycleEventEmitter: new ManualLifecycleEventEmitter(),
-            IScene: new DummyScene()
-          }
-        })
+            IScene: new DummyScene(),
+          },
+        }),
       ),
-    []
+    [],
   );
 };

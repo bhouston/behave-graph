@@ -1,3 +1,4 @@
+import type { Metadata } from '../Metadata.js';
 import { Engine } from '../Execution/Engine.js';
 import { Fiber } from '../Execution/Fiber.js';
 import { IGraph } from '../Graphs/Graph.js';
@@ -10,7 +11,7 @@ export enum NodeType {
   Event = 'Event',
   Flow = 'Flow',
   Async = 'Async',
-  Function = 'Function'
+  Function = 'Function',
 }
 
 export interface INode {
@@ -21,7 +22,7 @@ export interface INode {
   configuration: NodeConfiguration;
   nodeType: NodeType;
   label?: string;
-  metadata?: any;
+  metadata?: Metadata;
 }
 
 export interface IFunctionNode extends INode {
@@ -42,47 +43,30 @@ export interface IFlowNode extends INode {
 
 export interface IAsyncNode extends INode {
   nodeType: NodeType.Async;
-  triggered: (
-    engine: Engine,
-    triggeringSocketName: string,
-    finished: () => void
-  ) => void;
+  triggered: (engine: Engine, triggeringSocketName: string, finished: () => void) => void;
   dispose: () => void;
 }
 
-export const isFlowNode = (node: INode): node is IFlowNode =>
-  node.nodeType === NodeType.Flow;
+export const isFlowNode = (node: INode): node is IFlowNode => node.nodeType === NodeType.Flow;
 
-export const isEventNode = (node: INode): node is IEventNode =>
-  node.nodeType === NodeType.Event;
+export const isEventNode = (node: INode): node is IEventNode => node.nodeType === NodeType.Event;
 
-export const isAsyncNode = (node: INode): node is IAsyncNode =>
-  node.nodeType === NodeType.Async;
+export const isAsyncNode = (node: INode): node is IAsyncNode => node.nodeType === NodeType.Async;
 
-export const isFunctionNode = (node: INode): node is IFunctionNode =>
-  node.nodeType === NodeType.Function;
+export const isFunctionNode = (node: INode): node is IFunctionNode => node.nodeType === NodeType.Function;
 
 export const makeNodeInstance = (node: INode) => {
   const readInput = <T>(inputName: string): T => {
-    return readInputFromSockets(
-      node.inputs,
-      inputName,
-      node.description.typeName
-    );
+    return readInputFromSockets(node.inputs, inputName, node.description.typeName);
   };
 
   const writeOutput = <T>(outputName: string, value: T) => {
-    writeOutputsToSocket(
-      node.outputs,
-      outputName,
-      value,
-      node.description.typeName
-    );
+    writeOutputsToSocket(node.outputs, outputName, value, node.description.typeName);
   };
 
   return {
     ...node,
     readInput,
-    writeOutput
+    writeOutput,
   };
 };

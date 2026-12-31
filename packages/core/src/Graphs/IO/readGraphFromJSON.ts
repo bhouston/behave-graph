@@ -14,22 +14,15 @@ import {
   GraphNodes,
   GraphVariables,
   IGraph,
-  makeGraphApi
+  makeGraphApi,
 } from '../Graph.js';
-import {
-  CustomEventJSON,
-  FlowsJSON,
-  GraphJSON,
-  NodeJSON,
-  NodeParametersJSON,
-  VariableJSON
-} from './GraphJSON.js';
+import { CustomEventJSON, FlowsJSON, GraphJSON, NodeJSON, NodeParametersJSON, VariableJSON } from './GraphJSON.js';
 
 // Purpose:
 //  - loads a node graph
 export function readGraphFromJSON({
   graphJson,
-  registry
+  registry,
 }: {
   graphJson: GraphJSON;
   registry: IRegistry;
@@ -44,10 +37,7 @@ export function readGraphFromJSON({
     variables = readVariablesJSON(registry.values, graphJson.variables ?? []);
   }
   if ('customEvents' in graphJson) {
-    customEvents = readCustomEventsJSON(
-      registry.values,
-      graphJson.customEvents ?? []
-    );
+    customEvents = readCustomEventsJSON(registry.values, graphJson.customEvents ?? []);
   }
 
   const nodesJson = graphJson?.nodes ?? [];
@@ -59,7 +49,7 @@ export function readGraphFromJSON({
   const graphApi = makeGraphApi({
     ...registry,
     variables,
-    customEvents
+    customEvents,
   });
 
   const nodes: GraphNodes = {};
@@ -69,14 +59,12 @@ export function readGraphFromJSON({
     const node = readNodeJSON({
       graph: graphApi,
       registry,
-      nodeJson
+      nodeJson,
     });
     const id = nodeJson.id;
 
     if (id in nodes) {
-      throw new Error(
-        `can not create new node with id ${id} as one with that id already exists.`
-      );
+      throw new Error(`can not create new node with id ${id} as one with that id already exists.`);
     }
 
     nodes[id] = node;
@@ -90,17 +78,15 @@ export function readGraphFromJSON({
         if (!(link.nodeId in nodes)) {
           throw new Error(
             `node '${node.description.typeName}' specifies an input '${inputSocket.name}' whose link goes to ` +
-              `a nonexistent upstream node id: ${link.nodeId}`
+              `a nonexistent upstream node id: ${link.nodeId}`,
           );
         }
         const upstreamNode = nodes[link.nodeId];
-        const upstreamOutputSocket = upstreamNode.outputs.find(
-          (socket) => socket.name === link.socketName
-        );
+        const upstreamOutputSocket = upstreamNode.outputs.find((socket) => socket.name === link.socketName);
         if (upstreamOutputSocket === undefined) {
           throw new Error(
             `node '${node.description.typeName}' specifies an input '${inputSocket.name}' whose link goes to ` +
-              `a nonexistent output '${link.socketName}' on upstream node '${upstreamNode.description.typeName}'`
+              `a nonexistent output '${link.socketName}' on upstream node '${upstreamNode.description.typeName}'`,
           );
         }
 
@@ -108,9 +94,7 @@ export function readGraphFromJSON({
         const upstreamLink = new Link(nodeId, inputSocket.name);
         if (
           upstreamOutputSocket.links.findIndex(
-            (value) =>
-              value.nodeId == upstreamLink.nodeId &&
-              value.socketName == upstreamLink.socketName
+            (value) => value.nodeId == upstreamLink.nodeId && value.socketName == upstreamLink.socketName,
           ) < 0
         ) {
           upstreamOutputSocket.links.push(upstreamLink);
@@ -123,18 +107,16 @@ export function readGraphFromJSON({
         if (!(link.nodeId in nodes)) {
           throw new Error(
             `node '${node.description.typeName}' specifies an output '${outputSocket.name}' whose link goes to ` +
-              `a nonexistent downstream node id ${link.nodeId}`
+              `a nonexistent downstream node id ${link.nodeId}`,
           );
         }
 
         const downstreamNode = nodes[link.nodeId];
-        const downstreamInputSocket = downstreamNode.inputs.find(
-          (socket) => socket.name === link.socketName
-        );
+        const downstreamInputSocket = downstreamNode.inputs.find((socket) => socket.name === link.socketName);
         if (downstreamInputSocket === undefined) {
           throw new Error(
             `node '${node.description.typeName}' specifies an output '${outputSocket.name}' whose link goes to ` +
-              `a nonexistent input '${link.socketName}' on downstream node '${downstreamNode.description.typeName}'`
+              `a nonexistent input '${link.socketName}' on downstream node '${downstreamNode.description.typeName}'`,
           );
         }
 
@@ -142,9 +124,7 @@ export function readGraphFromJSON({
         const downstreamLink = new Link(nodeId, outputSocket.name);
         if (
           downstreamInputSocket.links.findIndex(
-            (value) =>
-              value.nodeId == downstreamLink.nodeId &&
-              value.socketName == downstreamLink.socketName
+            (value) => value.nodeId == downstreamLink.nodeId && value.socketName == downstreamLink.socketName,
           ) < 0
         ) {
           downstreamInputSocket.links.push(downstreamLink);
@@ -158,19 +138,11 @@ export function readGraphFromJSON({
     metadata: graphMetadata,
     nodes: nodes,
     customEvents,
-    variables
+    variables,
   };
 }
 
-function readNodeJSON({
-  graph,
-  registry,
-  nodeJson
-}: {
-  graph: IGraph;
-  registry: IRegistry;
-  nodeJson: NodeJSON;
-}) {
+function readNodeJSON({ graph, registry, nodeJson }: { graph: IGraph; registry: IRegistry; nodeJson: NodeJSON }) {
   if (nodeJson.type === undefined) {
     throw new Error('readGraphFromJSON: no type for node');
   }
@@ -187,7 +159,7 @@ function readNodeJSON({
     graph,
     registry,
     nodeTypeName: nodeName,
-    nodeConfiguration
+    nodeConfiguration,
   });
 
   node.label = nodeJson?.label ?? node.label;
@@ -203,11 +175,7 @@ function readNodeJSON({
   return node;
 }
 
-function readNodeParameterJSON(
-  valuesRegistry: ValueTypeMap,
-  node: INode,
-  parametersJson: NodeParametersJSON
-) {
+function readNodeParameterJSON(valuesRegistry: ValueTypeMap, node: INode, parametersJson: NodeParametersJSON) {
   node.inputs.forEach((socket) => {
     if (!(socket.name in parametersJson)) {
       return;
@@ -216,9 +184,7 @@ function readNodeParameterJSON(
     const inputJson = parametersJson[socket.name];
     if ('value' in inputJson) {
       // eslint-disable-next-line no-param-reassign
-      socket.value = valuesRegistry[socket.valueTypeName]?.deserialize(
-        inputJson.value
-      );
+      socket.value = valuesRegistry[socket.valueTypeName]?.deserialize(inputJson.value);
     }
 
     if ('link' in inputJson) {
@@ -236,7 +202,7 @@ function readNodeParameterJSON(
           node.description.typeName
         }' specifies an input '${inputName}' that doesn't exist on its node type, available inputs are: ${node.inputs
           .map((input) => input.name)
-          .join(', ')}`
+          .join(', ')}`,
       );
     }
   }
@@ -252,25 +218,20 @@ function readNodeFlowsJSON(node: INode, flowsJson: FlowsJSON) {
 
   // validate that there are no additional input sockets specified that were not read.
   for (const outputName in flowsJson) {
-    const outputSocket = node.outputs.find(
-      (socket) => socket.name === outputName
-    );
+    const outputSocket = node.outputs.find((socket) => socket.name === outputName);
     if (outputSocket === undefined) {
       throw new Error(
         `node '${
           node.description.typeName
         }' specifies an output '${outputName}' that doesn't exist on its node type, available outputs are: ${node.outputs
           .map((output) => output.name)
-          .join(', ')}`
+          .join(', ')}`,
       );
     }
   }
 }
 
-function readVariablesJSON(
-  valuesRegistry: ValueTypeMap,
-  variablesJson: VariableJSON[]
-) {
+function readVariablesJSON(valuesRegistry: ValueTypeMap, variablesJson: VariableJSON[]) {
   const variables: GraphVariables = {};
   for (let i = 0; i < variablesJson.length; i += 1) {
     const variableJson = variablesJson[i];
@@ -279,9 +240,7 @@ function readVariablesJSON(
       variableJson.id,
       variableJson.name,
       variableJson.valueTypeName,
-      valuesRegistry[variableJson.valueTypeName]?.deserialize(
-        variableJson.initialValue
-      )
+      valuesRegistry[variableJson.valueTypeName]?.deserialize(variableJson.initialValue),
     );
     variable.label = variableJson?.label ?? variable.label;
     variable.metadata = variableJson?.metadata ?? variable.metadata;
@@ -295,10 +254,7 @@ function readVariablesJSON(
   return variables;
 }
 
-function readCustomEventsJSON(
-  valuesRegistry: ValueTypeMap,
-  customEventsJson: CustomEventJSON[]
-) {
+function readCustomEventsJSON(valuesRegistry: ValueTypeMap, customEventsJson: CustomEventJSON[]) {
   const customEvents: GraphCustomEvents = {};
 
   for (let i = 0; i < customEventsJson.length; i += 1) {
@@ -310,18 +266,12 @@ function readCustomEventsJSON(
         new Socket(
           parameterJson.valueTypeName,
           parameterJson.name,
-          valuesRegistry[parameterJson.valueTypeName]?.deserialize(
-            parameterJson.defaultValue
-          )
-        )
+          valuesRegistry[parameterJson.valueTypeName]?.deserialize(parameterJson.defaultValue),
+        ),
       );
     });
 
-    const customEvent = new CustomEvent(
-      customEventJson.id,
-      customEventJson.name,
-      parameters
-    );
+    const customEvent = new CustomEvent(customEventJson.id, customEventJson.name, parameters);
     customEvent.label = customEventJson?.label ?? customEvent.label;
     customEvent.metadata = customEventJson?.metadata ?? customEvent.metadata;
 

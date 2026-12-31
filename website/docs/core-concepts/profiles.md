@@ -34,20 +34,16 @@ registerSceneProfile(registry, scene);
 ```ts
 import { Registry, ILogger } from '@behave-graph/core';
 
-const registerMyProfile = (
-  registry: Registry,
-  logger: ILogger,
-) => {
+const registerMyProfile = (registry: Registry, logger: ILogger) => {
   const { nodes, values } = registry;
 
   // Register nodes
   nodes.register(MyNodeDescription);
   nodes.register(MyNodeWithDependenciesDescription(logger));
-    
+
   // Register value types
   values.register(MyValueTypeDescription);
 
   return registry;
 };
 ```
-

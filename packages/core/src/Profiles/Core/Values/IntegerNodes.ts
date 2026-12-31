@@ -6,7 +6,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'Integer',
   in: ['integer'],
   out: 'integer',
-  exec: (a: bigint) => a
+  exec: (a: bigint) => a,
 });
 
 export const Add = makeInNOutFunctionDesc({
@@ -14,7 +14,7 @@ export const Add = makeInNOutFunctionDesc({
   label: '+',
   in: ['integer', 'integer'],
   out: 'integer',
-  exec: (a: bigint, b: bigint) => a + b
+  exec: (a: bigint, b: bigint) => a + b,
 });
 
 export const Subtract = makeInNOutFunctionDesc({
@@ -22,7 +22,7 @@ export const Subtract = makeInNOutFunctionDesc({
   label: '-',
   in: ['integer', 'integer'],
   out: 'integer',
-  exec: (a: bigint, b: bigint) => a - b
+  exec: (a: bigint, b: bigint) => a - b,
 });
 
 export const Negate = makeInNOutFunctionDesc({
@@ -30,7 +30,7 @@ export const Negate = makeInNOutFunctionDesc({
   label: '-',
   in: ['integer'],
   out: 'integer',
-  exec: (a: bigint) => -a
+  exec: (a: bigint) => -a,
 });
 
 export const Multiply = makeInNOutFunctionDesc({
@@ -38,7 +38,7 @@ export const Multiply = makeInNOutFunctionDesc({
   label: '×',
   in: ['integer', 'integer'],
   out: 'integer',
-  exec: (a: bigint, b: bigint) => a * b
+  exec: (a: bigint, b: bigint) => a * b,
 });
 
 export const Divide = makeInNOutFunctionDesc({
@@ -46,7 +46,7 @@ export const Divide = makeInNOutFunctionDesc({
   label: '÷',
   in: ['integer', 'integer'],
   out: 'integer',
-  exec: (a: bigint, b: bigint) => a / b
+  exec: (a: bigint, b: bigint) => a / b,
 });
 
 export const Modulus = makeInNOutFunctionDesc({
@@ -54,7 +54,7 @@ export const Modulus = makeInNOutFunctionDesc({
   label: 'MOD',
   in: ['integer', 'integer'],
   out: 'integer',
-  exec: (a: bigint, b: bigint) => a % b
+  exec: (a: bigint, b: bigint) => a % b,
 });
 
 export const ToFloat = makeInNOutFunctionDesc({
@@ -62,7 +62,7 @@ export const ToFloat = makeInNOutFunctionDesc({
   label: 'To Float',
   in: ['integer'],
   out: 'float',
-  exec: (a: bigint) => Number(a)
+  exec: (a: bigint) => Number(a),
 });
 
 export const Min = makeInNOutFunctionDesc({
@@ -70,7 +70,7 @@ export const Min = makeInNOutFunctionDesc({
   label: 'MIN',
   in: ['integer', 'integer'],
   out: 'integer',
-  exec: (a: bigint, b: bigint) => (a > b ? b : a)
+  exec: (a: bigint, b: bigint) => (a > b ? b : a),
 });
 
 export const Max = makeInNOutFunctionDesc({
@@ -78,7 +78,7 @@ export const Max = makeInNOutFunctionDesc({
   label: 'MAX',
   in: ['integer', 'integer'],
   out: 'integer',
-  exec: (a: bigint, b: bigint) => (a > b ? a : b)
+  exec: (a: bigint, b: bigint) => (a > b ? a : b),
 });
 
 export const Clamp = makeInNOutFunctionDesc({
@@ -86,8 +86,7 @@ export const Clamp = makeInNOutFunctionDesc({
   label: 'CLAMP',
   in: [{ value: 'integer' }, { min: 'integer' }, { max: 'integer' }],
   out: 'integer',
-  exec: (value: bigint, min: bigint, max: bigint) =>
-    value < min ? min : value > max ? max : value
+  exec: (value: bigint, min: bigint, max: bigint) => (value < min ? min : value > max ? max : value),
 });
 
 export const Abs = makeInNOutFunctionDesc({
@@ -95,7 +94,7 @@ export const Abs = makeInNOutFunctionDesc({
   label: 'ABS',
   in: ['integer'],
   out: 'integer',
-  exec: (a: bigint) => (a < BigInt(0) ? -a : a)
+  exec: (a: bigint) => (a < BigInt(0) ? -a : a),
 });
 
 export const Sign = makeInNOutFunctionDesc({
@@ -103,7 +102,7 @@ export const Sign = makeInNOutFunctionDesc({
   label: 'SIGN',
   in: ['integer'],
   out: 'integer',
-  exec: (a: bigint) => BigInt(a < 0 ? -1 : a > 0 ? 1 : 0)
+  exec: (a: bigint) => BigInt(a < 0 ? -1 : a > 0 ? 1 : 0),
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -111,7 +110,7 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: ['integer', 'integer'],
   out: 'boolean',
-  exec: (a: bigint, b: bigint) => a === b
+  exec: (a: bigint, b: bigint) => a === b,
 });
 
 export const GreaterThan = makeInNOutFunctionDesc({
@@ -119,7 +118,7 @@ export const GreaterThan = makeInNOutFunctionDesc({
   label: '>',
   in: ['integer', 'integer'],
   out: 'boolean',
-  exec: (a: bigint, b: bigint) => a > b
+  exec: (a: bigint, b: bigint) => a > b,
 });
 
 export const GreaterThanOrEqual = makeInNOutFunctionDesc({
@@ -127,7 +126,7 @@ export const GreaterThanOrEqual = makeInNOutFunctionDesc({
   label: '≥',
   in: ['integer', 'integer'],
   out: 'boolean',
-  exec: (a: bigint, b: bigint) => a >= b
+  exec: (a: bigint, b: bigint) => a >= b,
 });
 
 export const LessThan = makeInNOutFunctionDesc({
@@ -135,7 +134,7 @@ export const LessThan = makeInNOutFunctionDesc({
   label: '<',
   in: ['integer', 'integer'],
   out: 'boolean',
-  exec: (a: bigint, b: bigint) => a < b
+  exec: (a: bigint, b: bigint) => a < b,
 });
 
 export const LessThanOrEqual = makeInNOutFunctionDesc({
@@ -143,7 +142,7 @@ export const LessThanOrEqual = makeInNOutFunctionDesc({
   label: '≤',
   in: ['integer', 'integer'],
   out: 'boolean',
-  exec: (a: bigint, b: bigint) => a <= b
+  exec: (a: bigint, b: bigint) => a <= b,
 });
 
 export const toBoolean = makeInNOutFunctionDesc({
@@ -151,5 +150,5 @@ export const toBoolean = makeInNOutFunctionDesc({
   label: 'To Boolean',
   in: ['integer'],
   out: 'boolean',
-  exec: (a: bigint) => a !== 0n
+  exec: (a: bigint) => a !== 0n,
 });

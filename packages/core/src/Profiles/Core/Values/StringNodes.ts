@@ -4,7 +4,7 @@ export const Constant = makeInNOutFunctionDesc({
   label: 'String',
   in: ['string'],
   out: 'string',
-  exec: (a: string) => a
+  exec: (a: string) => a,
 });
 
 export const Concat = makeInNOutFunctionDesc({
@@ -12,7 +12,7 @@ export const Concat = makeInNOutFunctionDesc({
   label: 'Concat',
   in: ['string', 'string'],
   out: 'string',
-  exec: (a: string, b: string) => a.concat(b)
+  exec: (a: string, b: string) => a.concat(b),
 });
 
 export const Includes = makeInNOutFunctionDesc({
@@ -20,7 +20,7 @@ export const Includes = makeInNOutFunctionDesc({
   label: 'Includes',
   in: ['string', 'string'],
   out: 'boolean',
-  exec: (a: string, b: string) => a.includes(b)
+  exec: (a: string, b: string) => a.includes(b),
 });
 
 export const Length = makeInNOutFunctionDesc({
@@ -28,7 +28,7 @@ export const Length = makeInNOutFunctionDesc({
   label: 'Length',
   in: ['string'],
   out: 'integer',
-  exec: (a: string) => BigInt(a.length)
+  exec: (a: string) => BigInt(a.length),
 });
 
 export const Equal = makeInNOutFunctionDesc({
@@ -36,5 +36,5 @@ export const Equal = makeInNOutFunctionDesc({
   label: '=',
   in: ['string', 'string'],
   out: 'boolean',
-  exec: (a: string, b: string) => a === b
+  exec: (a: string, b: string) => a === b,
 });

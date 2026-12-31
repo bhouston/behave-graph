@@ -1,8 +1,4 @@
-import {
-  makeFunctionNodeDefinition,
-  NodeCategory,
-  SocketsList
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFunctionNodeDefinition, NodeCategory, SocketsList } from '../../../Nodes/NodeDefinitions.js';
 import { Variable } from '../../../Values/Variables/Variable.js';
 
 export const VariableGet = makeFunctionNodeDefinition({
@@ -11,21 +7,19 @@ export const VariableGet = makeFunctionNodeDefinition({
   label: 'Get',
   configuration: {
     variableId: {
-      valueType: 'number'
-    }
+      valueType: 'number',
+    },
   },
   in: {},
   out: (configuration, graph) => {
-    const variable =
-      graph.variables[configuration.variableId] ||
-      new Variable('-1', 'undefined', 'string', '');
+    const variable = graph.variables[configuration.variableId] || new Variable('-1', 'undefined', 'string', '');
 
     const result: SocketsList = [
       {
         key: 'value',
         valueType: variable.valueTypeName,
-        label: variable.name
-      }
+        label: variable.name,
+      },
     ];
 
     return result;
@@ -36,5 +30,5 @@ export const VariableGet = makeFunctionNodeDefinition({
     if (!variable) return;
 
     write('value', variable.get());
-  }
+  },
 });

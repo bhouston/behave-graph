@@ -1,7 +1,7 @@
-import { NodeSpecJSON } from '../../../../packages/core/src/Graphs/IO/NodeSpecjson.js';
-import { Socket } from '../../../../packages/core/src/Sockets/Socket.js';
+import { NodeSpecJSON } from '@behave-graph/core';
+import { Socket } from '@behave-graph/core';
 
-export default (inputs: Socket[], specJSON: NodeSpecJSON) => {
+export default (inputs: Socket[], _specJSON: NodeSpecJSON) => {
   if (inputs.length === 0) {
     return '';
   }
@@ -13,8 +13,8 @@ ${inputs
   .map(
     (i) =>
       `| ${i.name} | ${i.valueTypeName} | ${
-        i.value ?? ''
-      } | ${i.valueChoices?.join(', ')} |`
+        i.value == null ? '' : JSON.stringify(i.value)
+      } | ${i.valueChoices?.map((choice) => (typeof choice === 'string' ? choice : choice.text)).join(', ') ?? ''} |`,
   )
   .join('\n')}
 `;

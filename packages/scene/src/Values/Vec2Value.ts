@@ -10,5 +10,5 @@ export const Vec2Value: ValueType = {
   serialize: (value) => [value.x, value.y] as Vec2JSON,
   lerp: (start: Vec2, end: Vec2, t: number) => vec2Mix(start, end, t),
   equals: (a: Vec2, b: Vec2) => a.x === b.x && a.y === b.y,
-  clone: (value: Vec2) => value.clone()
+  clone: (value: Vec2) => value.clone(),
 };

@@ -1,9 +1,4 @@
-import {
-  EPSILON,
-  equalsTolerance,
-  parseSafeFloats,
-  toSafeString
-} from '@behave-graph/core';
+import { EPSILON, equalsTolerance, parseSafeFloats, toSafeString } from '@behave-graph/core';
 
 import { Mat4 } from './Mat4.js';
 import { Vec2 } from './Vec2.js';
@@ -26,9 +21,7 @@ export type Mat3JSON = number[];
 export class Mat3 {
   constructor(public elements: number[] = [1, 0, 0, 0, 1, 0, 0, 0, 1]) {
     if (elements.length !== NUM_ELEMENTS) {
-      throw new Error(
-        `elements must have length ${NUM_ELEMENTS}, got ${elements.length}`
-      );
+      throw new Error(`elements must have length ${NUM_ELEMENTS}, got ${elements.length}`);
     }
   }
 
@@ -37,9 +30,7 @@ export class Mat3 {
   }
   set(elements: number[]): this {
     if (elements.length !== NUM_ELEMENTS) {
-      throw new Error(
-        `elements must have length ${NUM_ELEMENTS}, got ${elements.length}`
-      );
+      throw new Error(`elements must have length ${NUM_ELEMENTS}, got ${elements.length}`);
     }
     for (let i = 0; i < NUM_ELEMENTS; i++) {
       this.elements[i] = elements[i];
@@ -48,12 +39,7 @@ export class Mat3 {
   }
 }
 
-export function mat3SetColumn3(
-  m: Mat3,
-  columnIndex: number,
-  column: Vec3,
-  result = new Mat3()
-): Mat3 {
+export function mat3SetColumn3(m: Mat3, columnIndex: number, column: Vec3, result = new Mat3()): Mat3 {
   const re = result.set(m.elements).elements;
   const base = columnIndex * NUM_ROWS;
   re[base + 0] = column.x;
@@ -62,25 +48,15 @@ export function mat3SetColumn3(
   return result;
 }
 
-export function mat3SetRow3(
-  m: Mat3,
-  rowIndex: number,
-  row: Vec3,
-  result = new Mat3()
-): Mat3 {
+export function mat3SetRow3(m: Mat3, rowIndex: number, row: Vec3, result = new Mat3()): Mat3 {
   const re = result.set(m.elements).elements;
-  re[rowIndex + NUM_COLUMNS * 0] = row.x;
+  re[rowIndex] = row.x;
   re[rowIndex + NUM_COLUMNS * 1] = row.y;
   re[rowIndex + NUM_COLUMNS * 2] = row.z;
   return result;
 }
 
-export function column3ToMat3(
-  a: Vec3,
-  b: Vec3,
-  c: Vec3,
-  result = new Mat3()
-): Mat3 {
+export function column3ToMat3(a: Vec3, b: Vec3, c: Vec3, result = new Mat3()): Mat3 {
   const re = result.elements;
   const columns = [a, b, c];
   for (let c = 0; c < columns.length; c++) {
@@ -105,21 +81,13 @@ export function mat3Add(a: Mat3, b: Mat3, result: Mat3 = new Mat3()): Mat3 {
   }
   return result;
 }
-export function mat3Subtract(
-  a: Mat3,
-  b: Mat3,
-  result: Mat3 = new Mat3()
-): Mat3 {
+export function mat3Subtract(a: Mat3, b: Mat3, result: Mat3 = new Mat3()): Mat3 {
   for (let i = 0; i < NUM_ELEMENTS; i++) {
     result.elements[i] = a.elements[i] - b.elements[i];
   }
   return result;
 }
-export function mat3MultiplyByScalar(
-  a: Mat3,
-  b: number,
-  result: Mat3 = new Mat3()
-): Mat3 {
+export function mat3MultiplyByScalar(a: Mat3, b: number, result: Mat3 = new Mat3()): Mat3 {
   for (let i = 0; i < NUM_ELEMENTS; i++) {
     result.elements[i] = a.elements[i] * b;
   }
@@ -249,33 +217,20 @@ export function mat3Inverse(m: Mat3, result = new Mat3()): Mat3 {
   return result;
 }
 
-export function mat3Mix(
-  a: Mat3,
-  b: Mat3,
-  t: number,
-  result = new Mat3()
-): Mat3 {
+export function mat3Mix(a: Mat3, b: Mat3, t: number, result = new Mat3()): Mat3 {
   const s = 1 - t;
   for (let i = 0; i < NUM_ELEMENTS; i++) {
     result.elements[i] = a.elements[i] * s + b.elements[i] * t;
   }
   return result;
 }
-export function mat3FromArray(
-  array: Float32Array | number[],
-  offset = 0,
-  result: Mat3 = new Mat3()
-): Mat3 {
+export function mat3FromArray(array: Float32Array | number[], offset = 0, result: Mat3 = new Mat3()): Mat3 {
   for (let i = 0; i < NUM_ELEMENTS; i++) {
     result.elements[i] = array[offset + i];
   }
   return result;
 }
-export function mat3ToArray(
-  a: Mat3,
-  array: Float32Array | number[],
-  offset = 0
-): void {
+export function mat3ToArray(a: Mat3, array: Float32Array | number[], offset = 0): void {
   for (let i = 0; i < NUM_ELEMENTS; i++) {
     array[offset + i] = a.elements[i];
   }
@@ -348,7 +303,7 @@ export function quatToMat3(q: Vec4, result = new Mat3()): Mat3 {
     yz - wx,
     xz - wy,
     yz + wx,
-    1 - (xx + yy)
+    1 - (xx + yy),
   ]);
 }
 
@@ -363,10 +318,7 @@ export function mat3ToScale2(m: Mat4, result = new Vec2()): Vec2 {
   const m21 = mat[3];
   const m22 = mat[4];
 
-  return result.set(
-    Math.sqrt(m11 * m11 + m12 * m12),
-    Math.sqrt(m21 * m21 + m22 * m22)
-  );
+  return result.set(Math.sqrt(m11 * m11 + m12 * m12), Math.sqrt(m21 * m21 + m22 * m22));
 }
 
 export function translation2ToMat3(t: Vec2, result = new Mat3()): Mat3 {
@@ -395,20 +347,10 @@ export function mat3ToScale3(m: Mat4, result = new Vec3()): Vec3 {
   return result.set(
     Math.sqrt(m11 * m11 + m12 * m12 + m13 * m13),
     Math.sqrt(m21 * m21 + m22 * m22 + m23 * m23),
-    Math.sqrt(m31 * m31 + m32 * m32 + m33 * m33)
+    Math.sqrt(m31 * m31 + m32 * m32 + m33 * m33),
   );
 }
 export function mat4ToMat3(a: Mat4, result = new Mat3()): Mat3 {
   const ae = a.elements;
-  return result.set([
-    ae[0],
-    ae[1],
-    ae[2],
-    ae[4],
-    ae[5],
-    ae[6],
-    ae[8],
-    ae[9],
-    ae[10]
-  ]);
+  return result.set([ae[0], ae[1], ae[2], ae[4], ae[5], ae[6], ae[8], ae[9], ae[10]]);
 }

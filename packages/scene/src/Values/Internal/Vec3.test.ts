@@ -10,7 +10,7 @@ import {
   vec3Parse,
   vec3Subtract,
   vec3ToArray,
-  vec3ToString
+  vec3ToString,
 } from './Vec3.js';
 
 describe('vec3 value type', () => {

@@ -12,30 +12,22 @@ export class Throttle extends AsyncNode {
     'flow/throttle',
     'Flow',
     'Throttle',
-    (description, graph) => new Throttle(description, graph)
+    (description, graph) => new Throttle(description, graph),
   );
 
   constructor(description: NodeDescription, graph: IGraph) {
     super(
       description,
       graph,
-      [
-        new Socket('flow', 'flow'),
-        new Socket('float', 'duration', 1),
-        new Socket('flow', 'cancel')
-      ],
-      [new Socket('flow', 'flow')]
+      [new Socket('flow', 'flow'), new Socket('float', 'duration', 1), new Socket('flow', 'cancel')],
+      [new Socket('flow', 'flow')],
     );
   }
 
   private triggerVersion = 0;
   private timeoutPending = false;
 
-  triggered(
-    engine: Engine,
-    triggeringSocketName: string,
-    finished: () => void
-  ) {
+  triggered(engine: Engine, triggeringSocketName: string, finished: () => void) {
     // if cancelling, just increment triggerVersion and do not set a timer. :)
     if (triggeringSocketName === 'cancel') {
       if (this.timeoutPending) {
@@ -54,15 +46,18 @@ export class Throttle extends AsyncNode {
     this.triggerVersion++;
     const localTriggerCount = this.triggerVersion;
     this.timeoutPending = true;
-    setTimeout(() => {
-      if (this.triggerVersion !== localTriggerCount) {
-        return;
-      }
-      Assert.mustBeTrue(this.timeoutPending);
-      this.timeoutPending = false;
-      engine.commitToNewFiber(this, 'flow');
-      finished();
-    }, this.readInput<number>('duration') * 1000);
+    setTimeout(
+      () => {
+        if (this.triggerVersion !== localTriggerCount) {
+          return;
+        }
+        Assert.mustBeTrue(this.timeoutPending);
+        this.timeoutPending = false;
+        engine.commitToNewFiber(this, 'flow');
+        finished();
+      },
+      this.readInput<number>('duration') * 1000,
+    );
   }
 
   dispose() {

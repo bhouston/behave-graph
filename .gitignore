@@ -5,3 +5,6 @@ node-spec.json
 *.blend1
 node-spec.csv
 **/public/js
+
+coverage/
+*.tsbuildinfo

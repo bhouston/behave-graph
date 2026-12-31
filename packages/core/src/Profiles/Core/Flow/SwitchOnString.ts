@@ -1,7 +1,4 @@
-import {
-  makeFlowNodeDefinition,
-  SocketsList
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, SocketsList } from '../../../Nodes/NodeDefinitions.js';
 import { sequence } from '../../../sequence.js';
 
 // https://docs.unrealengine.com/4.27/en-US/ProgrammingAndScripting/Blueprints/UserGuide/flow/
@@ -11,16 +8,13 @@ export const SwitchOnString = makeFlowNodeDefinition({
   label: 'Switch on String',
   configuration: {
     numCases: {
-      valueType: 'number'
-    }
+      valueType: 'number',
+    },
   },
   in: (configuration) => {
     const sockets: SocketsList = [];
 
-    sockets.push(
-      { key: 'flow', valueType: 'flow' },
-      { key: 'selection', valueType: 'string' }
-    );
+    sockets.push({ key: 'flow', valueType: 'flow' }, { key: 'selection', valueType: 'string' });
 
     for (const index of sequence(1, configuration.numCases + 1)) {
       sockets.push({ key: `${index}`, valueType: 'string' });
@@ -48,5 +42,5 @@ export const SwitchOnString = makeFlowNodeDefinition({
       }
     }
     commit('default');
-  }
+  },
 });

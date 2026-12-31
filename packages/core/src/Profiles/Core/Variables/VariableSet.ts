@@ -1,8 +1,4 @@
-import {
-  makeFlowNodeDefinition,
-  NodeCategory,
-  SocketsList
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, NodeCategory, SocketsList } from '../../../Nodes/NodeDefinitions.js';
 import { Variable } from '../../../Values/Variables/Variable.js';
 
 export const VariableSet = makeFlowNodeDefinition({
@@ -11,24 +7,22 @@ export const VariableSet = makeFlowNodeDefinition({
   label: 'Set',
   configuration: {
     variableId: {
-      valueType: 'number'
-    }
+      valueType: 'number',
+    },
   },
   in: (configuration, graph) => {
-    const variable =
-      graph.variables[configuration.variableId] ||
-      new Variable('-1', 'undefined', 'string', '');
+    const variable = graph.variables[configuration.variableId] || new Variable('-1', 'undefined', 'string', '');
 
     const sockets: SocketsList = [
       {
         key: 'flow',
-        valueType: 'flow'
+        valueType: 'flow',
       },
       {
         key: 'value',
         valueType: variable.valueTypeName,
-        label: variable.name
-      }
+        label: variable.name,
+      },
     ];
 
     return sockets;
@@ -42,5 +36,5 @@ export const VariableSet = makeFlowNodeDefinition({
 
     variable.set(read('value'));
     commit('flow');
-  }
+  },
 });

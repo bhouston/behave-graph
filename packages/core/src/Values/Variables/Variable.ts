@@ -2,7 +2,7 @@ import { EventEmitter } from '../../Events/EventEmitter.js';
 import { Metadata } from '../../Metadata.js';
 
 export class Variable {
-  private value: any;
+  private value: unknown;
   public label = '';
   public metadata: Metadata = {};
   public version = 0; // this is updated on each change to the variable state.
@@ -12,16 +12,16 @@ export class Variable {
     public readonly id: string,
     public readonly name: string,
     public readonly valueTypeName: string,
-    public initialValue: any // this is assumed to be properly deseriealized from a string.
+    public initialValue: unknown, // this is assumed to be properly deseriealized from a string.
   ) {
     this.value = this.initialValue;
   }
 
-  get(): any {
+  get(): unknown {
     return this.value;
   }
 
-  set(newValue: any) {
+  set(newValue: unknown) {
     if (newValue !== this.value) {
       this.value = newValue;
       this.version++;

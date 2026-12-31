@@ -1,21 +1,18 @@
-import {
-  makeFlowNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 
 export const Counter = makeFlowNodeDefinition({
   typeName: 'flow/counter',
   label: 'Counter',
   in: {
     flow: 'flow',
-    reset: 'flow'
+    reset: 'flow',
   },
   out: {
     flow: 'flow',
-    count: 'integer'
+    count: 'integer',
   },
   initialState: {
-    count: 0
+    count: 0,
   },
   category: NodeCategory.Flow,
   triggered: ({ commit, write, triggeringSocketName, state }) => {
@@ -38,7 +35,7 @@ export const Counter = makeFlowNodeDefinition({
 
     // return updated state
     return {
-      count
+      count,
     };
-  }
+  },
 });

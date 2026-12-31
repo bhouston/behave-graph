@@ -11,14 +11,10 @@ export const behaveToFlow = (graph: GraphJSON): [Node[], Edge[]] => {
       id: nodeJSON.id,
       type: nodeJSON.type,
       position: {
-        x: nodeJSON.metadata?.positionX
-          ? Number(nodeJSON.metadata?.positionX)
-          : 0,
-        y: nodeJSON.metadata?.positionY
-          ? Number(nodeJSON.metadata?.positionY)
-          : 0
+        x: nodeJSON.metadata?.positionX ? Number(nodeJSON.metadata?.positionX) : 0,
+        y: nodeJSON.metadata?.positionY ? Number(nodeJSON.metadata?.positionY) : 0,
       },
-      data: {} as { [key: string]: any }
+      data: {} as { [key: string]: unknown },
     };
 
     nodes.push(node);
@@ -31,7 +27,7 @@ export const behaveToFlow = (graph: GraphJSON): [Node[], Edge[]] => {
             source: input.link.nodeId,
             sourceHandle: input.link.socket,
             target: nodeJSON.id,
-            targetHandle: inputKey
+            targetHandle: inputKey,
           });
         }
         if ('value' in input) {
@@ -47,7 +43,7 @@ export const behaveToFlow = (graph: GraphJSON): [Node[], Edge[]] => {
           source: nodeJSON.id,
           sourceHandle: inputKey,
           target: link.nodeId,
-          targetHandle: link.socket
+          targetHandle: link.socket,
         });
       }
     }

@@ -13,20 +13,20 @@ export const SetSceneProperty = (valueTypeNames: string[]) =>
           const scene = graphApi.getDependency<IScene>('IScene');
           return {
             valueType: 'string',
-            choices: scene?.getProperties()
+            choices: scene?.getProperties(),
           };
         },
         value: valueTypeName,
-        flow: 'flow'
+        flow: 'flow',
       },
       out: {
-        flow: 'flow'
+        flow: 'flow',
       },
       initialState: undefined,
       triggered: ({ commit, read, graph }) => {
         const scene = graph.getDependency<IScene>('IScene');
         scene?.setProperty(read('jsonPath'), valueTypeName, read('value'));
         commit('flow');
-      }
-    })
+      },
+    }),
   );

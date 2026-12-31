@@ -2,10 +2,10 @@
   "compilerOptions": {
     "outDir": "dist",
     "target": "ES2020",
-    "module": "ES2020",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "lib": ["es2020", "dom", "dom.iterable"],
-    "typeRoots": ["node_modules/@types"],
+    "types": ["node", "vitest/globals", "vite/client"],
     "esModuleInterop": true,
     "declaration": true,
     "sourceMap": true,
@@ -13,7 +13,7 @@
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
-    "allowJs": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "incremental": true
   }

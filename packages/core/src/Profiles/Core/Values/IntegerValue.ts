@@ -5,12 +5,9 @@ export const IntegerValue: ValueType = {
   creator: () => BigInt(0),
   deserialize: (value: string | number): bigint => BigInt(value),
   serialize: (value: bigint) =>
-    Number.MIN_SAFE_INTEGER <= value && value <= Number.MAX_SAFE_INTEGER
-      ? Number(value)
-      : value.toString(), // prefer string to ensure full range is covered
+    Number.MIN_SAFE_INTEGER <= value && value <= Number.MAX_SAFE_INTEGER ? Number(value) : value.toString(), // prefer string to ensure full range is covered
 
-  lerp: (start: bigint, end: bigint, t: number) =>
-    BigInt(Number(start) * (1 - t) + Number(end) * t),
+  lerp: (start: bigint, end: bigint, t: number) => BigInt(Number(start) * (1 - t) + Number(end) * t),
   equals: (a: bigint, b: bigint) => a === b,
-  clone: (value: bigint) => value
+  clone: (value: bigint) => value,
 };

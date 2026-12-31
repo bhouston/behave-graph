@@ -1,9 +1,4 @@
-import {
-  EPSILON,
-  equalsTolerance,
-  parseSafeFloats,
-  toSafeString
-} from '@behave-graph/core';
+import { EPSILON, equalsTolerance, parseSafeFloats, toSafeString } from '@behave-graph/core';
 
 import { Mat3, mat4ToMat3 } from './Mat3.js';
 import { Mat4 } from './Mat4.js';
@@ -16,7 +11,7 @@ export class Vec4 {
     public x: number = 0,
     public y: number = 0,
     public z: number = 0,
-    public w: number = 0
+    public w: number = 0,
   ) {}
   clone(result = new Vec4()): Vec4 {
     return result.set(this.x, this.y, this.z, this.w);
@@ -29,11 +24,7 @@ export class Vec4 {
     return this;
   }
 }
-export function vec4Equals(
-  a: Vec4,
-  b: Vec4,
-  tolerance: number = EPSILON
-): boolean {
+export function vec4Equals(a: Vec4, b: Vec4, tolerance: number = EPSILON): boolean {
   return (
     equalsTolerance(a.x, b.x, tolerance) &&
     equalsTolerance(a.y, b.y, tolerance) &&
@@ -47,11 +38,7 @@ export function vec4Add(a: Vec4, b: Vec4, result = new Vec4()): Vec4 {
 export function vec4Subtract(a: Vec4, b: Vec4, result = new Vec4()): Vec4 {
   return result.set(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);
 }
-export function vec4MultiplyByScalar(
-  a: Vec4,
-  b: number,
-  result = new Vec4()
-): Vec4 {
+export function vec4MultiplyByScalar(a: Vec4, b: number, result = new Vec4()): Vec4 {
   return result.set(a.x * b, a.y * b, a.z * b, a.w * b);
 }
 export function vec4Negate(a: Vec4, result = new Vec4()): Vec4 {
@@ -67,37 +54,14 @@ export function vec4Normalize(a: Vec4, result = new Vec4()): Vec4 {
 export function vec4Dot(a: Vec4, b: Vec4): number {
   return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
 }
-export function vec4Mix(
-  a: Vec4,
-  b: Vec4,
-  t: number,
-  result = new Vec4()
-): Vec4 {
+export function vec4Mix(a: Vec4, b: Vec4, t: number, result = new Vec4()): Vec4 {
   const s = 1 - t;
-  return result.set(
-    a.x * s + b.x * t,
-    a.y * s + b.y * t,
-    a.z * s + b.z * t,
-    a.w * s + b.w * t
-  );
+  return result.set(a.x * s + b.x * t, a.y * s + b.y * t, a.z * s + b.z * t, a.w * s + b.w * t);
 }
-export function vec4FromArray(
-  array: Float32Array | number[],
-  offset = 0,
-  result = new Vec4()
-): Vec4 {
-  return result.set(
-    array[offset + 0],
-    array[offset + 1],
-    array[offset + 2],
-    array[offset + 3]
-  );
+export function vec4FromArray(array: Float32Array | number[], offset = 0, result = new Vec4()): Vec4 {
+  return result.set(array[offset + 0], array[offset + 1], array[offset + 2], array[offset + 3]);
 }
-export function vec4ToArray(
-  a: Vec4,
-  array: Float32Array | number[],
-  offset = 0
-): void {
+export function vec4ToArray(a: Vec4, array: Float32Array | number[], offset = 0): void {
   array[offset + 0] = a.x;
   array[offset + 1] = a.y;
   array[offset + 2] = a.z;
@@ -128,16 +92,11 @@ export function quatMultiply(a: Vec4, b: Vec4, result = new Vec4()): Vec4 {
     qax * qbw + qaw * qbx + qay * qbz - qaz * qby,
     qay * qbw + qaw * qby + qaz * qbx - qax * qbz,
     qaz * qbw + qaw * qbz + qax * qby - qay * qbx,
-    qaw * qbw - qax * qbx - qay * qby - qaz * qbz
+    qaw * qbw - qax * qbx - qay * qby - qaz * qbz,
   );
 }
 
-export function quatSlerp(
-  a: Vec4,
-  b: Vec4,
-  t: number,
-  result = new Vec4()
-): Vec4 {
+export function quatSlerp(a: Vec4, b: Vec4, t: number, result = new Vec4()): Vec4 {
   if (t <= 0) return a.clone(result);
   if (t >= 1) return b.clone(result);
 
@@ -209,12 +168,7 @@ export function quatLn(a: Vec4, result = new Vec4()): Vec4 {
   const r = Math.sqrt(x * x + y * y + z * z);
   const t = r > 0 ? Math.atan2(r, w) / r : 0;
 
-  return result.set(
-    x * t,
-    y * t,
-    z * t,
-    0.5 * Math.log(x * x + y * y + z * z + w * w)
-  );
+  return result.set(x * t, y * t, z * t, 0.5 * Math.log(x * x + y * y + z * z + w * w));
 }
 
 // from gl-matrix
@@ -242,15 +196,11 @@ export function eulerToQuat(euler: Vec3, result: Vec4 = new Vec4()): Vec4 {
     s1 * c2 * c3 + c1 * s2 * s3,
     c1 * s2 * c3 - s1 * c2 * s3,
     c1 * c2 * s3 + s1 * s2 * c3,
-    c1 * c2 * c3 - s1 * s2 * s3
+    c1 * c2 * c3 - s1 * s2 * s3,
   );
 }
 
-export function angleAxisToQuat(
-  angle: number,
-  axis: Vec3,
-  result = new Vec4()
-): Vec4 {
+export function angleAxisToQuat(angle: number, axis: Vec3, result = new Vec4()): Vec4 {
   // http://www.euclideanspace.com/maths/geometry/rotations/conversions/angleToQuaternion/index.htm
 
   // assumes axis is normalized
@@ -262,10 +212,7 @@ export function angleAxisToQuat(
 }
 
 // from gl-matrix
-export function quatToAngleAxis(
-  q: Vec4,
-  result = new Vec3()
-): [angle: number, axis: Vec3] {
+export function quatToAngleAxis(q: Vec4, result = new Vec3()): [angle: number, axis: Vec3] {
   const rad = Math.acos(q.w) * 2;
   const s = Math.sin(rad / 2);
   if (s > EPSILON) {
@@ -307,40 +254,20 @@ export function mat3ToQuat(m: Mat3, result = new Vec4()): Vec4 {
   if (trace > 0) {
     const s = 0.5 / Math.sqrt(trace + 1);
 
-    return result.set(
-      (m32 - m23) * s,
-      (m13 - m31) * s,
-      (m21 - m12) * s,
-      0.25 / s
-    );
+    return result.set((m32 - m23) * s, (m13 - m31) * s, (m21 - m12) * s, 0.25 / s);
   }
   if (m11 > m22 && m11 > m33) {
     const s = 2 * Math.sqrt(1 + m11 - m22 - m33);
 
-    return result.set(
-      0.25 * s,
-      (m12 + m21) / s,
-      (m13 + m31) / s,
-      (m32 - m23) / s
-    );
+    return result.set(0.25 * s, (m12 + m21) / s, (m13 + m31) / s, (m32 - m23) / s);
   }
   if (m22 > m33) {
     const s = 2 * Math.sqrt(1 + m22 - m11 - m33);
 
-    return result.set(
-      (m12 + m21) / s,
-      0.25 * s,
-      (m23 + m32) / s,
-      (m13 - m31) / s
-    );
+    return result.set((m12 + m21) / s, 0.25 * s, (m23 + m32) / s, (m13 - m31) / s);
   }
 
   const s = 2 * Math.sqrt(1 + m33 - m11 - m22);
 
-  return result.set(
-    (m13 + m31) / s,
-    (m23 + m32) / s,
-    0.25 * s,
-    (m21 - m12) / s
-  );
+  return result.set((m13 + m31) / s, (m23 + m32) / s, 0.25 * s, (m21 - m12) / s);
 }

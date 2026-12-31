@@ -6,12 +6,12 @@ export class CustomEvent {
   public label = '';
   public metadata: Metadata = {};
   public readonly eventEmitter = new EventEmitter<{
-    [parameterName: string]: any;
+    [parameterName: string]: unknown;
   }>();
 
   constructor(
     public readonly id: string,
     public readonly name: string,
-    public readonly parameters: Socket[] = []
+    public readonly parameters: Socket[] = [],
   ) {}
 }

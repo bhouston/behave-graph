@@ -21,8 +21,8 @@ export function validateValueRegistry(values: ValueTypeMap): string[] {
     if (JSON.stringify(serializedValue) !== JSON.stringify(reserializedValue)) {
       errorList.push(
         `value type (${valueTypeName}) reserialization mismatch between ${JSON.stringify(
-          serializedValue
-        )} and ${JSON.stringify(reserializedValue)}`
+          serializedValue,
+        )} and ${JSON.stringify(reserializedValue)}`,
       );
     }
 
@@ -32,8 +32,8 @@ export function validateValueRegistry(values: ValueTypeMap): string[] {
     ) {
       errorList.push(
         `value type (${valueTypeName}) redeserialization mismatch between ${JSON.stringify(
-          deserializedValue
-        )} and ${JSON.stringify(redeserializedValue)}`
+          deserializedValue,
+        )} and ${JSON.stringify(redeserializedValue)}`,
       );
     }
   });

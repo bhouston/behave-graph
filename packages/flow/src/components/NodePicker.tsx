@@ -22,7 +22,7 @@ export const NodePicker: React.FC<NodePickerProps> = ({
   onPickNode,
   onClose,
   filters,
-  specJSON
+  specJSON,
 }: NodePickerProps) => {
   const [search, setSearch] = useState('');
   const instance = useReactFlow();
@@ -33,8 +33,7 @@ export const NodePicker: React.FC<NodePickerProps> = ({
   let filtered = specJSON;
   if (filters !== undefined) {
     filtered = filtered?.filter((node) => {
-      const sockets =
-        filters?.handleType === 'source' ? node.outputs : node.inputs;
+      const sockets = filters?.handleType === 'source' ? node.outputs : node.inputs;
       return sockets.some((socket) => socket.valueType === filters?.valueType);
     });
   }
@@ -54,7 +53,6 @@ export const NodePicker: React.FC<NodePickerProps> = ({
       <div className="p-2">
         <input
           type="text"
-          autoFocus
           placeholder="Type to filter"
           className=" bg-gray-600 disabled:bg-gray-700 w-full py-1 px-2"
           value={search}
@@ -63,13 +61,14 @@ export const NodePicker: React.FC<NodePickerProps> = ({
       </div>
       <div className="max-h-48 overflow-y-scroll">
         {filtered.map(({ type }) => (
-          <div
+          <button
+            type="button"
             key={type}
-            className="p-2 cursor-pointer border-b border-gray-600"
+            className="block w-full text-left p-2 cursor-pointer border-b border-gray-600"
             onClick={() => onPickNode(type, instance.project(position))}
           >
             {type}
-          </div>
+          </button>
         ))}
       </div>
     </div>

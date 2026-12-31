@@ -50,21 +50,20 @@ This library is designed to be extended with context dependent nodes, specifical
 
 ## Developer Setup
 
-Install all dependencies:
+Use the Node version in `.nvmrc` and the pnpm version in `package.json`. Build the workspace before running the editor or tests.
 
 ```zsh
-npm install
+pnpm install
+pnpm build
 ```
 
 To do a full development build with hot reloading and a built-in dev server (via vite) run:
 
 ```zsh
-npm run dev
+pnpm dev
 ```
 
-If you are curious about the monorepository setup, you can read more about it here:
-
-https://github.com/bhouston/template-modern-typescript-monorepo
+Run `pnpm test` for Vitest, `pnpm tsc` for type checks, `pnpm lint` for type-aware Oxlint, and `pnpm format` to apply Oxfmt. Use `pnpm docs:dev` to preview the documentation.
 
 ## Command Line Examples
 

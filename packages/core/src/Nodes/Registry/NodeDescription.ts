@@ -1,9 +1,5 @@
 import { IGraph } from '../../Graphs/Graph.js';
-import {
-  IHasNodeFactory,
-  INodeDefinition,
-  NodeFactory
-} from '../NodeDefinitions.js';
+import { IHasNodeFactory, INodeDefinition, NodeFactory } from '../NodeDefinitions.js';
 import { INode } from '../NodeInstance.js';
 import { NodeConfiguration } from './../Node.js';
 import { NodeCategory } from './NodeCategory.js';
@@ -11,13 +7,11 @@ import { NodeCategory } from './NodeCategory.js';
 export type NodeConfigurationDescription = {
   [key: string]: {
     valueType: string;
-    defaultValue?: any;
+    defaultValue?: unknown;
   };
 };
 
-export function getNodeDescriptions(importWildcard: {
-  [key: string]: INodeDefinition;
-}): INodeDefinition[] {
+export function getNodeDescriptions(importWildcard: { [key: string]: INodeDefinition }): INodeDefinition[] {
   return Object.values(importWildcard) as INodeDefinition[];
 }
 
@@ -30,11 +24,7 @@ export interface INodeDescription {
   readonly configuration: NodeConfigurationDescription;
 }
 
-export type NodeFactoryWithDescription = (
-  entry: NodeDescription,
-  graph: IGraph,
-  config: NodeConfiguration
-) => INode;
+export type NodeFactoryWithDescription = (entry: NodeDescription, graph: IGraph, config: NodeConfiguration) => INode;
 
 export class NodeDescription implements INodeDescription, IHasNodeFactory {
   nodeFactory: NodeFactory;
@@ -47,7 +37,7 @@ export class NodeDescription implements INodeDescription, IHasNodeFactory {
     public readonly otherTypeNames: string[] = [],
     public readonly helpDescription: string = '',
 
-    public readonly configuration: NodeConfigurationDescription = {}
+    public readonly configuration: NodeConfigurationDescription = {},
   ) {
     this.nodeFactory = (graph, config) => factory(this, graph, config);
   }
@@ -63,7 +53,7 @@ export class NodeDescription2 extends NodeDescription {
       factory: NodeFactoryWithDescription;
       otherTypeNames?: string[];
       helpDescription?: string;
-    }
+    },
   ) {
     super(
       properties.typeName,
@@ -72,7 +62,7 @@ export class NodeDescription2 extends NodeDescription {
       properties.factory,
       properties.otherTypeNames,
       properties.helpDescription,
-      properties.configuration
+      properties.configuration,
     );
   }
 }

@@ -1,8 +1,4 @@
-import {
-  generateTriggerTester,
-  RecordedOutputType,
-  RecordedWritesOrCommits
-} from '../../../Nodes/testUtils.js';
+import { generateTriggerTester, RecordedOutputType, RecordedWritesOrCommits } from '../../../Nodes/testUtils.js';
 import { Sequence } from './Sequence.js';
 
 type RecordedWritesType = RecordedWritesOrCommits<typeof Sequence.out>;
@@ -10,12 +6,12 @@ type RecordedWritesType = RecordedWritesOrCommits<typeof Sequence.out>;
 describe('Sequence', () => {
   it('it triggeres output flows for each element in sequence when triggered', () => {
     const nodeConfig = {
-      numOutputs: 5
+      numOutputs: 5,
     };
     const trigger = generateTriggerTester(Sequence, nodeConfig);
 
     const outputs = trigger({
-      triggeringSocketName: 'flow'
+      triggeringSocketName: 'flow',
     });
 
     expect(outputs).toHaveLength(5);
@@ -23,24 +19,24 @@ describe('Sequence', () => {
     const expectedOutputs: RecordedWritesType = [
       {
         outputType: RecordedOutputType.commit,
-        socketName: '1'
+        socketName: '1',
       },
       {
         outputType: RecordedOutputType.commit,
-        socketName: '2'
+        socketName: '2',
       },
       {
         outputType: RecordedOutputType.commit,
-        socketName: '3'
+        socketName: '3',
       },
       {
         outputType: RecordedOutputType.commit,
-        socketName: '4'
+        socketName: '4',
       },
       {
         outputType: RecordedOutputType.commit,
-        socketName: '5'
-      }
+        socketName: '5',
+      },
     ];
 
     expect(outputs).toEqual(expectedOutputs);

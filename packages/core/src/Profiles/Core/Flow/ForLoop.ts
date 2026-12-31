@@ -1,7 +1,4 @@
-import {
-  makeFlowNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 
 export const ForLoop = makeFlowNodeDefinition({
   typeName: 'flow/forLoop',
@@ -10,12 +7,12 @@ export const ForLoop = makeFlowNodeDefinition({
   in: {
     flow: 'flow',
     startIndex: 'integer',
-    endIndex: 'integer'
+    endIndex: 'integer',
   },
   out: {
     loopBody: 'flow',
     index: 'integer',
-    completed: 'flow'
+    completed: 'flow',
   },
   initialState: undefined,
   triggered: ({ read, write, commit }) => {
@@ -32,5 +29,5 @@ export const ForLoop = makeFlowNodeDefinition({
       }
     };
     loopBodyIteration(startIndex);
-  }
+  },
 });

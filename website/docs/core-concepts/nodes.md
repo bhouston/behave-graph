@@ -49,7 +49,7 @@ Some examples of event nodes are:
 
 ### Logic
 
-Logic nodes are used to perform logic operations on the data in the system. 
+Logic nodes are used to perform logic operations on the data in the system.
 
 Some examples of logic nodes are:
 
@@ -114,23 +114,13 @@ To create a custom node, you need to create a node description, there are severa
 If you want to create a node that defines constants, you can use the `NodeDescription` constructor with the `In1Out1FuncNode` helper.
 
 ```ts
-import {
-  In1Out1FuncNode,
-  NodeDescription,
-} from '@behave-graph/core';
+import { In1Out1FuncNode, NodeDescription } from '@behave-graph/core';
 
 const Constant = new NodeDescription(
   'logic/object',
   'Logic',
   'Object',
-  (description, graph) =>
-    new In1Out1FuncNode(
-      description,
-      graph,
-      ['object'],
-      'object',
-      (a: object) => a
-    )
+  (description, graph) => new In1Out1FuncNode(description, graph, ['object'], 'object', (a: object) => a),
 );
 ```
 
@@ -139,10 +129,7 @@ const Constant = new NodeDescription(
 The same way, if you want to create a node that defines binary functions, you can use the `NodeDescription` constructor with the `In2Out1FuncNode` helper. (There are also `In3Out1FuncNode` and `In4Out1FuncNode` helpers)
 
 ```ts
-import {
-  In2Out1FuncNode,
-  NodeDescription,
-} from '@behave-graph/core';
+import { In2Out1FuncNode, NodeDescription } from '@behave-graph/core';
 import { path } from 'rambdax';
 
 const Path = new NodeDescription(
@@ -159,8 +146,8 @@ const Path = new NodeDescription(
         const key = a.split('.');
         return path(key, b);
       },
-      ['path', 'object']
-    )
+      ['path', 'object'],
+    ),
 );
 ```
 
@@ -169,13 +156,7 @@ const Path = new NodeDescription(
 If you want to create a flow node, you can extend the `FlowNode` class. In the NodeDescription, you should have a `flow` socket as input and output. Then you should override the `triggered` method, which is called when the node is triggered.
 
 ```ts
-import {
-  Graph,
-  FlowNode,
-  NodeDescription,
-  Socket,
-  ILogger,
-} from '@behave-graph/core';
+import { Graph, FlowNode, NodeDescription, Socket, ILogger } from '@behave-graph/core';
 
 class LogObject extends FlowNode {
   public static Description = (logger: ILogger) =>
@@ -183,13 +164,13 @@ class LogObject extends FlowNode {
       'debug/log/object',
       'Action',
       'Log',
-      (description, graph) => new LogObject(description, graph, logger)
+      (description, graph) => new LogObject(description, graph, logger),
     );
 
   constructor(
     description: NodeDescription,
     graph: Graph,
-    private readonly logger: ILogger
+    private readonly logger: ILogger,
   ) {
     super(
       description,
@@ -200,7 +181,7 @@ class LogObject extends FlowNode {
         new Socket('string', 'severity', 'info'),
         new Socket('object', 'payload'),
       ],
-      [new Socket('flow', 'flow')]
+      [new Socket('flow', 'flow')],
     );
   }
 
@@ -235,13 +216,7 @@ class LogObject extends FlowNode {
 Async Nodes are similar to Flow Nodes, but in this case you need to extend the AsyncNode class. You should also control the internal state of the node, and call the `engine.commitToNewFiber(this, 'flow')` and `finished()` methods when the node is done.
 
 ```ts
-import {
-  AsyncNode,
-  Engine,
-  Graph,
-  NodeDescription,
-  Socket,
-} from '@behave-graph/core';
+import { AsyncNode, Engine, Graph, NodeDescription, Socket } from '@behave-graph/core';
 import { JSONTemplateEngine } from 'json-template-engine';
 
 export type ITemplateEngineFactory = () => JSONTemplateEngine;
@@ -252,33 +227,25 @@ export class Template extends AsyncNode {
       'logic/template/object',
       'Logic',
       'Template',
-      (description, graph) => new Template(description, graph, engine)
+      (description, graph) => new Template(description, graph, engine),
     );
 
   constructor(
     description: NodeDescription,
     graph: Graph,
-    private readonly templateEngineFactory: ITemplateEngineFactory
+    private readonly templateEngineFactory: ITemplateEngineFactory,
   ) {
     super(
       description,
       graph,
-      [
-        new Socket('flow', 'flow'),
-        new Socket('object', 'template', ''),
-        new Socket('object', 'data', ''),
-      ],
-      [new Socket('flow', 'flow'), new Socket('object', 'result', '')]
+      [new Socket('flow', 'flow'), new Socket('object', 'template', ''), new Socket('object', 'data', '')],
+      [new Socket('flow', 'flow'), new Socket('object', 'result', '')],
     );
   }
 
   private templateIsRendering = false;
 
-  override triggered(
-    engine: Engine,
-    triggeringSocketName: string,
-    finished: () => void
-  ) {
+  override triggered(engine: Engine, triggeringSocketName: string, finished: () => void) {
     // if there is a valid rendering running, leave it.
     if (this.templateIsRendering) {
       return;
@@ -287,21 +254,19 @@ export class Template extends AsyncNode {
     const parser = this.templateEngineFactory();
     this.templateIsRendering = true;
 
-    parser
-      .compile(this.readInput('template'), this.readInput('data'))
-      .then((result) => {
-        // check if cancelled
-        if (!this.templateIsRendering) return;
-        this.templateIsRendering = false;
+    parser.compile(this.readInput('template'), this.readInput('data')).then((result) => {
+      // check if cancelled
+      if (!this.templateIsRendering) return;
+      this.templateIsRendering = false;
 
-        const output = this.outputSockets.find((s) => s.name === 'result');
-        if (output) {
-          output.value = result;
-        }
+      const output = this.outputSockets.find((s) => s.name === 'result');
+      if (output) {
+        output.value = result;
+      }
 
-        engine.commitToNewFiber(this, 'flow');
-        finished();
-      });
+      engine.commitToNewFiber(this, 'flow');
+      finished();
+    });
   }
 
   override dispose() {

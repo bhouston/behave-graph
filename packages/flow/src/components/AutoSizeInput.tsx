@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  CSSProperties,
-  HTMLProps,
-  useCallback,
-  useEffect,
-  useRef,
-  useState
-} from 'react';
+import { CSSProperties, HTMLProps, useCallback, useEffect, useRef, useState } from 'react';
 
 export type AutoSizeInputProps = HTMLProps<HTMLInputElement> & {
   minWidth?: number;
@@ -19,13 +12,10 @@ const baseStyles: CSSProperties = {
   visibility: 'hidden',
   height: 0,
   width: 'auto',
-  whiteSpace: 'pre'
+  whiteSpace: 'pre',
 };
 
-export const AutoSizeInput: React.FC<AutoSizeInputProps> = ({
-  minWidth = 30,
-  ...props
-}) => {
+export const AutoSizeInput: React.FC<AutoSizeInputProps> = ({ minWidth = 30, ...props }) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const measureRef = useRef<HTMLSpanElement | null>(null);
   const [styles, setStyles] = useState<CSSProperties>({});
@@ -37,7 +27,7 @@ export const AutoSizeInput: React.FC<AutoSizeInputProps> = ({
       setStyles({
         fontSize: styles.getPropertyValue('font-size'),
         paddingLeft: styles.getPropertyValue('padding-left'),
-        paddingRight: styles.getPropertyValue('padding-right')
+        paddingRight: styles.getPropertyValue('padding-right'),
       });
     }
     inputRef.current = input;

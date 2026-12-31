@@ -1,8 +1,5 @@
 import { Assert } from '../../../Diagnostics/Assert.js';
-import {
-  makeFlowNodeDefinition,
-  NodeCategory
-} from '../../../Nodes/NodeDefinitions.js';
+import { makeFlowNodeDefinition, NodeCategory } from '../../../Nodes/NodeDefinitions.js';
 
 export const ExpectTrue = makeFlowNodeDefinition({
   typeName: 'debug/expectTrue',
@@ -12,16 +9,16 @@ export const ExpectTrue = makeFlowNodeDefinition({
     return [
       {
         key: 'flow',
-        valueType: 'flow'
+        valueType: 'flow',
       },
       {
         key: 'condition',
-        valueType: 'boolean'
+        valueType: 'boolean',
       },
       {
         key: 'description',
-        valueType: 'string'
-      }
+        valueType: 'string',
+      },
     ];
   },
   initialState: undefined,
@@ -29,5 +26,5 @@ export const ExpectTrue = makeFlowNodeDefinition({
   triggered: ({ read, commit }) => {
     Assert.mustBeTrue(read('condition'), read('description'));
     commit('flow');
-  }
+  },
 });

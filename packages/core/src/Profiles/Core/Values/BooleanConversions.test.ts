@@ -8,8 +8,8 @@ describe('Boolean Conversions', () => {
       const outputs = testExec({
         exec: intToBoolean.exec,
         nodeInputVals: {
-          a: 0n
-        }
+          a: 0n,
+        },
       });
 
       expect(outputs['result']).toEqual(false);
@@ -19,8 +19,8 @@ describe('Boolean Conversions', () => {
         exec: intToBoolean.exec,
         // test with value 1
         nodeInputVals: {
-          a: 1n
-        }
+          a: 1n,
+        },
       });
       expect(outputs['result']).toEqual(true);
 
@@ -28,8 +28,8 @@ describe('Boolean Conversions', () => {
         exec: intToBoolean.exec,
         // test with value to 5
         nodeInputVals: {
-          a: 5n
-        }
+          a: 5n,
+        },
       });
 
       expect(secondResult['result']).toEqual(true);
@@ -41,15 +41,15 @@ describe('Boolean Conversions', () => {
       const output = testExec({
         exec: toInteger.exec,
         nodeInputVals: {
-          a: true
-        }
+          a: true,
+        },
       });
       expect(output['result']).toEqual(1n);
     });
     it('writes to the output 0 when the input value is false', () => {
       const output = testExec({
         exec: toInteger.exec,
-        nodeInputVals: { a: false }
+        nodeInputVals: { a: false },
       });
       expect(output['result']).toEqual(0n);
     });

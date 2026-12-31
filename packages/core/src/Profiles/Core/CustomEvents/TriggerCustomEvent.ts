@@ -3,10 +3,7 @@ import { Fiber } from '../../../Execution/Fiber.js';
 import { IGraph } from '../../../Graphs/Graph.js';
 import { FlowNode2 } from '../../../Nodes/FlowNode.js';
 import { NodeConfiguration } from '../../../Nodes/Node.js';
-import {
-  NodeDescription,
-  NodeDescription2
-} from '../../../Nodes/Registry/NodeDescription.js';
+import { NodeDescription, NodeDescription2 } from '../../../Nodes/Registry/NodeDescription.js';
 import { Socket } from '../../../Sockets/Socket.js';
 
 export class TriggerCustomEvent extends FlowNode2 {
@@ -17,47 +14,34 @@ export class TriggerCustomEvent extends FlowNode2 {
     configuration: {
       customEventId: {
         valueType: 'string',
-        defaultValue: '-1'
-      }
+        defaultValue: '-1',
+      },
     },
-    factory: (description, graph, configuration) =>
-      new TriggerCustomEvent(description, graph, configuration)
+    factory: (description, graph, configuration) => new TriggerCustomEvent(description, graph, configuration),
   });
 
   private readonly customEvent: CustomEvent;
 
-  constructor(
-    description: NodeDescription,
-    graph: IGraph,
-    configuration: NodeConfiguration
-  ) {
-    const customEvent =
-      graph.customEvents[configuration.customEventId] ||
-      new CustomEvent('-1', 'undefined');
+  constructor(description: NodeDescription, graph: IGraph, configuration: NodeConfiguration) {
+    const customEvent = graph.customEvents[configuration.customEventId] || new CustomEvent('-1', 'undefined');
     super({
       description,
       graph,
       inputs: [
         new Socket('flow', 'flow'),
         ...customEvent.parameters.map(
-          (parameter) =>
-            new Socket(
-              parameter.valueTypeName,
-              parameter.name,
-              parameter.value,
-              parameter.label
-            )
-        )
+          (parameter) => new Socket(parameter.valueTypeName, parameter.name, parameter.value, parameter.label),
+        ),
       ],
       outputs: [new Socket('flow', 'flow')],
-      configuration
+      configuration,
     });
 
     this.customEvent = customEvent;
   }
 
-  triggered(fiber: Fiber, triggeringSocketName: string) {
-    const parameters: { [parameterName: string]: any } = {};
+  triggered(_fiber: Fiber, _triggeringSocketName: string) {
+    const parameters: { [parameterName: string]: unknown } = {};
     this.customEvent.parameters.forEach((parameterSocket) => {
       parameters[parameterSocket.name] = this.readInput(parameterSocket.name);
     });

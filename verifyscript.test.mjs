@@ -60,7 +60,7 @@ await test('decimal lists round-trip without exponent notation', () => {
   );
 });
 
-test('serialized lists preserve brackets and field count', () => {
+await test('serialized lists preserve brackets and field count', () => {
   check(
     (int) => Array.from({ length: int(0, 10) }, () => [NaN, Infinity, -Infinity, int(-100, 100)][int(0, 3)]),
     (values) => {

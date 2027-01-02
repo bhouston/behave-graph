@@ -220,8 +220,8 @@ importers:
         specifier: ^18.2.0
         version: 18.3.7(@types/react@18.3.33)
       '@verifyscript/core':
-        specifier: 0.0.24
-        version: 0.0.24
+        specifier: 0.0.26
+        version: 0.0.26
       '@vitejs/plugin-react':
         specifier: ^6.4.0
         version: 6.4.0(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))
@@ -259,8 +259,8 @@ importers:
         specifier: ~5.9.3
         version: 5.9.3
       verifyscript:
-        specifier: 0.0.24
-        version: 0.0.24
+        specifier: 0.0.26
+        version: 0.0.26
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1)
@@ -3104,12 +3104,12 @@ packages:
   '@ungap/structured-clone@1.4.1':
     resolution: {integrity: sha512-Xbfi8Fb8nlnv2fxnjYiTB2lBaeXxMK6v7n+mQsSAZ6F1I8GA8Bv5j01/rjIPswXU2tRL34ZdWBqMYDpGxPpNcA==}
 
-  '@verifyscript/core@0.0.24':
-    resolution: {integrity: sha512-wAw9pCtoBa9yHR5hXHkqg4Blve6pCSrsm0Fd7s3mSqaiO39TX+7AvPtkXPNv5xWdEDVa2CMRfx1BsLKpEbnYDw==}
+  '@verifyscript/core@0.0.26':
+    resolution: {integrity: sha512-QyqQPvZCMvg88Dt+GqTt7N9KnADrf0AToK5wH3BINzBNdQsQ4VFAc8Js6T12jF3JEaesYEzPFJyfpdISd0bX2w==}
     engines: {node: '>=22.12'}
 
-  '@verifyscript/ir@0.0.24':
-    resolution: {integrity: sha512-ZMDhzKMH09GzP5nr1Vw4LwYTsTRUwpeY/LdEjtc/0B3JRtRnh9lCu/m1SYS9EbMXb9buvidYdLpHPaeCMQ0xeQ==}
+  '@verifyscript/ir@0.0.26':
+    resolution: {integrity: sha512-MKqZDtR13olvFf+jA9xSHMgNrBhsDCiEscncjJZ7ITdOiMk4EpGVp3o9y2wDrptTfZtCJq2+ZDjqlqL3VDI33g==}
     engines: {node: '>=22.12'}
 
   '@vitejs/plugin-react@6.4.0':
@@ -7302,8 +7302,8 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  verifyscript@0.0.24:
-    resolution: {integrity: sha512-s8ijliAESF7iRTW4st/+gltECMuCXS0lwGWB++ZsZ6TAPPlrrKxGdsdLqPBgs5hnSW8v1EDMF6P30GDinXPMlg==}
+  verifyscript@0.0.26:
+    resolution: {integrity: sha512-6ncra1sBShF3pU86+gakRc4+8Htd50JZhhL023CSVjwm9CZ079oGP1Eh337ACllKAhFF4XVgNXehpiNk7C10+A==}
     engines: {node: '>=22.12'}
     hasBin: true
 
@@ -11403,12 +11403,12 @@ snapshots:
 
   '@ungap/structured-clone@1.4.1': {}
 
-  '@verifyscript/core@0.0.24':
+  '@verifyscript/core@0.0.26':
     dependencies:
-      '@verifyscript/ir': 0.0.24
+      '@verifyscript/ir': 0.0.26
       typescript: 6.0.3
 
-  '@verifyscript/ir@0.0.24':
+  '@verifyscript/ir@0.0.26':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
       refa: 0.12.1
@@ -16152,11 +16152,11 @@ snapshots:
 
   vary@1.1.2: {}
 
-  verifyscript@0.0.24:
+  verifyscript@0.0.26:
     dependencies:
       '@clidoc/core': 1.1.3
       '@clidoc/yargs': 1.1.3
-      '@verifyscript/core': 0.0.24
+      '@verifyscript/core': 0.0.26
       jiti: 2.7.0
       typescript: 6.0.3
       yargs: 18.2.1

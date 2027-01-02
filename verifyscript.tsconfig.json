@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["packages/core/src/mathUtilities.ts"]
+  "include": ["packages/core/src/mathUtilities.ts", "packages/core/src/parseFloats.ts"]
 }
